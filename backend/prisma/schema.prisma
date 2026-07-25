@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String
+  slug      String    @unique
+  image     String?
+  sortOrder Int       @default(0)
+  packages  Package[]
+  createdAt DateTime  @default(now())
+}
+
+model Package {
+  id              Int         @id @default(autoincrement())
+  title           String
+  slug            String      @unique
+  categoryId      Int
+  category        Category    @relation(fields: [categoryId], references: [id])
+  tagline         String?
+  description     String?
+  route           String
+  duration        String
+  nights          Int         @default(0)
+  startPoint      String?
+  endPoint        String?
+  maxAltitude     String?
+  originalPrice   Int
+  discountedPrice Int
+  bookingAmount   Int         @default(5000)
+  isBestSeller    Boolean     @default(false)
+  isFeatured      Boolean     @default(false)
+  isGroupTour     Boolean     @default(true)
+  coverImage      String?
+  bannerImage     String?
+  images          String[]
+  highlights      String[]
+  inclusions      String[]
+  exclusions      String[]
+  itinerary       Json?
+  cancellationPolicy Json?
+  bikeOptions     Json?
+  difficulty      String?
+  maxGroupSize    Int?
+  minAge          Int?
+  rating          Float?      @default(4.8)
+  reviewCount     Int?        @default(0)
+  isActive        Boolean     @default(true)
+  departures      Departure[]
+  bookings        Booking[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Departure {
+  id            Int      @id @default(autoincrement())
+  packageId     Int
+  package       Package  @relation(fields: [packageId], references: [id])
+  startDate     DateTime
+  endDate       DateTime
+  seats         Int      @default(15)
+  bookedSeats   Int      @default(0)
+  price         Int?
+  status        String   @default("available")
+  startLocation String?
+  endLocation   String?
+  createdAt     DateTime @default(now())
+}
+
+model Booking {
+  id          Int      @id @default(autoincrement())
+  packageId   Int?
+  package     Package? @relation(fields: [packageId], references: [id])
+  firstName   String
+  lastName    String
+  email       String
+  phone       String
+  tripType    String?
+  destination String?
+  message     String?
+  notes       String?
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+}
+
+// Per-page on-page SEO overrides, edited in Admin → SEO → Pages.
+model PageSeo {
+  id          Int      @id @default(autoincrement())
+  path        String   @unique
+  label       String?
+  title       String?
+  description String?
+  keywords    String?
+  ogImage     String?
+  noindex     Boolean  @default(false)
+  updatedAt   DateTime @default(now()) @updatedAt
+}
+
+// Generic key/value store for integrations & API keys (Admin → Integrations).
+model AppSetting {
+  key       String   @id
+  value     String?
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String
+  location  String?
+  avatar    String?
+  rating    Int      @default(5)
+  comment   String
+  tripName  String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Blog {
+  id              Int      @id @default(autoincrement())
+  title           String
+  slug            String   @unique
+  excerpt         String?
+  content         String?
+  coverImage      String?
+  author          String?
+  metaTitle       String?
+  metaDescription String?
+  keywords        String?
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @default(now()) @updatedAt
+}
+
+// Homepage promo banners — editable & image-uploadable from the admin.
+model Banner {
+  id        Int      @id @default(autoincrement())
+  title     String
+  subtitle  String?
+  tag       String?
+  price     String?
+  ctaText   String?
+  ctaHref   String?
+  image     String?
+  gradient  String?
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+// Singleton (id = 1) holding site-wide SEO defaults.
+model SiteSetting {
+  id              Int      @id @default(1)
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImage         String?
+  updatedAt       DateTime @default(now()) @updatedAt
+}
+
+model GalleryImage {
+  id        Int      @id @default(autoincrement())
+  url       String
+  caption   String?
+  location  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}

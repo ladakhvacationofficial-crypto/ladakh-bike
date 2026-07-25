@@ -1,0 +1,569 @@
+/* ═══════════════════════════════════════════════════════════════
+   WELCOME TO LADAKH — DESIGN SKIN v1
+   Palette + typography + motion overlay.
+   Changes ZERO structure. Overrides Tailwind utilities in place.
+   ═══════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --ink:#0A0E1A;
+  --ink-2:#121A2E;
+  --cobalt:#0F3DDE;
+  --cobalt-hover:#0B2FB0;
+  --turquoise:#1BA8B5;
+  --saffron:#E8A33D;
+  --saffron-lt:#F5C173;
+  --bone:#F5F2ED;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ── TYPOGRAPHY ─────────────────────────────────────────────── */
+body{ font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif !important; }
+
+h1,h2{
+  font-family:'Fraunces',Georgia,serif !important;
+  font-weight:500 !important;
+  letter-spacing:-.03em !important;
+}
+h3{ letter-spacing:-.015em; }
+
+/* Prices & stats don't jitter */
+[class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]{
+  font-variant-numeric:tabular-nums;
+}
+
+/* ── PALETTE REMAP (utility overrides — structure untouched) ── */
+/* Blues → cobalt */
+.bg-blue-600,.bg-blue-500,.bg-\[\#1469FF\]{ background-color:var(--cobalt) !important; }
+.hover\:bg-blue-700:hover,.hover\:bg-blue-600:hover{ background-color:var(--cobalt-hover) !important; }
+.text-blue-600,.text-blue-500,.text-blue-400,.text-\[\#1469FF\]{ color:var(--cobalt) !important; }
+.border-blue-600,.border-blue-500,.border-blue-400{ border-color:var(--cobalt) !important; }
+
+/* Oranges → saffron */
+.bg-orange-500,.bg-orange-400,.bg-orange-600,.bg-amber-500,.bg-amber-400{ background-color:var(--saffron) !important; }
+.hover\:bg-orange-600:hover,.hover\:bg-amber-500:hover,.hover\:bg-amber-300:hover{ background-color:var(--saffron-lt) !important; }
+.text-orange-500,.text-orange-400,.text-amber-400,.text-amber-500{ color:var(--saffron) !important; }
+
+/* Navy blocks → deep ink */
+.bg-gray-950,.bg-slate-950,.bg-\[\#0d1b2a\],.bg-\[\#0D1B2A\]{ background-color:var(--ink) !important; }
+.bg-slate-900{ background-color:var(--ink-2) !important; }
+
+/* Greens (non-WhatsApp accents) → turquoise. WhatsApp #25D366 untouched. */
+.bg-emerald-500,.bg-teal-500{ background-color:var(--turquoise) !important; }
+.text-emerald-400,.text-teal-400{ color:var(--turquoise) !important; }
+
+/* ── MOTION POLISH ──────────────────────────────────────────── */
+a,button{ transition:color var(--td,.25s) var(--ease),background-color .25s var(--ease),
+  border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease); }
+
+/* Photos breathe inside cards on hover; header/nav logos excluded */
+a img,article img{ transition:transform .6s var(--ease); }
+a:hover > img, a:hover div > img, article:hover img{ transform:scale(1.035); }
+header a:hover img, nav a:hover img{ transform:none; }
+
+/* Card-ish containers get a lift */
+a[class*="rounded-2xl"]:hover,
+a[class*="rounded-xl"][class*="shadow"]:hover,
+article[class*="rounded"]:hover{
+  transform:translateY(-4px);
+  box-shadow:0 24px 48px -20px rgba(10,14,26,.5) !important;
+}
+
+/* ── SCROLL REVEAL (elements tagged by MotionFX) ────────────── */
+.ltx-rev{ opacity:0; transform:translateY(22px);
+  transition:opacity .65s var(--ease),transform .65s var(--ease); }
+.ltx-rev.ltx-in{ opacity:1; transform:none; }
+
+/* ── SIGNATURE: ALTITUDE GAUGE (injected by MotionFX) ───────── */
+.ltx-gauge{
+  position:fixed; left:14px; top:50%; transform:translateY(-50%);
+  z-index:55; display:flex; flex-direction:column; align-items:center;
+  gap:10px; pointer-events:none; mix-blend-mode:difference;
+}
+@media(max-width:1100px){ .ltx-gauge{ display:none; } }
+.ltx-gauge-alt{ font-family:'Fraunces',serif; font-size:14px; line-height:1;
+  color:#fff; font-variant-numeric:tabular-nums; }
+.ltx-gauge-cap{ font-size:8px; letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(255,255,255,.55); font-weight:700; }
+.ltx-gauge-rail{ position:relative; width:1px; height:190px; background:rgba(255,255,255,.22); }
+.ltx-gauge-fill{ position:absolute; top:0; left:0; width:100%; height:0;
+  background:linear-gradient(180deg,var(--saffron),var(--turquoise)); }
+.ltx-gauge-mark{ position:absolute; left:50%; width:12px; height:1px;
+  transform:translateX(-50%); background:rgba(255,255,255,.35);
+  transition:background .3s var(--ease),width .3s var(--ease); }
+.ltx-gauge-mark.ltx-hit{ background:var(--saffron); width:20px; }
+
+/* ── CURSOR (dot + lagging ring, desktop only) ──────────────── */
+.ltx-dot,.ltx-ring{ position:fixed; top:0; left:0; pointer-events:none;
+  z-index:9999; border-radius:50%; }
+.ltx-dot{ width:6px; height:6px; background:var(--saffron); margin:-3px 0 0 -3px; }
+.ltx-ring{ width:32px; height:32px; margin:-16px 0 0 -16px;
+  border:1px solid rgba(232,163,61,.55);
+  transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),
+    background .3s var(--ease); }
+.ltx-ring.ltx-big{ width:56px; height:56px; margin:-28px 0 0 -28px;
+  background:rgba(232,163,61,.08); }
+@media(hover:none),(max-width:900px){ .ltx-dot,.ltx-ring{ display:none; } }
+
+/* ── DETAILS ────────────────────────────────────────────────── */
+::selection{ background:var(--saffron); color:var(--ink); }
+:focus-visible{ outline:2px solid var(--saffron); outline-offset:2px; }
+::-webkit-scrollbar{ width:9px; }
+::-webkit-scrollbar-track{ background:var(--ink); }
+::-webkit-scrollbar-thumb{ background:#2A3450; border-radius:99px; }
+::-webkit-scrollbar-thumb:hover{ background:var(--saffron); }
+
+@media(prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition-duration:.01ms !important; }
+  .ltx-rev{ opacity:1; transform:none; }
+  .ltx-dot,.ltx-ring{ display:none; }
+}
+
+/* ═══ SKIN V2 — LADAKH SOUL LAYER (marker: SKINV2) ═══ */
+
+/* ── Film grain — cinematic base ── */
+.ltx-grain{
+  position:fixed; inset:0; z-index:80; pointer-events:none;
+  opacity:.045; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Prayer flags — sky·air·fire·water·earth ── */
+.ltx-flags{
+  position:absolute; left:0; right:0; top:74px; height:64px;
+  z-index:5; pointer-events:none; overflow:hidden;
+}
+.ltx-flags svg{ width:104%; margin-left:-2%; height:100%; display:block; }
+.ltx-flag{
+  transform-origin:50% 0; animation:ltxSway 3.6s ease-in-out infinite alternate;
+}
+.ltx-flag:nth-child(5n+1){ animation-delay:0s }
+.ltx-flag:nth-child(5n+2){ animation-delay:.4s }
+.ltx-flag:nth-child(5n+3){ animation-delay:.8s }
+.ltx-flag:nth-child(5n+4){ animation-delay:.2s }
+.ltx-flag:nth-child(5n){   animation-delay:.6s }
+@keyframes ltxSway{
+  from{ transform:rotate(-4deg) }
+  to  { transform:rotate(5deg) }
+}
+
+/* ── BRO milestone gauge readout ── */
+.ltx-gauge{ mix-blend-mode:normal; }
+.ltx-gauge .ltx-gauge-rail,
+.ltx-gauge .ltx-gauge-mark{ mix-blend-mode:difference; }
+.ltx-milestone{
+  background:#F7B500; color:#0A0E1A;
+  border:2px solid #0A0E1A; border-radius:6px 6px 2px 2px;
+  padding:6px 9px 5px; text-align:center; min-width:58px;
+  box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.ltx-milestone b{
+  display:block; font-family:'Inter',sans-serif; font-weight:800;
+  font-size:13px; line-height:1; letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.ltx-milestone span{
+  display:block; font-size:7.5px; font-weight:800; letter-spacing:.22em;
+  text-transform:uppercase; margin-top:3px; border-top:1.5px solid #0A0E1A;
+  padding-top:2.5px;
+}
+
+/* ── Fixed chip stack (weather + sound), bottom-left ── */
+.ltx-chips{
+  position:fixed; left:16px; bottom:16px; z-index:70;
+  display:flex; flex-direction:column; gap:8px;
+}
+@media(max-width:900px){ .ltx-chips{ display:none } }
+.ltx-chip{
+  display:inline-flex; align-items:center; gap:0;
+  padding:9px; border-radius:999px; overflow:hidden; max-width:38px;
+  background:rgba(10,14,26,.82); backdrop-filter:blur(12px);
+  border:1px solid rgba(245,242,237,.14);
+  font-size:11.5px; font-weight:600; color:rgba(245,242,237,.85);
+  letter-spacing:.02em; cursor:pointer;
+  transition:max-width .4s var(--ease), padding .4s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+}
+.ltx-chip:hover, .ltx-chip.ltx-open{ max-width:300px; padding:9px 15px; border-color:var(--saffron); }
+.ltx-chip-ico{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; color:var(--saffron); }
+.ltx-chip-label{ max-width:0; opacity:0; overflow:hidden; white-space:nowrap; margin-left:0;
+  transition:max-width .4s var(--ease), opacity .3s var(--ease), margin-left .4s var(--ease); }
+.ltx-chip:hover .ltx-chip-label, .ltx-chip.ltx-open .ltx-chip-label{ max-width:260px; opacity:1; margin-left:8px; }
+.ltx-chip b{ color:var(--saffron); font-weight:700; }
+button.ltx-chip{ cursor:pointer; }
+button.ltx-chip:hover{ border-color:var(--saffron); color:var(--saffron); }
+.ltx-eq{ display:flex; align-items:flex-end; gap:2px; height:11px }
+.ltx-eq i{ width:2px; height:3px; background:var(--saffron); border-radius:1px }
+.ltx-chip.ltx-on .ltx-eq i{ animation:ltxEq .5s var(--ease) infinite alternate }
+.ltx-chip.ltx-on .ltx-eq i:nth-child(2){ animation-delay:.12s }
+.ltx-chip.ltx-on .ltx-eq i:nth-child(3){ animation-delay:.24s }
+@keyframes ltxEq{ to{ height:11px } }
+
+/* ── Headlight sweep on cards ── */
+a[class*="rounded-2xl"],
+a[class*="rounded-xl"][class*="shadow"],
+article[class*="rounded"]{
+  position:relative; overflow:hidden;
+}
+a[class*="rounded-2xl"]::after,
+a[class*="rounded-xl"][class*="shadow"]::after,
+article[class*="rounded"]::after{
+  content:''; position:absolute; top:0; bottom:0; left:-70%; width:45%;
+  background:linear-gradient(100deg,transparent,rgba(245,242,237,.13),transparent);
+  transform:skewX(-18deg); pointer-events:none;
+  transition:left .7s var(--ease); z-index:3;
+}
+a[class*="rounded-2xl"]:hover::after,
+a[class*="rounded-xl"][class*="shadow"]:hover::after,
+article[class*="rounded"]:hover::after{ left:135%; }
+
+/* ── Festival marquee strip ── */
+.ltx-fest{
+  border-block:1px solid rgba(245,242,237,.1);
+  background:var(--ink-2); padding:15px 0; overflow:hidden;
+}
+.ltx-fest-track{
+  display:flex; gap:56px; width:max-content;
+  animation:ltxSlide 38s linear infinite;
+}
+.ltx-fest:hover .ltx-fest-track{ animation-play-state:paused }
+@keyframes ltxSlide{ to{ transform:translateX(-50%) } }
+.ltx-fest-track span{
+  display:inline-flex; align-items:baseline; gap:10px; white-space:nowrap;
+  font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:700;
+  color:rgba(245,242,237,.5);
+}
+.ltx-fest-track span b{
+  font-family:'Fraunces',serif; font-weight:500; font-size:16.5px;
+  color:var(--saffron); letter-spacing:0; text-transform:none;
+}
+
+/* ═══ SKIN V3 — HERO IMAGE + FIXES (marker: SKINV3) ═══ */
+
+/* ── Hero photo layer (injected behind hero content) ── */
+.ltx-hero-img{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-size:cover; background-position:center 40%;
+  opacity:0; transition:opacity 1.1s var(--ease);
+}
+.ltx-hero-img.ltx-ready{ opacity:1 }
+
+/* Cinematic ken-burns drift — clearly visible slow zoom + pan.
+   opacity lives in the keyframes so the running animation guarantees the
+   photo is visible (a stray animation was otherwise pinning it to 0). */
+@keyframes ltxDrift{
+  0%   { transform:scale(1.08) translate3d(0,0,0); opacity:1 }
+  50%  { transform:scale(1.16) translate3d(-1.6%,-2%,0); opacity:1 }
+  100% { transform:scale(1.12) translate3d(1.4%,-1%,0); opacity:1 }
+}
+.ltx-hero-img.ltx-ready{ opacity:1; animation:ltxDrift 22s ease-in-out infinite alternate }
+
+/* Scrim keeps headline readable over any photo */
+.ltx-hero-scrim{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(10,14,26,.78) 0%, rgba(10,14,26,.30) 42%, rgba(10,14,26,.88) 100%),
+    linear-gradient(90deg, rgba(10,14,26,.55) 0%, transparent 55%);
+}
+
+/* Lift native hero content above the injected layers */
+.ltx-hero-host{ position:relative }
+.ltx-hero-host > *:not(.ltx-hero-img):not(.ltx-hero-scrim){ position:relative; z-index:2 }
+
+/* ── FIX: chip stack clears the Next.js dev indicator ── */
+.ltx-chips{ bottom:80px }
+
+/* ── FIX: prayer flags — rotation lives on an inner group ── */
+.ltx-flag-rot{
+  transform-origin:15px 0;
+  animation:ltxSway 3.6s ease-in-out infinite alternate;
+}
+.ltx-flag{ animation:none }
+.ltx-flags{ top:80px; height:70px; z-index:6 }
+
+/* ═══ SKIN V4 — BIKE LOADER (marker: SKINV4) ═══ */
+.ltx-loader{
+  position:fixed; inset:0; z-index:9998;
+  background:var(--ink);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:44px; transition:transform .65s var(--ease), opacity .65s var(--ease);
+}
+.ltx-loader.ltx-leave{ transform:translateY(-100%); opacity:.4 }
+
+.ltx-loader-brand{ display:flex; flex-direction:column; align-items:center; line-height:1 }
+.ltx-loader-sup{
+  font-size:10px; letter-spacing:.4em; text-transform:uppercase; font-weight:600;
+  color:rgba(245,242,237,.45); margin-bottom:11px;
+}
+.ltx-loader-name{
+  font-family:'Fraunces',serif; font-weight:500; font-size:52px;
+  letter-spacing:-.03em; color:var(--bone);
+}
+
+/* highway */
+.ltx-road{
+  position:relative; width:min(560px,78vw); height:74px;
+  border-bottom:2px solid rgba(245,242,237,.22);
+}
+.ltx-road-line{
+  position:absolute; left:0; right:0; bottom:-14px; height:3px;
+  background-image:repeating-linear-gradient(90deg,
+    rgba(232,163,61,.85) 0 26px, transparent 26px 52px);
+  animation:ltxRoad .45s linear infinite;
+}
+@keyframes ltxRoad{ to{ background-position:-52px 0 } }
+
+.ltx-rider{
+  position:absolute; bottom:0; transform:translateX(-92%);
+  transition:left .18s linear; will-change:left;
+}
+.ltx-rider svg{ display:block; animation:ltxJitter .38s ease-in-out infinite alternate }
+@keyframes ltxJitter{ from{ transform:translateY(0) } to{ transform:translateY(-1.6px) } }
+
+.ltx-speed{
+  position:absolute; top:38%; height:2px; border-radius:2px;
+  background:rgba(245,242,237,.35);
+  animation:ltxTrail .5s linear infinite;
+}
+.ltx-speed.s1{ left:-30px; width:22px }
+.ltx-speed.s2{ left:-44px; width:14px; top:56%; animation-delay:.12s }
+.ltx-speed.s3{ left:-26px; width:10px; top:72%; animation-delay:.24s }
+@keyframes ltxTrail{
+  from{ opacity:.6; transform:translateX(0) }
+  to  { opacity:0;  transform:translateX(-26px) }
+}
+
+.ltx-road-end{
+  position:absolute; right:-8px; bottom:12px;
+  display:flex; align-items:baseline; gap:2px;
+  font-family:'Fraunces',serif; color:var(--saffron);
+}
+.ltx-road-end b{ font-weight:500; font-size:26px; font-variant-numeric:tabular-nums; letter-spacing:-.02em }
+.ltx-road-end span{ font-size:12px; color:rgba(232,163,61,.7) }
+
+.ltx-loader-cap{
+  font-size:9.5px; letter-spacing:.3em; text-transform:uppercase; font-weight:600;
+  color:rgba(245,242,237,.32);
+}
+
+/* ═══ SKIN V5 — FLAGS TO FOOTER + HERO FIXES (marker: SKINV5) ═══ */
+
+/* ── KILL SWITCH ───────────────────────────────────────────────
+   Don't like the prayer flags? Change 'block' to 'none' below.
+   That's it — one word, they're gone.                          */
+.ltx-flags{ display:block; }
+
+/* Weathered flags, footer-mounted */
+.ltx-flags{
+  position:relative; top:auto; left:auto; right:auto;
+  width:100%; height:62px; overflow:hidden; pointer-events:none;
+  z-index:1; margin-bottom:-14px;
+}
+.ltx-flags svg{ width:100%; height:100%; display:block }
+.ltx-fl{
+  transform-box:view-box; transform-origin:center top;
+  animation:ltxFl 4.2s ease-in-out infinite alternate;
+}
+@keyframes ltxFl{
+  from{ transform:skewX(-2deg) }
+  to  { transform:skewX(3deg) }
+}
+
+/* ── Hero scrim: cover the bright right side too ── */
+.ltx-hero-scrim{
+  background:
+    /* Bottom kept lighter so the hero photo stays visible behind the stats strip. */
+    linear-gradient(180deg, rgba(10,14,26,.72) 0%, rgba(10,14,26,.20) 42%, rgba(10,14,26,.38) 100%),
+    linear-gradient(90deg, rgba(10,14,26,.55) 0%, rgba(10,14,26,.08) 42%, rgba(10,14,26,.35) 100%),
+    radial-gradient(ellipse 70% 50% at 50% 46%, rgba(10,14,26,.42), transparent 70%) !important;
+}
+
+/* ── Chips collapse to icons (padding handled by the collapse rules above) ── */
+.ltx-chip{ white-space:nowrap }
+.ltx-eq{ height:10px; gap:1.5px }
+.ltx-eq i{ width:1.5px }
+
+/* ═══ SKIN V6 — SUBTRACT, THEN SHARPEN (marker: SKINV6) ═══ */
+
+/* ── REMOVED: prayer flags. Twice failed, gone for good. ── */
+.ltx-flags{ display:none !important }
+
+/* ── REMOVED: custom cursor. Hurt form accuracy, added nothing. ── */
+.ltx-dot,.ltx-ring{ display:none !important }
+
+/* ── FIX: two green WhatsApp affordances in one frame ──
+   Hero button becomes a quiet outline; the FAB stays the
+   single green WhatsApp signal on the page.               */
+.ltx-hero-host a[class*="bg-green"],
+.ltx-hero-host a[class*="bg-\[\#25D366\]"]{
+  background:transparent !important;
+  border:1.5px solid rgba(245,242,237,.55) !important;
+  color:var(--bone) !important;
+  backdrop-filter:blur(6px);
+}
+.ltx-hero-host a[class*="bg-green"]:hover{
+  background:rgba(245,242,237,.1) !important;
+  border-color:var(--bone) !important;
+}
+
+/* ══ SIGNATURE: the rail bike climbing the altitude gauge ══ */
+.ltx-gauge{ gap:12px }
+.ltx-gauge-rail{ width:2px; height:230px; background:rgba(245,242,237,.14) }
+.ltx-gauge-fill{ width:2px }
+
+.ltx-rail-bike{
+  position:absolute; left:50%; bottom:0;
+  transform:translate(-50%, 50%);
+  color:var(--saffron);
+  transition:bottom .12s linear;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.55));
+  mix-blend-mode:normal;
+}
+/* Bike is drawn as a right-facing side profile; rotate it nose-up so it climbs
+   the vertical altitude rail instead of lying flat across it. */
+.ltx-rail-bike svg{
+  display:block;
+  transform:rotate(-90deg);
+  animation:ltxRailJit .34s ease-in-out infinite alternate;
+}
+@keyframes ltxRailJit{ from{ transform:rotate(-90deg) translateX(0) } to{ transform:rotate(-90deg) translateX(1.5px) } }
+
+/* Milestone board reads as the summit marker */
+.ltx-milestone{ box-shadow:0 4px 16px rgba(0,0,0,.5) }
+
+/* ══ SHARPEN BELOW THE FOLD — no structural change ══ */
+
+/* Confident heading scale. Was timid, now it carries. */
+main h2{
+  font-size:clamp(30px, 4.4vw, 56px) !important;
+  line-height:1.02 !important;
+  letter-spacing:-.035em !important;
+}
+main h3{ letter-spacing:-.02em }
+
+/* Generous vertical rhythm — the biggest single fix for "bland" */
+main > section{ padding-top:clamp(64px,8vw,116px); padding-bottom:clamp(64px,8vw,116px) }
+
+/* Cards: real depth instead of flat outlines */
+a[class*="rounded-2xl"],
+a[class*="rounded-xl"][class*="shadow"],
+article[class*="rounded"]{
+  border:1px solid rgba(10,14,26,.08);
+  box-shadow:0 1px 2px rgba(10,14,26,.04), 0 8px 24px -12px rgba(10,14,26,.14);
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+a[class*="rounded-2xl"]:hover,
+a[class*="rounded-xl"][class*="shadow"]:hover,
+article[class*="rounded"]:hover{
+  transform:translateY(-5px);
+  border-color:rgba(232,163,61,.4);
+  box-shadow:0 2px 4px rgba(10,14,26,.05), 0 28px 56px -20px rgba(10,14,26,.4) !important;
+}
+
+/* Section eyebrows: thin saffron rule instead of floating caps */
+main h2 + p{ max-width:58ch }
+
+/* Chips: quieter, they were competing with the CTAs */
+.ltx-chips{ opacity:.82; transition:opacity .3s var(--ease) }
+.ltx-chips:hover{ opacity:1 }
+
+/* ═══ SKIN V7 — SPICE: typography, depth, motion on hover (marker: SKINV7) ═══ */
+
+/* Sharper display type */
+main h1{ letter-spacing:-.03em }
+main h2{ font-weight:800 }
+main h3{ font-weight:700; letter-spacing:-.015em }
+
+/* Everything eases the same way when it moves */
+a, button, .ltx-card, [class*="rounded-2xl"], [class*="rounded-xl"]{
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
+}
+
+/* Promo banners: lift + deepen shadow on hover */
+section > div > div[style*="min-height: 260px"],
+section > div > div[style*="minHeight"]{
+  will-change:transform;
+}
+section a[href^="/packages"]:hover{ transform:none }
+
+/* Gallery tiles: gentle zoom + shadow */
+section .rounded-2xl.group:hover{ box-shadow:0 20px 40px -18px rgba(10,14,26,.55) }
+
+/* Package-card image zoom already handled per-card; add a saffron focus ring on keyboard nav */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--saffron); outline-offset:2px; border-radius:8px;
+}
+
+/* Horizontal package carousel (FeaturedPackages) */
+.pkg-carousel{
+  display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding:6px 4px 18px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.pkg-carousel::-webkit-scrollbar{ display:none }
+.pkg-carousel > *{ scroll-snap-align:start; flex:0 0 300px; }
+@media(min-width:1024px){ .pkg-carousel > *{ flex-basis:288px } }
+
+/* Departure cards: real depth + lift on hover */
+.ltx-dep-card{ will-change:transform }
+.ltx-dep-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 22px 44px -22px rgba(10,14,26,.45) !important;
+  border-color:rgba(232,163,61,.45) !important;
+}
+
+/* ═══ SKIN V8 — rail visibility on white (marker: SKINV8) ═══ */
+/* The gauge rail/marks were near-invisible (low-alpha + mix-blend) against the
+   white page. Give them solid contrast so the bike clearly climbs a road. */
+.ltx-gauge .ltx-gauge-rail{
+  background:rgba(10,14,26,.16) !important; mix-blend-mode:normal !important; width:3px !important;
+}
+.ltx-gauge .ltx-gauge-fill{
+  background:var(--saffron) !important; mix-blend-mode:normal !important;
+  box-shadow:0 0 8px rgba(232,163,61,.5);
+}
+.ltx-gauge .ltx-gauge-mark{ background:rgba(10,14,26,.28) !important; mix-blend-mode:normal !important; }
+.ltx-gauge .ltx-gauge-mark.ltx-hit{ background:var(--saffron) !important; }
+
+/* ═══ SKIN V9 — gauge glass HUD + builder credit (marker: SKINV9) ═══ */
+/* Wrap the altitude gauge in a frosted panel so it stays legible over ANY
+   section (white content or dark banners) and its overlap reads as an
+   intentional floating HUD instead of a stray graphic sitting on the page. */
+.ltx-gauge{
+  left:8px !important; gap:7px !important;
+  background:rgba(10,14,26,.5) !important;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  padding:8px 6px !important; border-radius:14px;
+  border:1px solid rgba(245,242,237,.14);
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.6);
+}
+/* Slim the instrument so it lives in the left gutter and stops overlapping. */
+.ltx-gauge .ltx-gauge-rail{ height:170px !important; }
+.ltx-gauge .ltx-milestone{ min-width:48px !important; padding:4px 6px 3px !important; }
+.ltx-gauge .ltx-milestone b{ font-size:11px !important; }
+.ltx-gauge .ltx-milestone span{ font-size:6.5px !important; }
+.ltx-gauge .ltx-rail-bike svg{ width:32px !important; height:22px !important; }
+.ltx-gauge-cap{ font-size:7px !important; }
+/* On the dark panel the rail/marks read light again (SKINV8 darkened them for
+   a white page; the panel makes the background dark & consistent). */
+.ltx-gauge .ltx-gauge-rail{ background:rgba(245,242,237,.22) !important; width:3px !important; }
+.ltx-gauge .ltx-gauge-mark{ background:rgba(245,242,237,.4) !important; }
+.ltx-gauge .ltx-gauge-mark.ltx-hit{ background:var(--saffron) !important; }
+.ltx-gauge .ltx-gauge-fill{ background:var(--saffron) !important; box-shadow:0 0 8px rgba(232,163,61,.55); }
+
+/* Builder credit — shimmering gradient signature */
+.ltx-credit{
+  background:linear-gradient(90deg,#8ea3c0 0%,#E8A33D 30%,#F5C173 50%,#E8A33D 70%,#8ea3c0 100%);
+  background-size:200% auto; -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  animation:ltxShimmer 6s linear infinite; font-weight:700;
+}
+@keyframes ltxShimmer{ to{ background-position:200% center } }
+.ltx-credit-dot{ display:inline-block; width:6px; height:6px; border-radius:50%;
+  background:var(--saffron); box-shadow:0 0 10px var(--saffron);
+  animation:ltxPulse 1.8s ease-in-out infinite; }
+@keyframes ltxPulse{ 0%,100%{ opacity:1; transform:scale(1) } 50%{ opacity:.35; transform:scale(.6) } }
+
+/* ═══ SKIN V10 — prayer flags on the lead form (owner reversed the ban 2026-07-24) ═══ */
+.ltx-flag-sway{ animation:ltxFlagSway 3.2s ease-in-out infinite alternate; }
+.ltx-flag-sway:nth-child(3n){ animation-delay:.5s }
+.ltx-flag-sway:nth-child(3n+1){ animation-delay:.25s }
+@keyframes ltxFlagSway{ from{ transform:rotate(-4deg) } to{ transform:rotate(5deg) } }

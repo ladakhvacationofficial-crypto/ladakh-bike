@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary:       #1B4FE4;
+  --color-primary-dark:  #1340C0;
+  --color-primary-light: #3B6FF0;
+  --color-accent:        #FF6B35;
+  --color-accent-dark:   #E55A25;
+  --color-ladakh-deep:   #0A1628;
+  --color-ladakh-sky:    #87CEEB;
+  --color-ladakh-earth:  #8B6914;
+  --color-ladakh-snow:   #F8F9FA;
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: #fff;
+  color: #1a1a2e;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #1B4FE4; border-radius: 3px; }
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Component classes ── */
+.btn-primary {
+  background-color: #1B4FE4;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  box-shadow: 0 10px 15px -3px rgb(27 79 228 / 0.3);
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background-color: #1340C0;
+  transform: scale(1.05);
+}
+.btn-primary:active { transform: scale(0.95); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-outline {
+  border: 2px solid #1B4FE4;
+  color: #1B4FE4;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background-color: #1B4FE4;
+  color: white;
+}
+
+.card-shadow {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  transition: box-shadow 0.3s;
+}
+.card-shadow:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.14); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #0A1628;
+  line-height: 1.2;
+}
+
+.glass {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #1B4FE4, #FF6B35);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-hero-gradient {
+  background: linear-gradient(135deg, #0A1628 0%, #1B4FE4 60%, #163FBA 100%);
+}
+
+/* ── Responsive grid helpers ── */
+@media (max-width: 1024px) {
+  .pkg-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .dep-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .bs-grid  { grid-template-columns: repeat(2, 1fr) !important; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+@media (max-width: 640px) {
+  .pkg-grid { grid-template-columns: repeat(1, 1fr) !important; }
+  .dep-grid { grid-template-columns: repeat(1, 1fr) !important; }
+  .bs-grid  { grid-template-columns: repeat(1, 1fr) !important; }
+  .footer-grid { grid-template-columns: repeat(1, 1fr) !important; }
+}
+
+/* ── Stats bar ── */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .stats-section { display: none !important; }
+}
+
+/* ── Mobile banner — show only on mobile ── */
+.mobile-banner-wrap { display: block; }
+@media (min-width: 1024px) {
+  .mobile-banner-wrap { display: none !important; }
+}
+
+/* ── Promo banner stack on mobile ── */
+@media (max-width: 768px) {
+  .promo-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 32px 24px !important;
+  }
+  .promo-price { text-align: left !important; }
+}
+
+/* ── Section padding mobile ── */
+@media (max-width: 768px) {
+  .section-pad {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ── Upcoming trips header stack ── */
+@media (max-width: 768px) {
+  .upcoming-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+}
+
+/* ── WhatsApp FAB hide on mobile ── */
+@media (max-width: 768px) {
+  .whatsapp-fab { display: none !important; }
+}
+
+/* ── Desktop nav/circles ── */
+.circles-desktop { display: none; }
+.circles-mobile  { display: block; }
+@media (min-width: 1024px) {
+  .circles-desktop { display: block; }
+  .circles-mobile  { display: none; }
+}
+
+/* ── Stats section desktop only ── */
+.stats-section { display: none; }
+@media (min-width: 1024px) {
+  .stats-section { display: block; }
+}

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Env & secrets (NEVER commit real keys)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+
+# NestJS build
+backend/dist/
+
+# Local uploads (production uses Supabase Storage)
+backend/uploads/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Backups from the design skin work
+*.bak
+*.bak-v*
+*.bak-skin

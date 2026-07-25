@@ -1,0 +1,35 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { PrismaModule } from './prisma/prisma.module';
+import { PackagesModule } from './packages/packages.module';
+import { CategoriesModule } from './categories/categories.module';
+import { TestimonialsModule } from './testimonials/testimonials.module';
+import { BlogsModule } from './blogs/blogs.module';
+import { BookingsController } from './bookings/bookings.controller';
+import { AdminController } from './admin/admin.controller';
+import { UploadController } from './upload/upload.controller';
+import { BannersController } from './banners/banners.controller';
+import { GalleryController } from './gallery/gallery.controller';
+import { PagesController } from './pages/pages.controller';
+import { IntegrationsController } from './integrations/integrations.controller';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    PrismaModule,
+    PackagesModule,
+    CategoriesModule,
+    TestimonialsModule,
+    BlogsModule,
+  ],
+  controllers: [
+    BookingsController,
+    AdminController,
+    UploadController,
+    BannersController,
+    GalleryController,
+    PagesController,
+    IntegrationsController,
+  ],
+})
+export class AppModule {}
