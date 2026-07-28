@@ -13,14 +13,14 @@ function guard(auth: string) {
 }
 
 // The site's public routes that get on-page SEO overrides.
+// Only real, routable pages. "Bike Trips"/"Group Tours" are filtered views of
+// /packages (query params) and "Custom Trip"/"Contact" is the #contact anchor,
+// so none of those are separate routes.
 const DEFAULT_PAGES = [
-  { path: '/',          label: 'Home' },
-  { path: '/packages',  label: 'All Packages' },
-  { path: '/bike-trips',label: 'Bike Trips' },
-  { path: '/group-tours', label: 'Group Tours' },
-  { path: '/about',     label: 'About Us' },
-  { path: '/blogs',     label: 'Blog' },
-  { path: '/contact',   label: 'Contact' },
+  { path: '/',         label: 'Home' },
+  { path: '/packages', label: 'All Packages' },
+  { path: '/about',    label: 'About Us' },
+  { path: '/blogs',    label: 'Blog' },
 ];
 
 @Controller('pages')
