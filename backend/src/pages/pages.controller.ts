@@ -17,10 +17,18 @@ function guard(auth: string) {
 // /packages (query params) and "Custom Trip"/"Contact" is the #contact anchor,
 // so none of those are separate routes.
 const DEFAULT_PAGES = [
-  { path: '/',         label: 'Home' },
-  { path: '/packages', label: 'All Packages' },
-  { path: '/about',    label: 'About Us' },
-  { path: '/blogs',    label: 'Blog' },
+  { path: '/',                    label: 'Home' },
+  { path: '/packages',            label: 'All Packages' },
+  { path: '/custom-trip',         label: 'Custom Trip' },
+  { path: '/about',               label: 'About Us' },
+  { path: '/contact',             label: 'Contact' },
+  { path: '/faq',                 label: 'FAQ' },
+  { path: '/blogs',               label: 'Blog' },
+  { path: '/gallery',             label: 'Gallery' },
+  { path: '/reviews',             label: 'Reviews' },
+  { path: '/cancellation-policy', label: 'Cancellation Policy' },
+  { path: '/privacy-policy',      label: 'Privacy Policy' },
+  { path: '/terms',               label: 'Terms of Service' },
 ];
 
 @Controller('pages')
