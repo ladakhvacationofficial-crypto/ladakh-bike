@@ -42,7 +42,6 @@ function SingleBanner({
       borderRadius: '20px',
       overflow: 'hidden',
       position: 'relative',
-      minHeight: '260px',
       display: 'flex',
       alignItems: 'center',
       width: '100%',
@@ -73,13 +72,8 @@ function SingleBanner({
         background: 'radial-gradient(circle, rgba(232,163,61,0.18), transparent 70%)', pointerEvents: 'none',
       }} />
 
-      {/* Inner content */}
-      <div style={{
-        width: '100%', padding: '40px 48px',
-        display: 'flex', alignItems: 'flex-end',
-        justifyContent: 'space-between', gap: '24px',
-        position: 'relative', zIndex: 1,
-      }}>
+      {/* Inner content — padding & stacking handled by CSS (SKINV11) so it can be responsive */}
+      <div className="ltx-promo-inner ltx-promo-row" style={{ position: 'relative', zIndex: 1 }}>
         {/* Left */}
         <div style={{ flex: 1 }}>
           {tag && (
@@ -128,7 +122,7 @@ function SingleBanner({
 
         {/* Right — price */}
         {price && (
-          <div style={{ textAlign: 'right', flexShrink: 0, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', backdropFilter: 'blur(6px)', borderRadius: '16px', padding: '16px 22px' }}>
+          <div className="ltx-promo-price" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', backdropFilter: 'blur(6px)', borderRadius: '16px', padding: '16px 22px' }}>
             <div style={{
               fontSize: '11px', fontWeight: 600,
               color: 'rgba(255,255,255,0.6)',
@@ -172,7 +166,7 @@ export default function PromoBanner(props: PromoBannerProps) {
   return (
     // Contained with side padding — like JustWravel, NOT full bleed
     <section style={{ backgroundColor: '#fff', padding: '4px 0 20px 0' }}>
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 40px' }}>
+      <div className="ltx-promo-section" style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 40px' }}>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}

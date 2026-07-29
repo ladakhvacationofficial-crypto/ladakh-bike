@@ -567,3 +567,26 @@ a:focus-visible, button:focus-visible{
 .ltx-flag-sway:nth-child(3n){ animation-delay:.5s }
 .ltx-flag-sway:nth-child(3n+1){ animation-delay:.25s }
 @keyframes ltxFlagSway{ from{ transform:rotate(-4deg) } to{ transform:rotate(5deg) } }
+
+/* ═══ SKIN V11 — promo banner responsiveness (marker: SKINV11) ═══ */
+/* PromoBanner used fixed inline padding + a horizontal row with a
+   flex-shrink:0 price card, so on narrow screens the copy got crushed.
+   Inline styles can't hold media queries — these classes do the work. */
+.ltx-promo{ min-height:260px }
+.ltx-promo-inner{ padding:40px 48px }
+.ltx-promo-row{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; width:100% }
+.ltx-promo-price{ flex-shrink:0; text-align:right }
+
+@media(max-width:900px){
+  .ltx-promo{ min-height:220px }
+  .ltx-promo-inner{ padding:28px 28px }
+  .ltx-promo-row{ flex-direction:column; align-items:flex-start; gap:18px }
+  .ltx-promo-price{ text-align:left; align-self:stretch }
+}
+@media(max-width:560px){
+  .ltx-promo{ min-height:0; border-radius:16px }
+  .ltx-promo-inner{ padding:22px 20px }
+  .ltx-promo-row{ gap:14px }
+  /* Section gutters were 40px each side — too much on a 375px screen */
+  .ltx-promo-section{ padding-left:14px !important; padding-right:14px !important }
+}

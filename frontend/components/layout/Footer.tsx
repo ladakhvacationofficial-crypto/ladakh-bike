@@ -70,7 +70,7 @@ export default function Footer() {
           <div>
             <h4 style={{ fontWeight: 700, color: '#fff', marginBottom: '16px', fontSize: '14px' }}>Company</h4>
             <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {[['About Us','/about'],['All Packages','/packages'],['Group Tours','/packages?isGroupTour=true'],['Custom Trips','#contact'],['Blog','/blogs'],['Contact','#contact']].map(([label, href]) => (
+              {[['About Us','/about'],['All Packages','/packages'],['Group Tours','/packages?isGroupTour=true'],['Custom Trips','/custom-trip'],['Blog','/blogs'],['Gallery','/gallery'],['Reviews','/reviews'],['FAQ','/faq'],['Contact','/contact']].map(([label, href]) => (
                 <li key={label}>
                   <Link href={href} style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>{label}</Link>
                 </li>
@@ -104,8 +104,8 @@ export default function Footer() {
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
           <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)' }}>© 2026 Welcome to Ladakh. All rights reserved.</p>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-            {['Privacy Policy', 'Terms of Service', 'Cancellation Policy'].map((l) => (
-              <Link key={l} href="#" style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>{l}</Link>
+            {[['Privacy Policy','/privacy-policy'], ['Terms of Service','/terms'], ['Cancellation Policy','/cancellation-policy']].map(([l, href]) => (
+              <Link key={href} href={href} style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>{l}</Link>
             ))}
           </div>
         </div>
