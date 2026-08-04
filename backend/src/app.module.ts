@@ -14,6 +14,7 @@ import { PagesController } from './pages/pages.controller';
 import { IntegrationsController } from './integrations/integrations.controller';
 import { SeoController } from './seo/seo.controller';
 import { SeoAnalyzerService } from './seo/seo-analyzer.service';
+import { DashboardController } from './dashboard/dashboard.controller';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { SeoAnalyzerService } from './seo/seo-analyzer.service';
     PagesController,
     IntegrationsController,
     SeoController,
+    DashboardController,
   ],
   providers: [SeoAnalyzerService],
 })

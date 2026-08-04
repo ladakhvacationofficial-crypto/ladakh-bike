@@ -15,6 +15,7 @@ export const adminLogin = (u: string, p: string) =>
   call('/admin/login', { method: 'POST', body: JSON.stringify({ username: u, password: p }) })
 
 export const getStats     = ()           => call('/admin/dashboard')
+export const getOverview  = ()           => call('/admin/overview')
 export const getPackages  = ()           => call('/packages')
 export const createPkg    = (d: any)      => call('/packages', { method: 'POST', body: JSON.stringify(d) })
 export const updatePkg    = (id: any, d: any) => call(`/packages/${id}`, { method: 'PUT', body: JSON.stringify(d) })
