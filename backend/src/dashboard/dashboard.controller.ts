@@ -68,7 +68,26 @@ export class DashboardController {
       }),
     ]);
 
-    const valueOf = (b: any) => b.package?.discountedPrice || 0;
+    // Lead value: the linked package price if we have one, otherwise infer it by
+    // matching the free-text destination against package titles/routes. Falls back
+    // to the average trip price so pipeline value is never misleadingly zero.
+    const avgPrice = packages.length
+      ? Math.round(packages.reduce((s: number, p: any) => s + (p.discountedPrice || 0), 0) / packages.length)
+      : 0;
+    const matchPrice = (dest?: string | null) => {
+      if (!dest) return 0;
+      const d = dest.toLowerCase();
+      const hit = packages.find((p: any) => {
+        const t = (p.title || '').toLowerCase();
+        if (t.includes(d) || d.includes(t)) return true;
+        // token overlap, e.g. "Umling La" → "Umling La Premium Expedition"
+        const words = d.split(/[^a-z0-9]+/).filter((w: string) => w.length > 3);
+        return words.length > 0 && words.every((w: string) => t.includes(w));
+      });
+      return hit?.discountedPrice || 0;
+    };
+    const valueOf = (b: any) =>
+      b.package?.discountedPrice || matchPrice(b.destination) || avgPrice;
 
     // ── Pipeline ──────────────────────────────────────────────────────────
     const pipeline = STAGES.map((stage) => {
@@ -168,7 +187,15 @@ export class DashboardController {
 
     // ── Demand by package (which trips people actually ask about) ────────
     const demand = packages.map((p: any) => {
-      const n = leads.filter((l: any) => l.packageId === p.id || l.destination === p.title).length;
+      const t = (p.title || '').toLowerCase();
+      const n = leads.filter((l: any) => {
+        if (l.packageId === p.id) return true;
+        const d = (l.destination || '').toLowerCase();
+        if (!d) return false;
+        if (t.includes(d) || d.includes(t)) return true;
+        const words = d.split(/[^a-z0-9]+/).filter((w: string) => w.length > 3);
+        return words.length > 0 && words.every((w: string) => t.includes(w));
+      }).length;
       return { title: p.title, slug: p.slug, enquiries: n, price: p.discountedPrice, coverImage: p.coverImage };
     }).sort((a, b) => b.enquiries - a.enquiries).slice(0, 5);
 
