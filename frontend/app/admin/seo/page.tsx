@@ -1,9 +1,11 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { Globe, FileText, Plus, Pencil, Trash2, Check, X, Activity, Files } from 'lucide-react'
+import { Globe, FileText, Plus, Pencil, Trash2, Check, X, Activity, Files, Gauge, Link2 } from 'lucide-react'
 import { getSettings, updateSettings, getBlogsAdmin, createBlog, updateBlog, deleteBlog } from '@/lib/adminApi'
 import SeoHealth from '@/components/admin/SeoHealth'
 import PagesSeo from '@/components/admin/PagesSeo'
+import SeoCommandCenter from '@/components/admin/SeoCommandCenter'
+import OffPageManager from '@/components/admin/OffPageManager'
 
 const PANEL = { background: '#0D1220', border: '1px solid rgba(255,255,255,0.06)' } as const
 const inputCls = 'w-full rounded-xl px-3.5 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none'
@@ -25,7 +27,7 @@ function Field({ label, hint, children }: any) {
 const EMPTY_BLOG = { id: null, title: '', slug: '', excerpt: '', content: '', coverImage: '', author: 'Team Ladakh', metaTitle: '', metaDescription: '', keywords: '', isPublished: false }
 
 export default function AdminSeo() {
-  const [tab, setTab]       = useState<'health'|'meta'|'pages'|'blog'>('health')
+  const [tab, setTab]       = useState<'score'|'offpage'|'health'|'meta'|'pages'|'blog'>('score')
   const [settings, setSettings] = useState<any>({ metaTitle: '', metaDescription: '', metaKeywords: '', ogImage: '' })
   const [blogs, setBlogs]   = useState<any[]>([])
   const [editing, setEditing] = useState<any>(null)
@@ -85,7 +87,7 @@ export default function AdminSeo() {
       </div>
 
       <div className="flex gap-1 rounded-xl p-1 max-w-2xl overflow-x-auto" style={{ background: '#131A2A' }}>
-        {([['health','Health',Activity],['meta','Site Metadata',Globe],['pages','Pages',Files],['blog','Blog Posts',FileText]] as const).map(([id,label,Icon]) => (
+        {([['score','Score Engine',Gauge],['offpage','Off-Page',Link2],['health','Checklist',Activity],['meta','Site Metadata',Globe],['pages','Pages',Files],['blog','Blog Posts',FileText]] as const).map(([id,label,Icon]) => (
           <button key={id} onClick={() => { setTab(id as any); setEditing(null) }}
             className="flex-1 py-2.5 px-3 text-sm font-semibold rounded-lg transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
             style={tab === id ? { background: '#E8A33D', color: '#0A0E1A' } : { color: '#94a3b8' }}>
@@ -94,6 +96,8 @@ export default function AdminSeo() {
         ))}
       </div>
 
+      {tab === 'score' && <SeoCommandCenter />}
+      {tab === 'offpage' && <OffPageManager notify={notify} />}
       {tab === 'health' && <SeoHealth />}
       {tab === 'pages' && <PagesSeo notify={notify} />}
 
