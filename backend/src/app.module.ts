@@ -12,6 +12,8 @@ import { BannersController } from './banners/banners.controller';
 import { GalleryController } from './gallery/gallery.controller';
 import { PagesController } from './pages/pages.controller';
 import { IntegrationsController } from './integrations/integrations.controller';
+import { SeoController } from './seo/seo.controller';
+import { SeoAnalyzerService } from './seo/seo-analyzer.service';
 
 @Module({
   imports: [
@@ -30,6 +32,8 @@ import { IntegrationsController } from './integrations/integrations.controller';
     GalleryController,
     PagesController,
     IntegrationsController,
+    SeoController,
   ],
+  providers: [SeoAnalyzerService],
 })
 export class AppModule {}

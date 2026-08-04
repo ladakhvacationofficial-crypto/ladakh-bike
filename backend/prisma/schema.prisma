@@ -102,6 +102,56 @@ model PageSeo {
   updatedAt   DateTime @default(now()) @updatedAt
 }
 
+// A scored snapshot of one page, produced by the SEO analyzer.
+model SeoAudit {
+  id            Int      @id @default(autoincrement())
+  path          String
+  url           String
+  score         Int      @default(0)   // 0–100 overall
+  grade         String   @default("F") // A–F
+  technical     Int      @default(0)   // pillar sub-scores (0–100)
+  content       Int      @default(0)
+  structured    Int      @default(0)
+  eeat          Int      @default(0)
+  linking       Int      @default(0)
+  authority     Int      @default(0)
+  targetKeyword String?
+  wordCount     Int      @default(0)
+  checks        Json?                  // full per-check results
+  createdAt     DateTime @default(now())
+
+  @@index([path, createdAt])
+}
+
+// Off-page signals. Manually tracked (or imported from Ahrefs/Semrush later) —
+// these can never be computed from our own HTML.
+model Backlink {
+  id           Int      @id @default(autoincrement())
+  sourceUrl    String
+  sourceDomain String
+  targetPath   String   @default("/")
+  anchorText   String?
+  type         String   @default("backlink") // backlink | pr | guest_post | directory | social
+  authority    Int?                          // DA/DR 0–100 if known
+  isDofollow   Boolean  @default(true)
+  status       String   @default("live")     // live | lost | pending
+  notes        String?
+  discoveredAt DateTime @default(now())
+
+  @@index([targetPath])
+}
+
+// The keyword each page is trying to rank for — drives on-page keyword checks.
+model KeywordTarget {
+  id       Int      @id @default(autoincrement())
+  path     String   @unique
+  keyword  String
+  secondary String?
+  volume   Int?
+  position Int?
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
 // Generic key/value store for integrations & API keys (Admin → Integrations).
 model AppSetting {
   key       String   @id
