@@ -87,8 +87,8 @@ export default function Header() {
               ))}
             </nav>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
-              <a href="tel:+919906000000" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 500, textDecoration: 'none', color: deskText, whiteSpace: 'nowrap' }}>
-                <Phone size={14} /> +91-99060-00000
+              <a href="tel:+919419999876" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 500, textDecoration: 'none', color: deskText, whiteSpace: 'nowrap' }}>
+                <Phone size={14} /> +91 94199 99876
               </a>
               <Link href="/packages" style={{ backgroundColor: '#1B4FE4', color: 'white', fontWeight: 700, fontSize: '13px', padding: '10px 22px', borderRadius: '9999px', textDecoration: 'none' }}>
                 Book a Trip
@@ -127,7 +127,7 @@ export default function Header() {
               style={{ width: '46px', height: '46px', borderRadius: '50%', backgroundColor: '#1B4FE4', color: 'white', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Search size={20} />
             </button>
-            <a href="tel:+919906000000"
+            <a href="tel:+919419999876"
               style={{ width: '46px', height: '46px', borderRadius: '50%', backgroundColor: '#1B4FE4', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
               <Phone size={20} />
             </a>

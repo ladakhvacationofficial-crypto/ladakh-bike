@@ -104,7 +104,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
   const highlights : string[] = Array.isArray(pkg.highlights)         ? pkg.highlights         : []
   const bikeOptions: any[]    = Array.isArray(pkg.bikeOptions)        ? pkg.bikeOptions        : []
   const cancelPol  : any[]    = Array.isArray(pkg.cancellationPolicy) ? pkg.cancellationPolicy : []
-  const waLink = `https://wa.me/919906000000?text=Hi%2C%20I%27m%20interested%20in%20${encodeURIComponent(pkg.title || '')}`
+  const waLink = `https://wa.me/919419999876?text=Hi%2C%20I%27m%20interested%20in%20${encodeURIComponent(pkg.title || '')}`
 
   // ── Shared sub-components ───────────────────────────────────────────────
   const ItineraryDays = () => (
@@ -331,7 +331,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
             <div className="w-full h-full flex items-center justify-between px-5">
               <div className="text-white">
                 <p className="font-bold text-sm">Welcome to Ladakh</p>
-                <p className="text-xs text-white/70">Srinagar-based · 2,500+ riders since 2015</p>
+                <p className="text-xs text-white/70">Leh-based · 2,500+ riders since 2015</p>
               </div>
               <a href={waLink} target="_blank" className="text-xs font-bold bg-white px-3 py-2 rounded-lg" style={{ color: BLUE }}>Enquire</a>
             </div>

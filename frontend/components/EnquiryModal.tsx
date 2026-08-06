@@ -53,7 +53,7 @@ export default function EnquiryModal({ open, onClose, packageTitle, packageId }:
       `Travel: ${form.travelMonth || 'Flexible'}\nGroup size: ${form.groupSize}\n` +
       (form.message ? `Note: ${form.message}` : '')
     )
-    window.open(`https://wa.me/919906000000?text=${waText}`, '_blank')
+    window.open(`https://wa.me/919419999876?text=${waText}`, '_blank')
     setStep('success')
     setLoading(false)
   }

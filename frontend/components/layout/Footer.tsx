@@ -37,7 +37,10 @@ export default function Footer() {
               </div>
             </div>
             <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.7, marginBottom: '16px' }}>
-              Srinagar-based bike trip experts. Riding the world's highest roads since 2015.
+              Leh-based bike trip experts. Riding the world&apos;s highest roads since 2015.
+            </p>
+            <p style={{ fontSize: '11px', color: 'rgba(232,163,61,0.85)', marginBottom: '16px', fontWeight: 600 }}>
+              A business unit of Ladakh Vacation
             </p>
             <div style={{ display: 'flex', gap: '8px' }}>
               {[InstagramIcon, FacebookIcon, YoutubeIcon].map((Icon, i) => (
@@ -82,14 +85,15 @@ export default function Footer() {
           <div>
             <h4 style={{ fontWeight: 700, color: '#fff', marginBottom: '16px', fontSize: '14px' }}>Contact Us</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <a href="tel:+919906000000" style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '13px', color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>
-                <Phone size={14} style={{ color: '#1B4FE4', marginTop: '2px', flexShrink: 0 }} />+91-99060-00000
+              <a href="tel:+919419999876" style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '13px', color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>
+                <Phone size={14} style={{ color: '#1B4FE4', marginTop: '2px', flexShrink: 0 }} />+91 94199 99876
               </a>
               <a href="mailto:info@welcometoladakh.com" style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '13px', color: 'rgba(255,255,255,0.5)', textDecoration: 'none' }}>
                 <Mail size={14} style={{ color: '#1B4FE4', marginTop: '2px', flexShrink: 0 }} />info@welcometoladakh.com
               </a>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '13px', color: 'rgba(255,255,255,0.5)' }}>
-                <MapPin size={14} style={{ color: '#1B4FE4', marginTop: '2px', flexShrink: 0 }} />Srinagar, J&K, India — 190001
+                <MapPin size={14} style={{ color: '#1B4FE4', marginTop: '2px', flexShrink: 0 }} />
+                <span>1st Floor, D Manzil, Zangsti<br/>Near Main Branch, SBI Bank<br/>Leh, Ladakh — 194101</span>
               </div>
             </div>
             <div style={{ marginTop: '16px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -102,7 +106,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-          <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)' }}>© 2026 Welcome to Ladakh. All rights reserved.</p>
+          <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)' }}>© 2026 Welcome to Ladakh — a business unit of Ladakh Vacation. All rights reserved.</p>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
             {[['Privacy Policy','/privacy-policy'], ['Terms of Service','/terms'], ['Cancellation Policy','/cancellation-policy']].map(([l, href]) => (
               <Link key={href} href={href} style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)', textDecoration: 'none' }}>{l}</Link>

@@ -11,7 +11,7 @@ export default function MobileBottomNav() {
     { label: 'Departures', href: '/#departures', icon: Calendar },
     {
       label: 'WhatsApp',
-      href: `https://wa.me/919906000000?text=Hi! I want to plan a Ladakh bike trip`,
+      href: `https://wa.me/919419999876?text=Hi! I want to plan a Ladakh bike trip`,
       icon: MessageCircle,
       external: true,
       highlight: true,

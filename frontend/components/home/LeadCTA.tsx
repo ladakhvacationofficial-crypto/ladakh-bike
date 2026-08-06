@@ -62,11 +62,11 @@ export default function LeadCTA() {
               Fill in your details and our trip experts will call you within 2 hours to plan your perfect Ladakh adventure.
             </p>
             <div className="flex flex-col gap-4">
-              <a href="tel:+919906000000" className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
+              <a href="tel:+919419999876" className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
                 <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
                   <Phone size={18} />
                 </div>
-                +91-99060-00000
+                +91 94199 99876
               </a>
               <a href="mailto:info@welcometoladakh.com" className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
                 <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">

@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="section-title mb-3">Contact</h2>
           <address className="not-italic">
             {SITE.name}<br />
-            {SITE.street}, {SITE.city}, {SITE.region} — {SITE.postalCode}, India<br />
+            {SITE.street}, {SITE.landmark}<br />{SITE.city}, {SITE.region} — {SITE.postalCode}, India<br />
             <a href={`mailto:${SITE.email}`} className="font-semibold" style={{ color: '#1B4FE4' }}>{SITE.email}</a> · {SITE.phoneDisplay}
           </address>
         </section>

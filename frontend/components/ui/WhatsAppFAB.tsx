@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion'
 
 export default function WhatsAppFAB() {
-  const wa = process.env.NEXT_PUBLIC_WHATSAPP || '919906000000'
+  const wa = process.env.NEXT_PUBLIC_WHATSAPP || '919419999876'
   return (
     <motion.a
       href={`https://wa.me/${wa}?text=Hi! I want to know more about Ladakh bike trips.`}

@@ -4,7 +4,7 @@ import LeadCTA from '@/components/home/LeadCTA'
 
 export const metadata = {
   title: 'About Us | Welcome to Ladakh',
-  description: 'Srinagar-based motorcycle tour operators running guided Ladakh expeditions since 2015. Local crew, backup vehicle, oxygen on board.',
+  description: 'Leh-based motorcycle tour operators running guided Ladakh expeditions since 2015. A business unit of Ladakh Vacation. Local crew, backup vehicle, oxygen on board.',
 }
 
 const STATS = [
@@ -15,7 +15,7 @@ const STATS = [
 ]
 
 const VALUES = [
-  { Icon: MapPin, title: 'We actually live here', body: 'We are based in Srinagar, not booking desks in another city. Our captains have ridden these passes since before they were on anyone’s bucket list.' },
+  { Icon: MapPin, title: 'We actually live here', body: 'We are based in Leh, not booking desks in another city. Our captains have ridden these passes since before they were on anyone’s bucket list.' },
   { Icon: ShieldCheck, title: 'Safety is not an upsell', body: 'Every group rides with a backup vehicle, a mechanic, oxygen cylinders and a first-aid kit. Acclimatisation days are built into the itinerary, never skipped to save a night.' },
   { Icon: Wrench, title: 'Bikes that are ready', body: 'Serviced Royal Enfields and KTMs checked before every departure, with spares and a mechanic riding along the route.' },
   { Icon: Users, title: 'Small groups', body: 'Capped batches so nobody is riding alone at the back. You get a captain who knows your name and your pace.' },
@@ -29,9 +29,10 @@ export default function AboutPage() {
         <div aria-hidden className="absolute inset-0" style={{ backgroundImage: 'url(/images/hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(120deg,rgba(10,14,26,.92) 0%,rgba(15,61,222,.7) 100%)' }} />
         <div className="max-w-5xl mx-auto px-4 py-20 lg:py-24 relative">
-          <p className="text-white/60 font-semibold text-sm tracking-widest uppercase mb-3">About Us</p>
+          <p className="text-white/60 font-semibold text-sm tracking-widest uppercase mb-2">About Us</p>
+          <p className="text-white/45 text-sm mb-3">A business unit of Ladakh Vacation</p>
           <h1 className="text-3xl lg:text-5xl font-bold text-white leading-tight mb-5 max-w-2xl">
-            A Srinagar crew that rides the Himalayas for a living.
+            A Ladakhi crew that rides the Himalayas for a living.
           </h1>
           <p className="text-white/75 text-lg max-w-2xl leading-relaxed">
             Welcome to Ladakh has been putting riders on the world&apos;s highest motorable roads since 2015 —
@@ -101,9 +102,9 @@ export default function AboutPage() {
         <div className="grid gap-8 md:grid-cols-2 items-center">
           <div>
             <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-2">Recognised &amp; Registered</p>
-            <h2 className="section-title mb-4">A registered J&amp;K tour operator</h2>
+            <h2 className="section-title mb-4">A registered Ladakh tour operator</h2>
             <p className="text-gray-600 leading-relaxed mb-5">
-              We operate as a registered travel business in Jammu &amp; Kashmir, with the permits and paperwork
+              We operate as a registered travel business in Ladakh, with the permits and paperwork
               handled for every inner-line area on our routes — so you can focus on the ride.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -118,14 +119,14 @@ export default function AboutPage() {
               <span className="font-bold">Talk to a real person</span>
             </div>
             <div className="space-y-3 text-sm">
-              <a href="tel:+919906000000" className="flex items-center gap-3 text-white/85 hover:text-white transition-colors">
-                <Phone size={16} /> +91-99060-00000
+              <a href="tel:+919419999876" className="flex items-center gap-3 text-white/85 hover:text-white transition-colors">
+                <Phone size={16} /> +91 94199 99876
               </a>
               <a href="mailto:info@welcometoladakh.com" className="flex items-center gap-3 text-white/85 hover:text-white transition-colors">
                 <Mail size={16} /> info@welcometoladakh.com
               </a>
               <p className="flex items-center gap-3 text-white/70">
-                <MapPin size={16} /> Srinagar, J&amp;K, India — 190001
+                <MapPin size={16} /> 1st Floor, D Manzil, Zangsti, Leh, Ladakh — 194101
               </p>
             </div>
             <Link href="/packages"

@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Camera, PanelTop, Images, UploadCloud, Trash2, ExternalLink, X, Check, ImageIcon, Plus, Pencil, GalleryHorizontalEnd } from 'lucide-react'
-import { getPackages, updatePkg, getCategories, updateCategory, getBanners, createBanner, updateBanner, deleteBanner, getGallery, createGallery, updateGallery, deleteGallery, getBikesAdmin, updateBike } from '@/lib/adminApi'
+import { getPackages, updatePkg, getCategories, updateCategory, getBanners, createBanner, updateBanner, deleteBanner, getGallery, createGallery, updateGallery, deleteGallery } from '@/lib/adminApi'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
 const STATIC = API.replace(/\/api\/?$/, '')
@@ -17,11 +17,7 @@ type Tab = 'cover' | 'banner' | 'gallery'
 const EMPTY_BANNER = { id: null, title: '', subtitle: '', tag: '', price: '', ctaText: 'Explore Packages', ctaHref: '/packages', image: '', gradient: 'linear-gradient(135deg, #0A1628 0%, #1B3A8C 100%)', sortOrder: 0, isActive: true }
 
 export default function AdminUploads() {
-  const [section,   setSection]   = useState<'packages'|'categories'|'banners'|'gallery'|'bikes'>('packages')
-  const [bikes,     setBikes]     = useState<any[]>([])
-  const [bikeBusy,  setBikeBusy]  = useState<number|null>(null)
-  const bikeRef = useRef<HTMLInputElement>(null)
-  const bikeTarget = useRef<any>(null)
+  const [section,   setSection]   = useState<'packages'|'categories'|'banners'|'gallery'>('packages')
   const [packages,  setPackages]  = useState<any[]>([])
   const [cats,      setCats]      = useState<any[]>([])
   const [banners,   setBanners]   = useState<any[]>([])
@@ -48,7 +44,6 @@ export default function AdminUploads() {
     getCategories().then(d => { if (d) setCats(d) })
     getBanners().then(d => { if (d) setBanners(d) })
     getGallery().then(d => { if (d) setGallery(d) })
-    getBikesAdmin().then(d => { if (d) setBikes(d) })
   }, [])
 
   const notify = (msg: string, ok = true) => {
@@ -124,28 +119,6 @@ export default function AdminUploads() {
     await deleteBanner(b.id)
     setBanners(bs => bs.filter(x => x.id !== b.id))
     notify('Banner deleted')
-  }
-
-  const uploadBikeImg = async (bike: any, file: File) => {
-    setBikeBusy(bike.id)
-    const url = await doUpload(file)
-    if (url) {
-      const r = await updateBike(bike.id, { ...bike, image: url })
-      if (r) { setBikes(bs => bs.map(b => b.id === bike.id ? r : b)); notify(`${bike.name} photo saved`) }
-    }
-    setBikeBusy(null)
-  }
-
-  const clearBikeImg = async (bike: any) => {
-    setBikeBusy(bike.id)
-    const r = await updateBike(bike.id, { ...bike, image: null })
-    if (r) { setBikes(bs => bs.map(b => b.id === bike.id ? r : b)); notify('Photo removed') }
-    setBikeBusy(null)
-  }
-
-  const toggleBike = async (bike: any) => {
-    const r = await updateBike(bike.id, { ...bike, isAvailable: !bike.isAvailable })
-    if (r) setBikes(bs => bs.map(b => b.id === bike.id ? r : b))
   }
 
   const uploadGalleryImg = async (file: File) => {
@@ -285,7 +258,7 @@ export default function AdminUploads() {
 
       {/* Section switch */}
       <div className="flex gap-1 rounded-xl p-1 max-w-xl" style={{ background: '#131A2A' }}>
-        {(['packages','categories','banners','gallery','bikes'] as const).map(s => (
+        {(['packages','categories','banners','gallery'] as const).map(s => (
           <button key={s} onClick={() => setSection(s)}
             className="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all capitalize"
             style={section === s ? { background: '#E8A33D', color: '#0A0E1A' } : { color: '#94a3b8', background: 'transparent' }}>
@@ -293,87 +266,6 @@ export default function AdminUploads() {
           </button>
         ))}
       </div>
-
-      {/* ── BIKES SECTION (fleet photos for /bikes) ─────────────────────────── */}
-      {section === 'bikes' && (
-        <div className="space-y-4">
-          <input ref={bikeRef} type="file" accept="image/*" className="hidden"
-            onChange={e => {
-              const f = e.target.files?.[0]
-              if (f && bikeTarget.current) uploadBikeImg(bikeTarget.current, f)
-              e.target.value = ''
-            }}/>
-          <p className="text-xs text-slate-500">
-            Photos for the public <a href="/bikes" target="_blank" className="text-blue-400 hover:underline">Our Bikes</a> page.
-            Landscape shots of the actual bike work best (roughly 1200×800). Without a photo the card shows a styled gradient.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {bikes.map(b => (
-              <div key={b.id} className="rounded-2xl overflow-hidden" style={PANEL}>
-                <div className="relative" style={{ height: '150px', background: 'linear-gradient(140deg,#1c2436,#0A1628)' }}>
-                  {b.image ? (
-                    <img src={b.image} alt={b.name} className="w-full h-full object-cover"
-                      onError={e => { (e.target as any).style.display = 'none' }}/>
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-slate-600">
-                      <ImageIcon size={22}/>
-                      <span className="text-[11px] mt-1">No photo yet</span>
-                    </div>
-                  )}
-                  <div className="absolute top-2 left-2 flex gap-1.5">
-                    <span className="text-[9px] font-bold px-2 py-1 rounded-full bg-black/60 text-white capitalize">{b.category}</span>
-                    {b.isIncluded && <span className="text-[9px] font-bold px-2 py-1 rounded-full bg-green-500 text-white">INCLUDED</span>}
-                  </div>
-                  {!b.isAvailable && (
-                    <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(10,14,26,0.7)' }}>
-                      <span className="text-[11px] font-bold text-slate-300">HIDDEN FROM SITE</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-[10px] uppercase tracking-widest text-slate-500">{b.brand}</p>
-                      <p className="text-sm font-semibold text-white truncate">{b.name}</p>
-                      <p className="text-[11px] text-slate-500">
-                        {b.engineCc}cc · {b.power}
-                        {b.isIncluded ? ' · included' : b.upgradePrice > 0 ? ` · +₹${b.upgradePrice.toLocaleString('en-IN')}` : ` · ₹${(b.pricePerDay||0).toLocaleString('en-IN')}/day`}
-                      </p>
-                    </div>
-                    <label className="flex items-center gap-1.5 cursor-pointer flex-shrink-0" onClick={() => toggleBike(b)}>
-                      <div className={`w-9 h-5 rounded-full relative transition-all ${b.isAvailable ? 'bg-green-500' : 'bg-slate-700'}`}>
-                        <div className={`w-4 h-4 bg-white rounded-full absolute top-0.5 transition-transform ${b.isAvailable ? 'translate-x-4' : 'translate-x-0.5'}`}/>
-                      </div>
-                    </label>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button onClick={() => { bikeTarget.current = b; bikeRef.current?.click() }}
-                      disabled={bikeBusy === b.id}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-white px-3 py-2 rounded-lg disabled:opacity-50"
-                      style={{ background: '#1c2436' }}>
-                      <UploadCloud size={14}/> {bikeBusy === b.id ? 'Uploading…' : b.image ? 'Replace photo' : 'Upload photo'}
-                    </button>
-                    {b.image && (
-                      <button onClick={() => clearBikeImg(b)} disabled={bikeBusy === b.id}
-                        className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50 px-2 py-2">
-                        Remove
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-            {bikes.length === 0 && (
-              <div className="rounded-2xl p-8 text-center text-slate-500 text-sm md:col-span-2" style={PANEL}>
-                No bikes found. Run the fleet seed script to populate them.
-              </div>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* ── GALLERY SECTION ("Stories from the Road") ───────────────────────── */}
       {section === 'gallery' && (

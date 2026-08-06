@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { LayoutDashboard, Mountain, ClipboardList, Images, Search, Plug, Globe, LogOut, Menu, Plus, FileText } from 'lucide-react'
+import { LayoutDashboard, Mountain, ClipboardList, Images, Search, Plug, Globe, LogOut, Menu, Plus, FileText, Bike } from 'lucide-react'
 import { isLoggedIn, logout } from '@/lib/adminApi'
 
 const NAV = [
@@ -10,6 +10,7 @@ const NAV = [
   { href: '/admin/bookings', Icon: ClipboardList,   label: 'Leads (CRM)' },
   { href: '/admin/sales',    Icon: FileText,        label: 'Quotes & Payments' },
   { href: '/admin/packages', Icon: Mountain,        label: 'Packages'  },
+  { href: '/admin/bikes',    Icon: Bike,            label: 'Bikes'     },
   { href: '/admin/uploads',  Icon: Images,          label: 'Photos'    },
   { href: '/admin/seo',      Icon: Search,          label: 'SEO & Blog' },
   { href: '/admin/integrations', Icon: Plug,        label: 'Integrations' },

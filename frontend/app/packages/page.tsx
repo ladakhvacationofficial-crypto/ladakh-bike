@@ -157,7 +157,7 @@ export default function PackagesPage() {
       {/* Hero */}
       <div className="text-white py-10 px-4 lg:py-16 lg:px-8" style={{ background: 'linear-gradient(135deg,#0d1b2a,#1e3a5f)' }}>
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-blue-300 text-sm font-medium mb-2">Srinagar-based since 2015 · 2,500+ riders</p>
+          <p className="text-blue-300 text-sm font-medium mb-2">Leh-based since 2015 · 2,500+ riders</p>
           <h1 className="text-2xl lg:text-4xl font-bold mb-3">Ladakh Bike Trips & Expeditions</h1>
           <p className="text-white/70 text-sm lg:text-base mb-6">Hand-crafted routes through the world's highest motorable roads</p>
           {/* Search */}
@@ -253,7 +253,7 @@ export default function PackagesPage() {
           <div className="mt-12 text-center py-10 px-6 rounded-2xl text-white" style={{ background: 'linear-gradient(135deg,#1469FF,#0d1b2a)' }}>
             <h2 className="text-xl font-bold mb-2">Can't find what you're looking for?</h2>
             <p className="text-white/70 text-sm mb-5">Tell us your dates and preferences — we'll build a custom trip just for you.</p>
-            <a href="https://wa.me/919906000000?text=Hi%2C+I+want+a+custom+Ladakh+trip"
+            <a href="https://wa.me/919419999876?text=Hi%2C+I+want+a+custom+Ladakh+trip"
               target="_blank"
               className="inline-flex items-center gap-2 bg-white font-bold text-sm px-6 py-3 rounded-xl transition-opacity hover:opacity-90"
               style={{ color: BLUE }}>

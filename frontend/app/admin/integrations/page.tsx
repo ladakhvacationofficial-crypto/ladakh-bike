@@ -24,7 +24,7 @@ const GROUPS: { title: string; Icon: any; note: string; fields: F[] }[] = [
     ['instagram_url', 'Instagram URL'],
     ['facebook_url', 'Facebook URL'],
     ['youtube_url', 'YouTube URL'],
-    ['whatsapp_number', 'WhatsApp Number (e.g. 919906000000)'],
+    ['whatsapp_number', 'WhatsApp Number (e.g. 919419999876)'],
   ]},
   { title: 'Messaging', Icon: MessageSquare, note: 'Automated SMS / email to leads.', fields: [
     ['twilio_account_sid', 'Twilio Account SID'],

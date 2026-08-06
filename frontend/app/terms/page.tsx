@@ -109,7 +109,7 @@ export default function TermsPage() {
         <section>
           <h2 className="section-title mb-3">Governing law</h2>
           <p>
-            These terms are governed by the laws of India, and the courts at Srinagar, Jammu &amp; Kashmir have
+            These terms are governed by the laws of India, and the courts at Leh, Ladakh have
             jurisdiction over any dispute.
           </p>
         </section>
@@ -117,7 +117,7 @@ export default function TermsPage() {
         <section>
           <h2 className="section-title mb-3">Contact</h2>
           <address className="not-italic">
-            {SITE.name} · {SITE.street}, {SITE.city}, {SITE.region} — {SITE.postalCode}, India<br />
+            {SITE.name} ({SITE.parentNote}) · {SITE.street}, {SITE.landmark}, {SITE.city}, {SITE.region} — {SITE.postalCode}, India<br />
             <a href={`mailto:${SITE.email}`} className="font-semibold" style={{ color: '#1B4FE4' }}>{SITE.email}</a> · {SITE.phoneDisplay}
           </address>
         </section>

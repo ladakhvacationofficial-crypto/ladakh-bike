@@ -5,7 +5,7 @@ import { SITE, organizationLd, breadcrumbLd, JsonLd } from '@/lib/siteData'
 
 export const metadata = {
   title: 'Contact Us | Welcome to Ladakh — Srinagar Bike Tour Operator',
-  description: 'Call, WhatsApp or email our Srinagar office to plan your Ladakh motorcycle trip. Office hours, address and a direct enquiry form.',
+  description: 'Call, WhatsApp or email our Leh office to plan your Ladakh motorcycle trip. Office hours, address and a direct enquiry form.',
   alternates: { canonical: `${SITE.url}/contact` },
 }
 
@@ -42,9 +42,10 @@ export default function ContactPage() {
           <nav aria-label="Breadcrumb" className="text-white/50 text-xs mb-4">
             <Link href="/" className="hover:text-white transition-colors">Home</Link> <span className="mx-1.5">/</span> <span className="text-white/80">Contact</span>
           </nav>
-          <h1 className="text-3xl lg:text-5xl font-bold text-white mb-4">Contact Us</h1>
+          <h1 className="text-3xl lg:text-5xl font-bold text-white mb-3">Contact Us</h1>
+          <p className="text-white/50 text-sm mb-4">{SITE.parentNote}</p>
           <p className="text-white/75 text-lg max-w-2xl leading-relaxed">
-            We&apos;re a Srinagar-based team, not a call centre. Ring us, message us on WhatsApp, or drop by the office —
+            We&apos;re a Leh-based team, not a call centre. Ring us, message us on WhatsApp, or drop by the office —
             you&apos;ll speak to someone who has actually ridden the route you&apos;re asking about.
           </p>
         </div>
@@ -80,7 +81,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-gray-900 text-sm">Address</p>
                   <address className="not-italic text-gray-600 text-sm leading-relaxed">
-                    {SITE.street}, {SITE.city}<br />{SITE.region}, India — {SITE.postalCode}
+                    {SITE.street}<br />{SITE.landmark}<br />{SITE.city}, {SITE.region}, India — {SITE.postalCode}
                   </address>
                 </div>
               </div>
@@ -109,8 +110,8 @@ export default function ContactPage() {
           {/* Map */}
           <div className="rounded-2xl overflow-hidden border border-gray-200 min-h-[300px]">
             <iframe
-              title="Our location in Srinagar"
-              src="https://www.google.com/maps?q=Srinagar,Jammu%20and%20Kashmir,India&output=embed"
+              title="Our office in Zangsti, Leh"
+              src="https://www.google.com/maps?q=Zangsti%2C%20Leh%2C%20Ladakh%20194101&output=embed"
               width="100%" height="100%" style={{ border: 0, minHeight: '300px' }}
               loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
           </div>

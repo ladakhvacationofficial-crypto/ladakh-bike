@@ -76,7 +76,7 @@ export default function MobileHero() {
 
         {/* 2 white circle buttons */}
         <div style={{ display: 'flex', gap: '10px' }}>
-          <a href="tel:+919906000000"
+          <a href="tel:+919419999876"
             style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.92)', color: '#374151', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
             <Phone size={20} />
           </a>
