@@ -46,7 +46,7 @@ export default function AdminDashboard() {
   if (loading) return <div className="text-slate-400 animate-pulse text-sm py-10">Loading dashboard…</div>
   if (!d) return <div className="text-slate-400 text-sm py-10">Could not load dashboard data.</div>
 
-  const { kpis, pipeline, hot, series, bySource, departureBoard, demand, recent, alerts } = d
+  const { kpis, finance, pipeline, hot, series, bySource, departureBoard, demand, recent, alerts } = d
   const hasLeads = kpis.totalLeads > 0
 
   const funnel = {
@@ -119,6 +119,16 @@ export default function AdminDashboard() {
         <Kpi Icon={Wallet}  label="Avg deal value"  value={compact(kpis.avgDealValue)}  tint="#f472b6" />
         <Kpi Icon={PkgIcon} label="Active trips"    value={kpis.activePackages}         tint="#94a3b8" sub={`${departureBoard.length} upcoming departures`} />
       </div>
+
+      {/* Finance row — from quotations & payments */}
+      {finance && (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <Kpi Icon={Wallet}  label="Payments received" value={compact(finance.received)}    tint="#22c55e" sub={`of ${compact(finance.acceptedValue)} accepted`} />
+          <Kpi Icon={Wallet}  label="Outstanding"       value={compact(finance.outstanding)} tint="#ef4444" sub="due on accepted quotes" />
+          <Kpi Icon={Target}  label="Quotes sent"       value={finance.quotesSent}           tint="#38bdf8" sub={`${finance.quotesAccepted} accepted`} />
+          <Kpi Icon={Percent} label="Quote win rate"    value={`${finance.quoteWinRate}%`}   tint="#a78bfa" />
+        </div>
+      )}
 
       {/* Pipeline + trend */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

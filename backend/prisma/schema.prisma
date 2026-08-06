@@ -54,6 +54,7 @@ model Package {
   isActive        Boolean     @default(true)
   departures      Departure[]
   bookings        Booking[]
+  quotations      Quotation[]
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
 }
@@ -86,6 +87,8 @@ model Booking {
   message     String?
   notes       String?
   status      String   @default("new")
+  quotations  Quotation[]
+  payments    Payment[]
   createdAt   DateTime @default(now())
 }
 
@@ -100,6 +103,84 @@ model PageSeo {
   ogImage     String?
   noindex     Boolean  @default(false)
   updatedAt   DateTime @default(now()) @updatedAt
+}
+
+// A priced offer sent to a lead. Line items live in `items` as JSON.
+model Quotation {
+  id            Int       @id @default(autoincrement())
+  quoteNumber   String    @unique
+  bookingId     Int?
+  booking       Booking?  @relation(fields: [bookingId], references: [id])
+  packageId     Int?
+  package       Package?  @relation(fields: [packageId], references: [id])
+  customerName  String
+  customerEmail String?
+  customerPhone String?
+  pax           Int       @default(1)
+  travelDate    DateTime?
+  validUntil    DateTime?
+  items         Json?     // [{ description, qty, unitPrice, total }]
+  subtotal      Int       @default(0)
+  discount      Int       @default(0)
+  taxPercent    Float     @default(5)
+  taxAmount     Int       @default(0)
+  total         Int       @default(0)
+  status        String    @default("draft") // draft|sent|accepted|rejected|expired
+  notes         String?
+  terms         String?
+  sentAt        DateTime?
+  payments      Payment[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+
+  @@index([status])
+}
+
+// Money actually received (or refunded) against a quotation / booking.
+model Payment {
+  id          Int        @id @default(autoincrement())
+  quotationId Int?
+  quotation   Quotation? @relation(fields: [quotationId], references: [id])
+  bookingId   Int?
+  booking     Booking?   @relation(fields: [bookingId], references: [id])
+  amount      Int
+  type        String     @default("advance")  // advance|balance|refund
+  method      String     @default("upi")      // cash|upi|bank|card|razorpay|other
+  reference   String?
+  status      String     @default("received") // pending|received|failed
+  paidAt      DateTime   @default(now())
+  notes       String?
+  createdAt   DateTime   @default(now())
+
+  @@index([status])
+}
+
+// The rental fleet shown on the public /bikes page.
+model Bike {
+  id              Int      @id @default(autoincrement())
+  name            String
+  slug            String   @unique
+  brand           String
+  category        String   @default("adventure") // adventure|cruiser|lightweight|premium
+  engineCc        Int?
+  power           String?
+  torque          String?
+  weightKg        Int?
+  seatHeightMm    Int?
+  groundClearance Int?
+  fuelTankL       Float?
+  mileage         String?
+  pricePerDay     Int?
+  upgradePrice    Int      @default(0)   // surcharge on a package, 0 = included
+  isIncluded      Boolean  @default(false)
+  bestFor         String?
+  description     String?
+  features        String[]
+  image           String?
+  rating          Float?   @default(4.7)
+  isAvailable     Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
 }
 
 // A scored snapshot of one page, produced by the SEO analyzer.

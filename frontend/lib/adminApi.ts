@@ -16,6 +16,18 @@ export const adminLogin = (u: string, p: string) =>
 
 export const getStats     = ()           => call('/admin/dashboard')
 export const getOverview  = ()           => call('/admin/overview')
+
+// ── Quotations, payments, bikes ──
+export const getQuotes     = ()            => call('/quotations')
+export const createQuote   = (d: any)      => call('/quotations', { method: 'POST', body: JSON.stringify(d) })
+export const updateQuote   = (id: any, d: any) => call(`/quotations/${id}`, { method: 'PUT', body: JSON.stringify(d) })
+export const deleteQuote   = (id: any)     => call(`/quotations/${id}`, { method: 'DELETE' })
+export const getPayments   = (qid?: any)   => call(`/payments${qid ? `?quotationId=${qid}` : ''}`)
+export const addPayment    = (d: any)      => call('/payments', { method: 'POST', body: JSON.stringify(d) })
+export const deletePayment = (id: any)     => call(`/payments/${id}`, { method: 'DELETE' })
+export const getFinance    = ()            => call('/finance/summary')
+export const getBikesAdmin = ()            => call('/bikes/all')
+export const updateBike    = (id: any, d: any) => call(`/bikes/${id}`, { method: 'PUT', body: JSON.stringify(d) })
 export const getPackages  = ()           => call('/packages')
 export const createPkg    = (d: any)      => call('/packages', { method: 'POST', body: JSON.stringify(d) })
 export const updatePkg    = (id: any, d: any) => call(`/packages/${id}`, { method: 'PUT', body: JSON.stringify(d) })

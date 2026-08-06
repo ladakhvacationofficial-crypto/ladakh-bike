@@ -51,7 +51,7 @@ export class DashboardController {
     const since60 = new Date(now.getTime() - 60 * DAY);
     const todayStart = new Date(now); todayStart.setHours(0, 0, 0, 0);
 
-    const [leads, packages, departures] = await Promise.all([
+    const [leads, packages, departures, quotes, paymentRows] = await Promise.all([
       this.prisma.booking.findMany({
         orderBy: { createdAt: 'desc' },
         include: { package: { select: { title: true, slug: true, discountedPrice: true } } },
@@ -66,7 +66,27 @@ export class DashboardController {
         take: 8,
         include: { package: { select: { title: true, slug: true, duration: true, discountedPrice: true } } },
       }),
+      this.prisma.quotation.findMany(),
+      this.prisma.payment.findMany({ where: { status: 'received' } }),
     ]);
+
+    // Money actually moved, vs money promised on accepted quotes.
+    const received = paymentRows.reduce(
+      (s: number, p: any) => s + (p.type === 'refund' ? -p.amount : p.amount), 0,
+    );
+    const acceptedValue = quotes
+      .filter((q: any) => q.status === 'accepted')
+      .reduce((s: number, q: any) => s + q.total, 0);
+    const finance = {
+      quotesSent: quotes.filter((q: any) => q.status === 'sent').length,
+      quotesAccepted: quotes.filter((q: any) => q.status === 'accepted').length,
+      quoteWinRate: quotes.length
+        ? Math.round((quotes.filter((q: any) => q.status === 'accepted').length / quotes.length) * 100)
+        : 0,
+      received,
+      acceptedValue,
+      outstanding: Math.max(0, acceptedValue - received),
+    };
 
     // Lead value: the linked package price if we have one, otherwise infer it by
     // matching the free-text destination against package titles/routes. Falls back
@@ -216,6 +236,10 @@ export class DashboardController {
     if (risky.length) alerts.push({ level: 'high', text: `${risky.length} departure${risky.length > 1 ? 's are' : ' is'} under 50% full within 3 weeks` });
     if (kpis.newToday === 0) alerts.push({ level: 'med', text: 'No new enquiries yet today' });
 
-    return { kpis, pipeline, hot, series, bySource, departureBoard, demand, recent, alerts };
+    if (finance.outstanding > 0) {
+      alerts.push({ level: 'high', text: `${(finance.outstanding).toLocaleString('en-IN')} outstanding across accepted quotations` });
+    }
+
+    return { kpis, finance, pipeline, hot, series, bySource, departureBoard, demand, recent, alerts };
   }
 }
