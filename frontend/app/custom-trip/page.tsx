@@ -5,7 +5,7 @@ import { SITE, breadcrumbLd, JsonLd } from '@/lib/siteData'
 
 export const metadata = {
   title: 'Custom Ladakh Trips — Private, Corporate & Tailor-Made Itineraries',
-  description: 'Build a Ladakh motorcycle trip around your own dates, pace and budget. Private groups, couples, solo riders and corporate offsites — planned by our Srinagar team.',
+  description: 'Build a Ladakh motorcycle trip around your own dates, pace and budget. Private groups, couples, solo riders and corporate offsites — planned by our Leh team.',
   alternates: { canonical: `${SITE.url}/custom-trip` },
 }
 

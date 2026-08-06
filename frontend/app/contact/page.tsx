@@ -4,7 +4,7 @@ import LeadCTA from '@/components/home/LeadCTA'
 import { SITE, organizationLd, breadcrumbLd, JsonLd } from '@/lib/siteData'
 
 export const metadata = {
-  title: 'Contact Us | Welcome to Ladakh — Srinagar Bike Tour Operator',
+  title: 'Contact Us | Welcome to Ladakh — Leh Bike Tour Operator',
   description: 'Call, WhatsApp or email our Leh office to plan your Ladakh motorcycle trip. Office hours, address and a direct enquiry form.',
   alternates: { canonical: `${SITE.url}/contact` },
 }
