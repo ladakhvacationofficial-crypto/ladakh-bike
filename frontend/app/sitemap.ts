@@ -31,7 +31,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE.url}/terms`,              lastModified: now, changeFrequency: 'yearly',  priority: 0.3 },
   ]
 
-  const [packages, blogs] = await Promise.all([get('/packages'), get('/blogs')])
+  const [packages, blogs, bikes] = await Promise.all([get('/packages'), get('/blogs'), get('/bikes')])
+
+  const bikeRoutes: MetadataRoute.Sitemap = bikes.map((b: any) => ({
+    url: `${SITE.url}/bikes/${b.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
 
   const packageRoutes: MetadataRoute.Sitemap = packages.map((p: any) => ({
     url: `${SITE.url}/packages/${p.slug}`,
@@ -47,5 +54,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticRoutes, ...packageRoutes, ...blogRoutes]
+  return [...staticRoutes, ...packageRoutes, ...bikeRoutes, ...blogRoutes]
 }

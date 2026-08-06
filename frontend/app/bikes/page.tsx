@@ -216,10 +216,10 @@ export default async function BikesPage() {
                     )}
 
                     <div className="flex flex-wrap gap-2">
-                      <Link href="/packages"
+                      <Link href={`/bikes/${b.slug}`}
                         className="inline-flex items-center gap-1.5 text-white text-sm font-bold px-4 py-2.5 rounded-xl"
                         style={{ background: '#1B4FE4' }}>
-                        Trips with this bike <ArrowRight size={15} />
+                        Full specs &amp; details <ArrowRight size={15} />
                       </Link>
                       <a href={`https://wa.me/${SITE.whatsapp}?text=Hi, I want to ride the ${b.brand} ${b.name} in Ladakh`}
                         target="_blank" rel="noopener noreferrer"
@@ -260,7 +260,7 @@ export default async function BikesPage() {
                   {bikes.map((b: any) => (
                     <tr key={b.id} className="border-t border-gray-100 hover:bg-gray-50/60">
                       <td className="px-4 py-3">
-                        <a href={`#${b.slug}`} className="font-semibold text-gray-900 hover:text-blue-700">{b.name}</a>
+                        <Link href={`/bikes/${b.slug}`} className="font-semibold text-gray-900 hover:text-blue-700">{b.name}</Link>
                         <div className="text-[11px] text-gray-400">{b.brand}</div>
                       </td>
                       <td className="px-4 py-3 text-gray-600">{b.engineCc} cc</td>
