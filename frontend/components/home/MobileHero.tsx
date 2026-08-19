@@ -60,7 +60,7 @@ export default function MobileHero() {
       {/* ── Logo row ── */}
       <div style={{ padding: '14px 16px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-          <img src="/logo.jpg" alt="Welcome to Ladakh Logo" style={{ height: '48px', borderRadius: '4px', objectFit: 'contain' }} />
+          <img src="/logo.png" alt="Welcome to Ladakh Logo" style={{ height: '48px', borderRadius: '4px', objectFit: 'contain' }} />
         </Link>
 
         {/* 2 white circle buttons */}

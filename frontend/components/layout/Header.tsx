@@ -72,8 +72,22 @@ export default function Header() {
           transition: 'all 0.3s', padding: '14px 0',
         }}>
           <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+            {/* The logo artwork is ~half dark, so on the transparent dark header it is
+                given a deliberate light "chip" rather than floating as a raw rectangle.
+                Once scrolled the header is white, so the chip disappears into it. */}
             <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
-              <img src="/logo.jpg" alt="Welcome to Ladakh Logo" style={{ height: '48px', objectFit: 'contain' }} />
+              <span style={{
+                display: 'inline-flex', alignItems: 'center',
+                padding: scrolled ? '0' : '7px 14px',
+                borderRadius: '14px',
+                background: scrolled ? 'transparent' : 'rgba(255,255,255,0.94)',
+                boxShadow: scrolled ? 'none' : '0 4px 18px rgba(10,14,26,0.25)',
+                backdropFilter: scrolled ? 'none' : 'blur(4px)',
+                transition: 'all 0.3s',
+              }}>
+                <img src="/logo.png" alt="Welcome to Ladakh — Ladakh motorcycle tours"
+                  style={{ height: scrolled ? '48px' : '40px', objectFit: 'contain', display: 'block', transition: 'height 0.3s' }} />
+              </span>
             </Link>
             <nav style={{ display: 'flex', alignItems: 'center', gap: '4px', flex: 1, justifyContent: 'center' }}>
               {navLinks.map(link => (
@@ -109,7 +123,7 @@ export default function Header() {
         }}>
           {/* Small logo — just icon */}
           <Link href="/" style={{ textDecoration: 'none' }}>
-            <img src="/logo.jpg" alt="Welcome to Ladakh Logo" style={{ height: '44px', borderRadius: '4px', objectFit: 'contain' }} />
+            <img src="/logo.png" alt="Welcome to Ladakh — Ladakh motorcycle tours" style={{ height: '44px', objectFit: 'contain', display: 'block' }} />
           </Link>
 
           {/* 3 blue circle buttons */}
