@@ -9,7 +9,9 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.welcometoladakh.com',
   phoneDisplay: '+91 94199 99876',
   phoneHref: '+919419999876',
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || '919419999876',
+  // Deliberately NOT read from env: a stale NEXT_PUBLIC_WHATSAPP in Vercel
+  // silently overrode this and kept publishing the old number.
+  whatsapp: '919419999876',
   email: 'info@welcometoladakh.com',
   street: '1st Floor, D Manzil, Zangsti',
   landmark: 'Near Main Branch, SBI Bank',

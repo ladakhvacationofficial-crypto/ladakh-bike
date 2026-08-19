@@ -78,7 +78,7 @@ export default function BookingClient({ pkg, departures }: { pkg: any, departure
             Our team will contact you shortly on WhatsApp to share the UPI details to collect the {Rs(bookingAmount * form.pax)} booking advance and confirm your slots.
           </p>
           <div className="flex flex-col gap-3">
-            <a href={`https://wa.me/919906000000?text=${encodeURIComponent(`Hi, I just submitted a booking request for ${pkg.title}.`)}`} 
+            <a href={`https://wa.me/919419999876?text=${encodeURIComponent(`Hi, I just submitted a booking request for ${pkg.title}.`)}`} 
                target="_blank" rel="noopener noreferrer"
                className="w-full py-3.5 rounded-xl text-white font-bold text-sm bg-green-500 hover:bg-green-600 transition-colors flex items-center justify-center">
               Message us on WhatsApp
