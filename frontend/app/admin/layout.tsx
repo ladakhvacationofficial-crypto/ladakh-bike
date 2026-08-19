@@ -61,7 +61,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {/* Logo */}
         <div className="p-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
           <div className="flex items-center gap-3">
-            <LogoMark />
+            <img src="/logo.jpg" alt="Logo" style={{ height: '36px', borderRadius: '4px', objectFit: 'contain' }} />
             <div>
               <div className="text-white font-bold text-sm leading-tight">Welcome to Ladakh</div>
               <div className="text-xs" style={{ color: '#E8A33D' }}>Admin Console</div>

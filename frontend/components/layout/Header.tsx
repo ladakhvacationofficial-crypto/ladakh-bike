@@ -72,12 +72,8 @@ export default function Header() {
           transition: 'all 0.3s', padding: '14px 0',
         }}>
           <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
-            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#1B4FE4', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '18px' }}>W</div>
-              <div>
-                <div style={{ fontSize: '10px', color: deskSub }}>Welcome to</div>
-                <div style={{ fontWeight: 900, fontSize: '18px', color: deskLogo }}>LADAKH</div>
-              </div>
+            <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
+              <img src="/logo.jpg" alt="Welcome to Ladakh Logo" style={{ height: '48px', objectFit: 'contain' }} />
             </Link>
             <nav style={{ display: 'flex', alignItems: 'center', gap: '4px', flex: 1, justifyContent: 'center' }}>
               {navLinks.map(link => (
@@ -113,12 +109,7 @@ export default function Header() {
         }}>
           {/* Small logo — just icon */}
           <Link href="/" style={{ textDecoration: 'none' }}>
-            <div style={{
-              width: '44px', height: '44px', borderRadius: '50%',
-              backgroundColor: '#22c55e',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontWeight: 900, fontSize: '18px', color: 'white',
-            }}>W</div>
+            <img src="/logo.jpg" alt="Welcome to Ladakh Logo" style={{ height: '44px', borderRadius: '4px', objectFit: 'contain' }} />
           </Link>
 
           {/* 3 blue circle buttons */}

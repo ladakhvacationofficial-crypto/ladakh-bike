@@ -59,19 +59,8 @@ export default function MobileHero() {
     }}>
       {/* ── Logo row ── */}
       <div style={{ padding: '14px 16px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-          {/* Logo icon — white circle like JustWravel */}
-          <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
-            <span style={{ fontSize: '20px', fontWeight: 900, color: '#22c55e' }}>W</span>
-          </div>
-          <div>
-            <div style={{ fontWeight: 900, fontSize: '20px', lineHeight: 1, color: '#ffffff', fontFamily: 'Poppins, system-ui, sans-serif' }}>
-              Welcome to <span style={{ color: '#4ade80' }}>Ladakh</span>
-            </div>
-            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.75)', marginTop: '1px', letterSpacing: '0.5px' }}>
-              A HIMALAYAN TRAVEL COMMUNITY
-            </div>
-          </div>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <img src="/logo.jpg" alt="Welcome to Ladakh Logo" style={{ height: '48px', borderRadius: '4px', objectFit: 'contain' }} />
         </Link>
 
         {/* 2 white circle buttons */}
