@@ -1,20 +1,37 @@
 # welcometoladakh.com
 
-Ladakh motorcycle-trip booking site. Owner: Shahid Parvez Khan, Srinagar.
+Ladakh motorcycle-trip booking site. Owner: Shahid Parvez Khan.
+**A business unit of Ladakh Vacation.** Based in **Leh, Ladakh** (not Srinagar —
+Srinagar only appears as a *route start point*, e.g. "Srinagar to Manali").
 Sells curated bike-tour packages; leads convert via WhatsApp and a booking flow.
+
+Office: 1st Floor, D Manzil, Zangsti, Near Main Branch SBI Bank, Leh, Ladakh — 194101
+Phone + WhatsApp: `+91 94199 99876` / `919419999876`
 
 ## Stack
 
 - **Backend** — NestJS + Prisma + PostgreSQL, `localhost:3001`, global prefix `/api`
-- **Frontend** — Next.js 15 (App Router) + Tailwind, `localhost:3000`
-- **DB** — `ladakh_db`, 5 packages seeded
-- **Root** — `~/Desktop/ladakh-bike/` (`backend/` + `frontend/`)
+- **Frontend** — Next.js **16.2.4** (App Router) + Tailwind, `localhost:3000`
+- **Root** — `~/Desktop/ladakh-bike/` (`backend/` + `frontend/`) — single git monorepo
+
+### Deployed (production)
+- Frontend → **Vercel** (root dir `frontend`)
+- API → **Render** (root dir `backend`; free tier sleeps after ~15 min idle)
+- DB + file storage → **Supabase**. Connect via the **session pooler**
+  (`aws-1-ap-northeast-2.pooler.supabase.com:5432`); the direct `db.<ref>…` host is
+  IPv6-only and unreachable. `@` in the password must be `%40`-encoded.
+- Uploads go to Supabase Storage in production, local disk in dev.
 
 Prisma, not TypeORM. Use `this.prisma.package`, `findUnique` — not `findOne`.
-Package `id` is Int. Booking `id` is String (uuid).
+Package `id` is Int. **Booking `id` is Int too** (an earlier note said uuid — that
+was wrong and caused 500s; always `Number(id)` on route params).
 
-Admin: `shahid` / `falcontrails2024`. JWT secret `falcon-trails-admin-secret`.
-WhatsApp: `919906000000`.
+Admin credentials live **only** in Render env vars (`ADMIN_USERNAME`,
+`ADMIN_PASSWORD`, `ADMIN_JWT_SECRET`) — never commit them here.
+
+Contact details are centralised in `frontend/lib/siteData.tsx` (`SITE.*`).
+Do NOT make the phone/WhatsApp env-overridable: a stale `NEXT_PUBLIC_WHATSAPP`
+in Vercel silently shadowed the correct value once already.
 
 ## Design system
 

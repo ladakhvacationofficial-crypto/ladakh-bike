@@ -83,7 +83,7 @@ New Project → import the same GitHub repo.
   |---|---|
   | `NEXT_PUBLIC_API_URL` | `https://<your-render-service>.onrender.com/api`  ← must end in `/api` |
   | `NEXT_PUBLIC_SITE_URL` | `https://www.welcometoladakh.com` |
-  | `NEXT_PUBLIC_WHATSAPP` | `919906000000` |
+  | `NEXT_PUBLIC_WHATSAPP` | `919419999876` (optional — code no longer reads it) |
 
 Deploy. You'll get a `*.vercel.app` URL to test before pointing the domain.
 
