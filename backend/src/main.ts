@@ -22,15 +22,8 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.setGlobalPrefix('api');
 
-  // Serve uploaded files — path relative to where npm run start:dev is run (backend/)
+  // Serve uploaded files via ServeStaticModule in app.module.ts
   const uploadsPath = join(process.cwd(), 'uploads');
-  app.useStaticAssets(uploadsPath, {
-    prefix: '/uploads',
-    setHeaders: (res) => {
-      res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Cache-Control', 'public, max-age=31536000');
-    },
-  });
 
   const port = process.env.PORT || 3001;
   await app.listen(port);
