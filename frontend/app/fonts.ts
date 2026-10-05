@@ -4,17 +4,19 @@
 // shift the @import version caused.
 import { Fraunces, Inter } from 'next/font/google'
 
+// Fraunces is a variable font: when `axes` is supplied, `weight` must be
+// 'variable' (or omitted) — supplying both is a build error.
 export const display = Fraunces({
   subsets: ['latin'],
   display: 'swap',
+  weight: 'variable',
   axes: ['opsz'],
-  weight: ['400', '500', '600', '700'],
   variable: '--ff-display',
 })
 
 export const body = Inter({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: 'variable',
   variable: '--ff-body',
 })

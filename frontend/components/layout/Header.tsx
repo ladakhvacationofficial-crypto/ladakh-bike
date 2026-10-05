@@ -8,6 +8,7 @@ const navLinks = [
   { label: 'Packages',    href: '/packages' },
   { label: 'Bike Trips',  href: '/packages?type=bike' },
   { label: 'Group Tours', href: '/packages?isGroupTour=true' },
+  { label: 'Departures',  href: '/departures' },
   { label: 'Our Bikes',   href: '/bikes' },
   { label: 'Custom Trip', href: '/custom-trip' },
   { label: 'About Us',    href: '/about' },
