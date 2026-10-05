@@ -13,6 +13,9 @@ model Category {
   slug      String    @unique
   image     String?
   sortOrder Int       @default(0)
+  /// Hidden categories stay in the DB (reversible) but are not served
+  /// publicly. Used to retire off-brand categories for a bike-only operator.
+  isActive  Boolean   @default(true)
   packages  Package[]
   createdAt DateTime  @default(now())
 }

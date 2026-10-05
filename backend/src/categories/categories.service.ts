@@ -5,8 +5,10 @@ import { PrismaService } from '../prisma/prisma.service';
 export class CategoriesService {
   constructor(private prisma: PrismaService) {}
 
-  findAll() {
+  /** Public listing. `all=true` is used by the admin to see hidden ones too. */
+  findAll(includeHidden = false) {
     return this.prisma.category.findMany({
+      where: includeHidden ? undefined : { isActive: true },
       orderBy: { sortOrder: 'asc' },
       include: { _count: { select: { packages: true } } },
     });
