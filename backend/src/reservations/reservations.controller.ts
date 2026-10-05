@@ -71,6 +71,7 @@ export class ReservationsController {
         endDate: d.endDate,
         startLocation: d.startLocation,
         endLocation: d.endLocation,
+        tag: d.tag,
         price,
         depositPerSeat: Math.round((price * DEPOSIT_PCT) / 100),
         depositPct: DEPOSIT_PCT,

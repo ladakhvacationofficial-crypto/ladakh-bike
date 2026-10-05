@@ -71,6 +71,9 @@ model Departure {
   status        String   @default("available")
   startLocation String?
   endLocation   String?
+  /// Optional batch label, e.g. "women-only", "fixed-departure".
+  /// Lets a single itinerary carry specialised batches without duplicating it.
+  tag           String?
   reservations  Reservation[]
   createdAt     DateTime @default(now())
 }

@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { Milestone, Mountain, MountainSnow, Footprints, Tent, Waves, Bike, Users2 } from 'lucide-react'
+import { Milestone, Mountain, MountainSnow, Tent, Waves, Bike, Users2 } from 'lucide-react'
 import { fetchCategories } from '@/lib/api'
 
 type IconType = React.ComponentType<{ size?: number; strokeWidth?: number; color?: string }>
@@ -13,7 +13,6 @@ const categories = [
   { name: 'Ladakh',        slug: 'ladakh',        Icon: Mountain,  gradient: 'linear-gradient(45deg, #f09433, #dc2743)' },
   { name: 'Zanskar',       slug: 'zanskar',       Icon: Mountain,  gradient: 'linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045)' },
   { name: 'Spiti',         slug: 'spiti',         Icon: MountainSnow, gradient: 'linear-gradient(45deg, #4facfe, #00f2fe)' },
-  { name: 'Treks',         slug: 'trek',          Icon: Footprints, gradient: 'linear-gradient(45deg, #43e97b, #38f9d7)' },
   { name: 'Nubra',         slug: 'nubra',         Icon: Tent,      gradient: 'linear-gradient(45deg, #fa709a, #fee140)' },
   { name: 'Pangong',       slug: 'pangong',       Icon: Waves,     gradient: 'linear-gradient(45deg, #a18cd1, #fbc2eb)' },
   { name: 'Biking',        slug: 'biking',        Icon: Bike,      gradient: 'linear-gradient(45deg, #6a11cb, #2575fc)' },

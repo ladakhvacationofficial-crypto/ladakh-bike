@@ -17,6 +17,7 @@ type Dep = {
   totalSeats: number; bookedSeats: number; heldSeats: number
   available: number; fill: number; daysOut: number
   isFillingFast: boolean; isAlmostFull: boolean; isSoldOut: boolean; holdMinutes: number
+  tag?: string | null
 }
 
 /** Fill bar — the "progress counter". Colour is derived from real occupancy. */
@@ -186,6 +187,12 @@ export default function SeatReservation({ slug }: { slug?: string }) {
                   <div className="flex items-center gap-2 flex-wrap mb-1">
                     <span className="font-bold text-gray-900">{dateFmt(d.startDate)}</span>
                     <span className="text-gray-400 text-xs">→ {dateFmt(d.endDate)}</span>
+                    {d.tag === 'women-only' && (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        style={{ background: 'rgba(219,39,119,.12)', color: '#be185d' }}>
+                        WOMEN-ONLY BATCH
+                      </span>
+                    )}
                     {d.isSoldOut && (
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-600">SOLD OUT</span>
                     )}
