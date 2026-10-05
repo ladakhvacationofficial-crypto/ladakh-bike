@@ -71,7 +71,35 @@ model Departure {
   status        String   @default("available")
   startLocation String?
   endLocation   String?
+  reservations  Reservation[]
   createdAt     DateTime @default(now())
+}
+
+/// A seat hold placed from the public site. Seats are NOT decremented from
+/// Departure.bookedSeats on hold — availability is computed as
+///   seats - bookedSeats - (active holds)
+/// so an abandoned hold frees itself the moment it expires, with no cron job.
+/// bookedSeats is only incremented when an admin confirms the reservation.
+model Reservation {
+  id            Int       @id @default(autoincrement())
+  reference     String    @unique
+  departureId   Int
+  departure     Departure @relation(fields: [departureId], references: [id])
+  seats         Int       @default(1)
+  name          String
+  phone         String
+  email         String?
+  amountPerSeat Int       @default(0)
+  totalAmount   Int       @default(0)
+  depositDue    Int       @default(0)
+  status        String    @default("held") // held|confirmed|expired|cancelled
+  holdExpiresAt DateTime
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+
+  @@index([departureId, status])
+  @@index([status, holdExpiresAt])
 }
 
 model Booking {

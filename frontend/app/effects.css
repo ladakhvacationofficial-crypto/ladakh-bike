@@ -1,0 +1,130 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   EFFECTS LAYER — reusable classes so components stop hand-rolling shadows
+   and hovers in inline styles (which cannot hold :hover or @media at all).
+   Everything here is token-driven and reduced-motion safe.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Elevation ────────────────────────────────────────────────────────────── */
+.e-xs{box-shadow:var(--shadow-xs)} .e-sm{box-shadow:var(--shadow-sm)}
+.e-md{box-shadow:var(--shadow-md)} .e-lg{box-shadow:var(--shadow-lg)}
+.e-xl{box-shadow:var(--shadow-xl)}
+
+/* ── Surfaces ─────────────────────────────────────────────────────────────── */
+.surface{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--r-lg); box-shadow:var(--shadow-sm);
+}
+
+/* ── Glassmorphism ────────────────────────────────────────────────────────── */
+.glass{
+  background:var(--glass-light-bg);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-light-border);
+  box-shadow:var(--shadow-lg), var(--shadow-inset-top);
+}
+.glass-dark{
+  background:var(--glass-dark-bg);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-dark-border);
+  box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.10);
+  color:var(--dark-text);
+}
+/* Fallback: without backdrop-filter the translucency becomes unreadable. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(255,255,255,.95)}
+  .glass-dark{background:rgba(16,25,44,.93)}
+}
+
+/* ── Interaction — lift, press, glow ──────────────────────────────────────── */
+.lift{transition:transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease)}
+.lift:hover{transform:translateY(-4px); box-shadow:var(--shadow-xl)}
+.lift:active{transform:translateY(-1px); transition-duration:var(--t-fast)}
+
+.lift-sm{transition:transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease)}
+.lift-sm:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg)}
+
+.press{transition:transform var(--t-fast) var(--ease)}
+.press:active{transform:scale(.97)}
+
+.glow-brand{transition:box-shadow var(--t-base) var(--ease), transform var(--t-base) var(--ease)}
+.glow-brand:hover{box-shadow:var(--shadow-brand); transform:translateY(-2px)}
+.glow-accent{transition:box-shadow var(--t-base) var(--ease), transform var(--t-base) var(--ease)}
+.glow-accent:hover{box-shadow:var(--shadow-accent); transform:translateY(-2px)}
+
+/* Focus ring — accessibility that inline styles cannot express. */
+.ring-focus:focus-visible{outline:none; box-shadow:var(--ring)}
+
+/* ── Image treatments ─────────────────────────────────────────────────────── */
+.img-zoom{overflow:hidden}
+.img-zoom img,.img-zoom>*{transition:transform var(--t-slow) var(--ease)}
+.img-zoom:hover img,.img-zoom:hover>*{transform:scale(1.06)}
+
+/* Eased scrim so text over photography stays legible without a flat wash. */
+.scrim::after{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:var(--grad-scrim);
+}
+
+/* ── Sheen sweep — the "wow" pass on premium cards and CTAs ───────────────── */
+.sheen{position:relative; overflow:hidden; isolation:isolate}
+.sheen::before{
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:var(--grad-sheen); transform:translateX(-120%);
+  transition:transform var(--t-slow) var(--ease);
+}
+.sheen:hover::before{transform:translateX(120%)}
+
+/* ── Gradient border (masked, so the fill stays transparent) ──────────────── */
+.grad-border{position:relative; border-radius:var(--r-lg)}
+.grad-border::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  background:var(--grad-brand);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+}
+
+/* ── Gradient text ────────────────────────────────────────────────────────── */
+.text-grad{
+  background:var(--grad-accent); -webkit-background-clip:text;
+  background-clip:text; color:transparent;
+}
+
+/* ── Underline that draws on hover ────────────────────────────────────────── */
+.link-draw{position:relative; text-decoration:none}
+.link-draw::after{
+  content:''; position:absolute; left:0; bottom:-2px; height:2px; width:100%;
+  background:currentColor; transform:scaleX(0); transform-origin:right;
+  transition:transform var(--t-base) var(--ease);
+}
+.link-draw:hover::after{transform:scaleX(1); transform-origin:left}
+
+/* ── Skeleton shimmer for loading states ──────────────────────────────────── */
+.skeleton{
+  background:linear-gradient(90deg,var(--n-100) 25%,var(--n-200) 37%,var(--n-100) 63%);
+  background-size:400% 100%; animation:shimmer 1.4s ease-in-out infinite;
+  border-radius:var(--r-sm);
+}
+@keyframes shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+/* ── Scroll reveal (paired with IntersectionObserver in MotionFX) ─────────── */
+.reveal{opacity:0; transform:translateY(22px); transition:opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease)}
+.reveal.in{opacity:1; transform:none}
+.reveal-d1{transition-delay:80ms} .reveal-d2{transition-delay:160ms}
+.reveal-d3{transition-delay:240ms} .reveal-d4{transition-delay:320ms}
+
+/* ── Live pulse dot (seat availability, "live" indicators) ────────────────── */
+.pulse-dot{position:relative; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--success)}
+.pulse-dot::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background:inherit; animation:pulseRing 1.8s var(--ease) infinite;
+}
+@keyframes pulseRing{0%{transform:scale(1);opacity:.7}70%{transform:scale(2.6);opacity:0}100%{opacity:0}}
+
+/* ── Marquee (trust bar) ──────────────────────────────────────────────────── */
+.marquee{display:flex; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee>*{display:flex; gap:48px; padding-right:48px; animation:slide 32s linear infinite; flex-shrink:0}
+.marquee:hover>*{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+/* ── Tabular numerals for prices (per project design system) ──────────────── */
+.tnum{font-variant-numeric:tabular-nums; font-feature-settings:'tnum' 1}

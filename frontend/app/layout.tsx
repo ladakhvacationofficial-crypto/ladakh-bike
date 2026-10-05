@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { display, body } from './fonts'
 import ClientWrapper from '@/components/layout/ClientWrapper'
 import { SITE, organizationLd, JsonLd } from '@/lib/siteData'
 
@@ -34,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${display.variable} ${body.variable}`}>
       <body className="antialiased">
         <JsonLd data={organizationLd()} />
         <ClientWrapper>{children}</ClientWrapper>

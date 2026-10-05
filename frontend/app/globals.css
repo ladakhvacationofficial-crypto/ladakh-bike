@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap');
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./effects.css";
 
 @theme {
   --color-primary:       #1B4FE4;
@@ -11,16 +12,20 @@
   --color-ladakh-sky:    #87CEEB;
   --color-ladakh-earth:  #8B6914;
   --color-ladakh-snow:   #F8F9FA;
-  --font-sans:    'Inter', system-ui, sans-serif;
-  --font-display: 'Poppins', system-ui, sans-serif;
+  --color-surface:     var(--surface);
+  --color-ink:         var(--n-900);
+  --color-muted:       var(--n-500);
+  --color-line:        var(--border);
+  --font-sans:    var(--font-body);
+  --font-display: var(--font-display);
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: var(--font-sans);
-  background: #fff;
-  color: #1a1a2e;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
   overflow-x: hidden;
 }
 

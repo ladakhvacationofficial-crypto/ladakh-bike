@@ -1,0 +1,143 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — single source of truth.
+
+   Before this file the codebase carried two competing palettes (#1B4FE4 vs
+   #0F3DDE, #E8A33D vs #FF6B35, #0A0E1A vs #0A1628) hardcoded across 292
+   inline styles. These tokens reconcile them: the dominant value wins, the
+   rare variant is aliased onto it so nothing looks broken mid-migration.
+
+   Layers: primitive → semantic → component. Only ever reference semantics.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Primitive: brand ramps ───────────────────────────────────────────── */
+  --cobalt-50:  #eef3ff;
+  --cobalt-100: #dbe5ff;
+  --cobalt-200: #bccfff;
+  --cobalt-300: #8eaeff;
+  --cobalt-400: #5981ff;
+  --cobalt-500: #3358f5;
+  --cobalt-600: #1B4FE4;   /* canonical brand blue — 76 existing usages */
+  --cobalt-700: #1340C0;
+  --cobalt-800: #16359b;
+  --cobalt-900: #17327a;
+
+  --saffron-50:  #fdf8ed;
+  --saffron-100: #f9edd0;
+  --saffron-200: #f3d9a0;
+  --saffron-300: #ecc06a;
+  --saffron-400: #E8A33D;  /* canonical accent — 90 existing usages */
+  --saffron-500: #d98a22;
+  --saffron-600: #bb6b18;
+  --saffron-700: #954f18;
+
+  --teal-400: #1BA8B5;
+  --teal-500: #158a96;
+
+  /* Neutrals — the ramp the codebase never had, which is why greys were
+     picked ad hoc. Slightly cooled to sit under the cobalt. */
+  --n-0:   #ffffff;
+  --n-25:  #fbfbfd;
+  --n-50:  #f7f8fa;
+  --n-100: #eef0f4;
+  --n-200: #e2e5ec;
+  --n-300: #cbd0da;
+  --n-400: #9aa2b1;
+  --n-500: #6b7486;
+  --n-600: #4d566a;
+  --n-700: #363e50;
+  --n-800: #222939;
+  --n-900: #141a28;
+  --n-950: #0A1628;   /* canonical site ink */
+  --n-1000:#0A0E1A;   /* canonical admin ink (deeper) */
+
+  --success: #16a34a;
+  --warning: #E8A33D;
+  --danger:  #dc2626;
+
+  /* ── Semantic: surfaces & text ────────────────────────────────────────── */
+  --bg:            var(--n-0);
+  --bg-subtle:     var(--n-50);
+  --bg-muted:      var(--n-100);
+  --surface:       var(--n-0);
+  --surface-raise: var(--n-0);
+  --border:        var(--n-200);
+  --border-strong: var(--n-300);
+
+  --text:        var(--n-900);
+  --text-muted:  var(--n-500);
+  --text-subtle: var(--n-400);
+  --text-invert: var(--n-0);
+
+  --brand:        var(--cobalt-600);
+  --brand-hover:  var(--cobalt-700);
+  --brand-subtle: var(--cobalt-50);
+  --accent:       var(--saffron-400);
+  --accent-hover: var(--saffron-500);
+
+  /* Dark surfaces (hero, footer, admin) */
+  --dark-bg:      var(--n-950);
+  --dark-surface: #111c31;
+  --dark-border:  rgba(255,255,255,0.08);
+  --dark-text:    rgba(255,255,255,0.92);
+  --dark-muted:   rgba(255,255,255,0.58);
+
+  /* ── Elevation — a real scale, tinted to the brand rather than pure black.
+     Two-layer shadows (tight contact + soft ambient) read far better than the
+     single blurred drop shadows currently scattered inline. ─────────────── */
+  --shadow-xs:  0 1px 2px rgba(10,22,40,.06);
+  --shadow-sm:  0 1px 2px rgba(10,22,40,.06), 0 2px 6px rgba(10,22,40,.05);
+  --shadow-md:  0 2px 4px rgba(10,22,40,.06), 0 6px 16px rgba(10,22,40,.08);
+  --shadow-lg:  0 4px 8px rgba(10,22,40,.07), 0 14px 32px rgba(10,22,40,.10);
+  --shadow-xl:  0 8px 16px rgba(10,22,40,.08), 0 28px 60px rgba(10,22,40,.14);
+  --shadow-brand: 0 6px 14px rgba(27,79,228,.22), 0 18px 40px rgba(27,79,228,.18);
+  --shadow-accent:0 6px 14px rgba(232,163,61,.24), 0 18px 40px rgba(232,163,61,.16);
+  --shadow-inset-top: inset 0 1px 0 rgba(255,255,255,.08);
+
+  /* ── Gradients ────────────────────────────────────────────────────────── */
+  --grad-brand:  linear-gradient(135deg, var(--cobalt-600) 0%, var(--cobalt-800) 100%);
+  --grad-dusk:   linear-gradient(135deg, var(--n-950) 0%, #16326e 55%, var(--cobalt-700) 100%);
+  --grad-accent: linear-gradient(135deg, var(--saffron-300) 0%, var(--saffron-500) 100%);
+  --grad-alpine: linear-gradient(135deg, var(--n-950) 0%, var(--teal-500) 100%);
+  /* Scrim for text over photography — eased, not a flat 50% black wash */
+  --grad-scrim:  linear-gradient(to top,
+                   rgba(10,22,40,.92) 0%, rgba(10,22,40,.72) 28%,
+                   rgba(10,22,40,.28) 62%, rgba(10,22,40,0) 100%);
+  --grad-sheen:  linear-gradient(105deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%);
+
+  /* ── Glass ────────────────────────────────────────────────────────────── */
+  --glass-light-bg:     rgba(255,255,255,.72);
+  --glass-light-border: rgba(255,255,255,.55);
+  --glass-dark-bg:      rgba(16,25,44,.55);
+  --glass-dark-border:  rgba(255,255,255,.12);
+  --glass-blur:         saturate(180%) blur(18px);
+
+  /* ── Motion — one curve, three durations (per the project design system) ─ */
+  --ease:      cubic-bezier(.16,1,.3,1);
+  --ease-out:  cubic-bezier(.22,.61,.36,1);
+  --spring:    cubic-bezier(.34,1.56,.64,1);
+  --t-fast:   150ms;
+  --t-base:   300ms;
+  --t-slow:   600ms;
+
+  /* ── Radii & rings ────────────────────────────────────────────────────── */
+  --r-sm: 8px;  --r-md: 12px; --r-lg: 16px; --r-xl: 22px; --r-2xl: 28px; --r-full: 9999px;
+  --ring: 0 0 0 3px rgba(27,79,228,.35);
+  --ring-accent: 0 0 0 3px rgba(232,163,61,.38);
+
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  /* --ff-* are injected on <html> by next/font (see app/fonts.ts). The literal
+     families remain as fallbacks if the font files fail to load. */
+  --font-display: var(--ff-display), 'Fraunces', Georgia, serif;
+  --font-body:    var(--ff-body), 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Respect the OS setting. Everything below degrades to instant, never broken. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
