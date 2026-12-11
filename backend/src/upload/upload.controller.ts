@@ -2,6 +2,7 @@ import {
   Controller, Post, Delete, Param, Get,
   UseInterceptors, UploadedFile,
   BadRequestException, Headers, UnauthorizedException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
@@ -25,8 +26,22 @@ const BUCKET = process.env.SUPABASE_BUCKET || 'uploads';
 const USE_SUPABASE = !!(SUPABASE_URL && SUPABASE_KEY);
 const supabase = USE_SUPABASE ? createClient(SUPABASE_URL!, SUPABASE_KEY!) : null;
 
+const IS_PROD = process.env.NODE_ENV === 'production';
 const UPLOAD_DIR = join(process.cwd(), 'uploads');
-const PUBLIC_BASE = process.env.PUBLIC_URL || 'http://localhost:3001';
+// A trailing slash on PUBLIC_URL would yield "…//uploads/x.png". The localhost
+// default is a dev-only convenience — in production PUBLIC_URL must be set.
+const PUBLIC_BASE = (process.env.PUBLIC_URL || 'http://localhost:3001').replace(/\/+$/, '');
+
+// Say so at boot rather than silently writing localhost URLs into the database.
+// Render's filesystem is ephemeral, so a production disk fallback both loses the
+// files on redeploy AND hands the browser URLs that can never resolve — and the
+// admin UI persists those URLs onto the package record permanently.
+if (IS_PROD && !USE_SUPABASE) {
+  console.error(
+    '[upload] CONFIG ERROR: NODE_ENV=production but SUPABASE_URL / SUPABASE_SERVICE_KEY ' +
+      'are unset. Image uploads will be rejected. Set them in the Render dashboard.',
+  );
+}
 
 @Controller('upload')
 export class UploadController {
@@ -57,7 +72,15 @@ export class UploadController {
       return { filename, url: data.publicUrl, fullUrl: data.publicUrl, size: file.size, storage: 'supabase' };
     }
 
-    // Local disk fallback (development)
+    // Local disk fallback (development only — see the boot-time check above).
+    if (IS_PROD) {
+      // 503, not 400 — the request is fine, the server is misconfigured.
+      throw new ServiceUnavailableException(
+        'Image storage is not configured on the server (SUPABASE_URL / SUPABASE_SERVICE_KEY ' +
+          'missing). Refusing the upload rather than saving to an ephemeral disk under a URL ' +
+          'that will never resolve.',
+      );
+    }
     if (!existsSync(UPLOAD_DIR)) mkdirSync(UPLOAD_DIR, { recursive: true });
     writeFileSync(join(UPLOAD_DIR, filename), file.buffer);
     return {
@@ -82,7 +105,9 @@ export class UploadController {
       return { files, count: files.length, storage: 'supabase' };
     }
     if (!existsSync(UPLOAD_DIR)) return { files: [], dir: UPLOAD_DIR };
-    const files = readdirSync(UPLOAD_DIR).map((f) => ({ name: f, url: `${PUBLIC_BASE}/uploads/${f}` }));
+    const files = readdirSync(UPLOAD_DIR)
+      .filter((f) => !f.startsWith('.')) // skip .gitkeep and other dotfiles
+      .map((f) => ({ name: f, url: `${PUBLIC_BASE}/uploads/${f}` }));
     return { files, dir: UPLOAD_DIR, count: files.length, storage: 'disk' };
   }
 

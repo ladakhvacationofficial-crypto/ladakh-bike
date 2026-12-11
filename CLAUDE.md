@@ -12,7 +12,10 @@ Phone + WhatsApp: `+91 94199 99876` / `919419999876`
 
 - **Backend** — NestJS + Prisma + PostgreSQL, `localhost:3001`, global prefix `/api`
 - **Frontend** — Next.js **16.2.4** (App Router) + Tailwind, `localhost:3000`
-- **Root** — `~/Desktop/ladakh-bike/` (`backend/` + `frontend/`) — single git monorepo
+- **Root** — `~/Desktop/welcometoladakh/` (`backend/` + `frontend/`) — single git monorepo.
+  Remote: `github.com/ladakhvacationofficial-crypto/ladakh-bike` (**private**).
+  (An earlier note said the root was `~/Desktop/ladakh-bike/` — that is the repo
+  name, not the local folder.)
 
 ### Deployed (production)
 - Frontend → **Vercel** (root dir `frontend`)
@@ -84,20 +87,38 @@ itinerary editor, WhatsApp lead capture, enriched day-by-day itinerary copy for 
 
 ## Open issues
 
-1. **Photo upload is broken.** Admin uploads save but images render broken on both
-   admin and frontend. Path mismatch between where multer writes and where NestJS
-   serves static assets. `main.ts` uses `app.useStaticAssets(join(process.cwd(),'uploads'))`
-   and the upload controller targets the same path, but this was never confirmed working.
-   Debug endpoint: `GET /api/upload/list`. **Fix this first** — nothing else matters
-   until real photos can be added.
+1. ~~**Photo upload is broken.**~~ **Fixed in `b5dc6b3`; verified end to end 2026-12-12.**
+   There was never a multer/static path mismatch — writes and reads both resolve to
+   `<cwd>/uploads`. Corrections to the old note:
+   - Static serving is **`ServeStaticModule` in `app.module.ts`** (`serveRoot: '/uploads'`),
+     *not* `app.useStaticAssets` in `main.ts`. `main.ts` only *logs* the path.
+   - The `/api` global prefix does **not** apply to it: `/uploads/<file>` serves,
+     `/api/uploads/<file>` 404s.
+   - The actual original cause was the frontend persisting the relative `url` instead
+     of the absolute `fullUrl` — a bare `/uploads/…` resolves against the *frontend*
+     origin (:3000), not the API (:3001). Admin pages now prefix `STATIC`.
+
+   Verified against the real `UploadController`: authed POST → 200 + file written,
+   served back as `image/png`; unauthed/bad token → 401; non-image → 400.
+   Debug endpoint: `GET /api/upload/list` (admin token required).
+   **Production hardening added:** if `NODE_ENV=production` and
+   `SUPABASE_URL`/`SUPABASE_SERVICE_KEY` are unset, uploads are now **rejected** and
+   an error is logged at boot. Previously it silently fell back to Render's ephemeral
+   disk and returned `http://localhost:3001/…` URLs, which the admin UI then wrote
+   onto the package record permanently.
+   `PUBLIC_URL` sets the dev disk-mode URL base (defaults to `http://localhost:3001`);
+   it is **not** listed in `backend/.env.production`.
 2. **Booking flow does not exist.** "Book Now" leads nowhere. No booking or payment page.
-3. **Deployment never executed.** Config is written in `DEPLOY.md` (nginx + PM2), untested.
-4. Persistent Next.js "1 Issue" dev-indicator, undiagnosed.
+3. **Deployment never executed.** Config is written in `DEPLOY.md`, untested.
+   (That file now documents Vercel + Render + Supabase; the old "nginx + PM2" note
+   was superseded by `b5dc6b3`.)
+4. Next.js "1 Issue" dev-indicator — currently *suppressed*, not diagnosed:
+   `next.config.ts` sets `devIndicators: false`. The underlying cause is unknown.
 5. Package cards need real photography.
 
 ## Conventions
 
-- Windows machine, Git Bash. `$USERPROFILE` = `C:\Users\user`.
+- Windows machine, Git Bash. `$USERPROFILE` = `C:\Users\User` (capital U).
 - `sed` has failed silently here before — prefer rewriting whole files over targeted edits
   on config and layout files.
 - `mkdir -p` before writing into any directory.

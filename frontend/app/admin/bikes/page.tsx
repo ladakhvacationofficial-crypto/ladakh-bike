@@ -7,7 +7,10 @@ import {
 import { getBikesAdmin, createBike, updateBike, deleteBike } from '@/lib/adminApi'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
-const PANEL = { background: '#0D1220', border: '1px solid rgba(255,255,255,0.06)' } as const
+// Uploads are served off the API origin, not /api — a bare /uploads path would
+// resolve against the frontend origin and render broken.
+const STATIC = API.replace(/\/api\/?$/, '')
+const PANEL ={ background: '#0D1220', border: '1px solid rgba(255,255,255,0.06)' } as const
 const inp = 'w-full rounded-lg px-3 py-2 text-white text-xs focus:outline-none'
 const inpS = { background: '#131A2A', border: '1px solid rgba(255,255,255,0.08)' } as const
 
@@ -63,7 +66,7 @@ export default function AdminBikes() {
       const res = await fetch(`${API}/upload/image`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: form })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const d = await res.json()
-      setEditing((e: any) => ({ ...e, image: d.fullUrl || d.url }))
+      setEditing((e: any) => ({ ...e, image: d.fullUrl || (d.url ? `${STATIC}${d.url}` : null) }))
       notify('Photo uploaded — remember to save')
     } catch (e: any) { notify(`Upload failed: ${e.message}`, false) }
     setUploading(false)
