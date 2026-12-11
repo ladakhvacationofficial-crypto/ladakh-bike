@@ -108,13 +108,41 @@ itinerary editor, WhatsApp lead capture, enriched day-by-day itinerary copy for 
    onto the package record permanently.
    `PUBLIC_URL` sets the dev disk-mode URL base (defaults to `http://localhost:3001`);
    it is **not** listed in `backend/.env.production`.
-2. **Booking flow does not exist.** "Book Now" leads nowhere. No booking or payment page.
+2. ~~**Booking flow does not exist.**~~ **Already built; audited 2026-12-12.**
+   "Book Now" (sidebar + sticky mobile bar in `PackageDetailClient.tsx`) links to
+   `/packages/[slug]/book` → `components/package/BookingClient.tsx`
+   (react-hook-form + zod). Two paths:
+   - **Fixed departure selected** → `POST /api/reservations` takes an *atomic* seat
+     hold inside a transaction, returns a `WTL-Rxxxx` reference, holds for
+     `HOLD_MINUTES` (45), and mirrors the lead into `Booking` as `qualified`.
+   - **No departure** → `POST /api/bookings` records an enquiry lead.
+
+   Deep-linkable via `?departureId=`. Guests re-open a hold through
+   `GET /api/reservations/ref/:reference`.
+
+   **No online payment capture — by design.** The success screen tells the rider the
+   Leh desk will send UPI / SBI transfer instructions for the deposit, and `Payment`
+   rows are recorded manually by admin (`method: cash|upi|bank|card|razorpay`).
+   Online card/UPI capture would be net-new work, not a gap in this flow.
 3. **Deployment never executed.** Config is written in `DEPLOY.md`, untested.
    (That file now documents Vercel + Render + Supabase; the old "nginx + PM2" note
    was superseded by `b5dc6b3`.)
 4. Next.js "1 Issue" dev-indicator — currently *suppressed*, not diagnosed:
    `next.config.ts` sets `devIndicators: false`. The underlying cause is unknown.
 5. Package cards need real photography.
+6. **Rider-tier logic is duplicated front and back, with different coverage.**
+   `backend/src/reservations/departure-metrics.ts → resolveRiderOptions()` handles three
+   `bikeOptions` shapes: `{ riderModes: [...] }`, an array carrying `key`/`riderType`,
+   and a bare-array fallback. `BookingClient.tsx` re-implements the same idea but only
+   handles the array-with-`totalPrice` case. Both *seeded* shapes happen to agree, so
+   nothing is broken today — but a `{ riderModes: [...] }` package would show riders a
+   single fabricated "Dual Rider" tier at `discountedPrice` while the API prices from
+   the real tiers. Fix by serving tiers from the API instead of re-deriving them.
+7. `ToggleInterestDto.riderMode` still uses a hardcoded
+   `@IsIn(['dual','solo','byob','suv','standard'])`. Harmless now (no pricing), but a
+   package with a custom tier key would 400 on "show interest" while succeeding on
+   reservation. Left alone deliberately — relaxing it needs the same package-aware
+   check the reservation path now has.
 
 ## Conventions
 

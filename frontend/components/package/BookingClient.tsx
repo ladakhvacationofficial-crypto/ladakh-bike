@@ -24,7 +24,8 @@ const bookingSchema = z.object({
   lastName: z.string().trim().optional().or(z.literal('')),
   email: z.string().trim().email('Enter a valid email address'),
   phone: z.string().trim().min(7, 'WhatsApp / phone number is required'),
-  pax: z.coerce.number().int().min(1).max(12),
+  // 10, not 12: the selector offers 1–10 and the API caps seats at 10.
+  pax: z.coerce.number().int().min(1).max(10),
   departureId: z.string().optional(),
   customDate: z.string().optional(),
   riderMode: z.string().optional(),

@@ -44,9 +44,15 @@ export class CreateReservationDto {
   @IsEmail()
   email?: string;
 
+  // Deliberately NOT a fixed whitelist. resolveRiderOptions() derives tier keys
+  // from each package's own bikeOptions JSON, so a legitimately configured tier
+  // (e.g. a label-derived key) would be rejected by a hardcoded list. The real
+  // check lives in reserve(): the mode must match a tier this package offers,
+  // which is both stricter and package-aware.
   @IsOptional()
   @Transform(emptyToUndefined)
-  @IsIn(['dual', 'solo', 'byob', 'suv', 'standard'])
+  @IsString()
+  @MaxLength(40)
   riderMode?: string;
 
   @IsOptional()

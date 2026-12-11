@@ -346,6 +346,15 @@ export class ReservationsController {
       const selectedTier = body.riderMode
         ? riderOptions.find((t) => t.key === body.riderMode)
         : undefined;
+      // Without this, an unrecognised riderMode fell through to defaultPrice:
+      // the reservation recorded a tier the package does not offer, at a price
+      // that belongs to no tier. Fail instead of silently mispricing a booking.
+      if (body.riderMode && !selectedTier) {
+        throw new BadRequestException(
+          `Unknown rider option "${body.riderMode}" for this trip. ` +
+            `Available: ${riderOptions.map((t) => t.key).join(', ')}`,
+        );
+      }
       const price = selectedTier?.price ?? defaultPrice;
       const total = price * seats;
 
