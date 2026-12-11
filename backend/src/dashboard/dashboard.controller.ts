@@ -1,5 +1,6 @@
 import { Controller, Get, Headers, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { computeDepartureMetrics } from '../reservations/departure-metrics';
 
 const SECRET = process.env.ADMIN_JWT_SECRET || 'falcon-trails-admin-secret';
 function guard(auth: string) {
@@ -63,8 +64,12 @@ export class DashboardController {
       this.prisma.departure.findMany({
         where: { startDate: { gte: todayStart } },
         orderBy: { startDate: 'asc' },
-        take: 8,
-        include: { package: { select: { title: true, slug: true, duration: true, discountedPrice: true } } },
+        take: 10,
+        include: {
+          package: { select: { title: true, slug: true, duration: true, discountedPrice: true, bookingAmount: true, maxGroupSize: true } },
+          reservations: { where: { status: 'held', holdExpiresAt: { gt: now } }, select: { seats: true } },
+          _count: { select: { interests: true } },
+        },
       }),
       this.prisma.quotation.findMany(),
       this.prisma.payment.findMany({ where: { status: 'received' } }),
@@ -188,20 +193,26 @@ export class DashboardController {
 
     // ── Departures board (real operations data) ──────────────────────────
     const departureBoard = departures.map((d: any) => {
-      const seatsLeft = (d.seats || 0) - (d.bookedSeats || 0);
-      const fill = d.seats ? Math.round((d.bookedSeats / d.seats) * 100) : 0;
-      const daysOut = Math.ceil((new Date(d.startDate).getTime() - now.getTime()) / DAY);
+      const m = computeDepartureMetrics(d, { now });
       return {
-        id: d.id,
-        title: d.package?.title || 'Trip',
-        slug: d.package?.slug,
-        duration: d.package?.duration,
-        startDate: d.startDate,
-        endDate: d.endDate,
-        seats: d.seats, booked: d.bookedSeats, seatsLeft, fill, daysOut,
-        price: d.price || d.package?.discountedPrice || 0,
-        // Flags a real commercial risk: departing soon and still mostly empty.
-        atRisk: daysOut <= 21 && fill < 50,
+        id: m.id,
+        title: m.packageTitle || 'Trip',
+        slug: m.slug,
+        duration: m.duration,
+        startDate: m.startDate,
+        endDate: m.endDate,
+        seats: m.totalSeats,
+        minSeats: m.minGroupSize,
+        booked: m.confirmedJoined,
+        held: m.heldSeats,
+        joined: m.joinedTotal,
+        shownInterest: m.shownInterest,
+        seatsLeft: m.available,
+        fill: m.fill,
+        daysOut: m.daysOut,
+        isConfirmed: m.isConfirmedDeparture,
+        price: m.price,
+        atRisk: m.daysOut <= 21 && !m.isConfirmedDeparture,
       };
     });
 

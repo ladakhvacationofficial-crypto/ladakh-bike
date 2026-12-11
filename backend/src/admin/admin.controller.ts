@@ -1,4 +1,5 @@
-import { Controller, Post, Get, Put, Body, Res, Headers, UnauthorizedException, HttpCode } from '@nestjs/common';
+import { Controller, Post, Get, Put, Body, Res, Headers, UnauthorizedException, HttpCode, UseGuards } from '@nestjs/common';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { Response } from 'express';
 import { PrismaService } from '../prisma/prisma.service';
 
@@ -19,6 +20,8 @@ function verifyToken(auth: string) {
 export class AdminController {
   constructor(private prisma: PrismaService) {}
 
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 15, ttl: 60000 } })
   @Post('login')
   @HttpCode(200)
   login(@Body() body: { username: string; password: string }) {

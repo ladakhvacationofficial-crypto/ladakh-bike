@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import {
   Utensils, Tent, Bus, UserCheck, FileCheck, Bike,
-  ShieldCheck, Repeat, CreditCard, Award, Mountain, Users, MapPin, Hotel,
+  ShieldCheck, Repeat, CreditCard, Award, Mountain, Users, MapPin, Hotel, Heart, CheckCircle2,
 } from 'lucide-react'
 
 const BLUE   = '#1469FF'
@@ -600,22 +600,33 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                         ))}
                       </div>
                     </div>
-                    {(bikeOptions.length > 0 ? bikeOptions : [{name:'RE Himalayan 450',included:true}]).map((b:any,i:number)=>(
+                    {(bikeOptions.length > 0 ? bikeOptions : [{name:'RE Himalayan 450',included:true}]).map((b:any,i:number)=>{
+                      const tierPrice = typeof b.totalPrice === 'number'
+                        ? (occ === 'triple' ? b.totalPrice : Math.round(b.totalPrice * 1.12))
+                        : (basePrice + (Number(b.price) || 0))
+                      const tierOrig = typeof b.originalPrice === 'number'
+                        ? (occ === 'triple' ? b.originalPrice : Math.round(b.originalPrice * 1.12))
+                        : (baseOrig + (Number(b.price) || 0))
+                      return (
                       <div key={i} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-                        <div className="px-4 py-3 bg-gray-50 border-b border-gray-200">
+                        <div className="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
                           <h3 className="text-sm font-bold text-gray-800">{b.name}</h3>
+                          {b.included && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Popular</span>}
                         </div>
                         <div className="divide-y divide-gray-100">
                           <div className="flex items-center justify-between px-4 py-3">
-                            <span className="text-sm text-gray-600">Dual Rider</span>
-                            <div className="text-right">
-                              <div className="text-xs text-gray-400 line-through">{Rs(baseOrig)}</div>
-                              <div className="text-sm font-bold text-gray-900">{Rs(basePrice)}</div>
+                            <div>
+                              <span className="text-sm text-gray-700 font-medium">{b.riderType || 'Dual Rider'}</span>
+                              {b.note && <p className="text-[11px] text-gray-400">{b.note}</p>}
+                            </div>
+                            <div className="text-right tnum">
+                              <div className="text-xs text-gray-400 line-through">{Rs(tierOrig)}</div>
+                              <div className="text-sm font-bold text-gray-900">{Rs(tierPrice)}</div>
                             </div>
                           </div>
                         </div>
                       </div>
-                    ))}
+                    )})}
                     <p className="text-xs text-red-500 text-right">* +5% GST applicable</p>
                   </div>
                 )}
@@ -639,17 +650,32 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                     <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
                       {shownBatches.map((d:any,i:number)=>{
                         const s=new Date(d.startDate); const e=new Date(d.endDate)
-                        const hot=d.status==='filling_fast'; const left=d.seats-d.bookedSeats
+                        const m=d.metrics
+                        const total=m?.totalSeats ?? d.seats ?? 15
+                        const joined=m?.joinedTotal ?? d.bookedSeats ?? 0
+                        const minGrp=m?.minGroupSize ?? d.minSeats ?? 15
+                        const left=m?.available ?? Math.max(0, total - joined)
+                        const interest=m?.shownInterest ?? d.interestedCount ?? 0
+                        const confirmed=m?.isConfirmedDeparture ?? joined >= minGrp
+                        const hot=m?.isFillingFast || m?.isAlmostFull || d.status==='filling_fast'
+                        const pct=m?.fill ?? Math.min(100, Math.round((joined / Math.max(1, total)) * 100))
                         return (
                           <div key={i} className="border-b border-gray-100 last:border-b-0">
                             <button onClick={()=>setOpenBatch(openBatch===i?null:i)}
-                              className="w-full flex items-center justify-between px-4 py-4 text-left hover:bg-gray-50 transition-colors">
-                              <span className="text-sm font-semibold text-gray-800">
-                                {s.getDate()}-{MONTHS[s.getMonth()]} To {e.getDate()}-{MONTHS[e.getMonth()]}
-                              </span>
+                              className="w-full flex items-center justify-between px-4 py-4 text-left hover:bg-gray-50 transition-colors gap-2">
+                              <div>
+                                <span className="text-sm font-semibold text-gray-800 block">
+                                  {s.getDate()}-{MONTHS[s.getMonth()]} To {e.getDate()}-{MONTHS[e.getMonth()]}
+                                </span>
+                                <span className="text-[11px] text-gray-500 inline-flex items-center gap-2 mt-0.5 tnum">
+                                  <span>{joined}/{total} Joined</span>
+                                  <span>·</span>
+                                  <span className="inline-flex items-center gap-1 text-rose-600"><Heart size={10}/> {interest} interested</span>
+                                </span>
+                              </div>
                               <div className="flex items-center gap-2">
-                                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${hot?'bg-orange-100 text-orange-600':'bg-green-100 text-green-700'}`}>
-                                  {hot?'Filling Fast':'Available'}
+                                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${hot?'bg-orange-100 text-orange-600':confirmed?'bg-green-100 text-green-700':'bg-blue-50 text-blue-700'}`}>
+                                  {hot?'Filling Fast':confirmed?'Confirmed':'Forming'}
                                 </span>
                                 <svg className={`w-4 h-4 text-gray-400 transition-transform ${openBatch===i?'rotate-180':''}`} fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd"/>
@@ -658,14 +684,17 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                             </button>
                             {openBatch===i && (
                               <div className="px-4 pb-4 bg-gray-50 border-t border-gray-100">
+                                <div className="h-1.5 rounded-full bg-gray-200 mt-3 overflow-hidden">
+                                  <div style={{width:`${pct}%`,height:'100%',background:hot?'#E8A33D':confirmed?'#16a34a':'#1469FF'}}/>
+                                </div>
                                 <div className="flex items-center justify-between mt-3">
                                   <div>
-                                    <p className="text-xs text-gray-500">{left} seats left</p>
-                                    <p className="text-lg font-bold text-gray-900 mt-0.5">{Rs(d.price)} <span className="text-xs text-gray-400 font-normal">+5% GST</span></p>
+                                    <p className="text-xs text-gray-500 tnum">{joined} joined · {left} spots left (Min {minGrp})</p>
+                                    <p className="text-lg font-bold text-gray-900 mt-0.5 tnum">{Rs(d.price || pkg.discountedPrice)} <span className="text-xs text-gray-400 font-normal">+5% GST</span></p>
                                   </div>
-                                  <button className="text-sm font-bold text-white px-5 py-2.5 rounded-xl" style={{background:BLUE}}>
-                                    Book ₹{Math.round(pkg.bookingAmount/1000)}k
-                                  </button>
+                                  <Link href={`/packages/${pkg.slug}/book?departureId=${d.id}`} className="text-sm font-bold text-white px-5 py-2.5 rounded-xl" style={{background:BLUE}}>
+                                    Book ₹{(pkg.bookingAmount/1000).toFixed(1).replace('.0','')}k
+                                  </Link>
                                 </div>
                               </div>
                             )}
@@ -673,6 +702,9 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                         )
                       })}
                     </div>
+                    <Link href={`/departures?slug=${pkg.slug}`} className="block text-center text-xs font-semibold text-blue-600 mt-3 hover:underline">
+                      Open Live Batch Telemetry Meter &amp; Interest Tracker →
+                    </Link>
                   </div>
                 )}
               </div>
@@ -768,20 +800,28 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                 </div>
               </div>
               <div className="border border-gray-200 rounded-xl overflow-hidden">
-                {(bikeOptions.length > 0 ? bikeOptions : [{name:'RE Himalayan 450',included:true}]).map((b:any,i:number)=>(
+                {(bikeOptions.length > 0 ? bikeOptions : [{name:'RE Himalayan 450',included:true}]).map((b:any,i:number)=>{
+                  const tierPrice = typeof b.totalPrice === 'number'
+                    ? (occ === 'triple' ? b.totalPrice : Math.round(b.totalPrice * 1.12))
+                    : (basePrice + (Number(b.price) || 0))
+                  const tierOrig = typeof b.originalPrice === 'number'
+                    ? (occ === 'triple' ? b.originalPrice : Math.round(b.originalPrice * 1.12))
+                    : (baseOrig + (Number(b.price) || 0))
+                  return (
                   <div key={i} className="border-b border-gray-100 last:border-b-0">
-                    <div className="px-4 py-2 bg-gray-50 border-b border-gray-100">
+                    <div className="px-4 py-2 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
                       <span className="text-xs font-bold text-gray-700">{b.name}</span>
+                      {b.included && <span className="text-[10px] font-semibold text-blue-600">Standard</span>}
                     </div>
                     <div className="flex items-center justify-between px-4 py-2.5">
-                      <span className="text-xs text-gray-600">Dual Rider</span>
-                      <div className="text-right">
-                        <span className="text-xs text-gray-400 line-through mr-1">{Rs(baseOrig)}</span>
-                        <span className="text-sm font-bold text-gray-900">{Rs(basePrice)}</span>
+                      <span className="text-xs text-gray-600">{b.riderType || 'Dual Rider'}</span>
+                      <div className="text-right tnum">
+                        <span className="text-xs text-gray-400 line-through mr-1">{Rs(tierOrig)}</span>
+                        <span className="text-sm font-bold text-gray-900">{Rs(tierPrice)}</span>
                       </div>
                     </div>
                   </div>
-                ))}
+                )})}
               </div>
               <p className="text-xs text-red-500 text-right mt-1.5">* +5% GST applicable</p>
             </div>
@@ -794,30 +834,45 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                   <button onClick={()=>setBMonth(null)}
                     className={`text-xs font-semibold px-2.5 py-1 rounded-full border transition-colors flex-shrink-0 ${bMonth===null?'text-white border-transparent':'border-gray-300 text-gray-600'}`}
                     style={bMonth===null?{background:BLUE}:{}}>All</button>
-                  {activeM.slice(0,3).map(m=>(
+                  {activeM.map(m=>(
                     <button key={m} onClick={()=>setBMonth(m)}
                       className={`text-xs font-semibold px-2.5 py-1 rounded-full border transition-colors flex-shrink-0 ${bMonth===m?'text-white border-transparent':'border-gray-300 text-gray-600'}`}
                       style={bMonth===m?{background:BLUE}:{}}>
                       {MONTHS[m]}
                     </button>
                   ))}
-                  {activeM.length > 3 && <button className="text-xs text-gray-500 flex-shrink-0">More ▾</button>}
                 </div>
               </div>
               <div className="border border-gray-200 rounded-xl overflow-hidden">
                 {shownBatches.map((d:any,i:number)=>{
                   const s=new Date(d.startDate); const e=new Date(d.endDate)
-                  const hot=d.status==='filling_fast'
+                  const m=d.metrics
+                  const total=m?.totalSeats ?? d.seats ?? 15
+                  const joined=m?.joinedTotal ?? d.bookedSeats ?? 0
+                  const minGrp=m?.minGroupSize ?? d.minSeats ?? 15
+                  const left=m?.available ?? Math.max(0, total - joined)
+                  const interest=m?.shownInterest ?? d.interestedCount ?? 0
+                  const confirmed=m?.isConfirmedDeparture ?? joined >= minGrp
+                  const hot=m?.isFillingFast || m?.isAlmostFull || d.status==='filling_fast'
+                  const pct=m?.fill ?? Math.min(100, Math.round((joined / Math.max(1, total)) * 100))
                   return (
                     <div key={i} className="border-b border-gray-100 last:border-b-0">
                       <button onClick={()=>setOpenBatch(openBatch===i?null:i)}
-                        className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 transition-colors">
-                        <span className="text-xs font-semibold text-gray-800">
-                          {s.getDate()}-{MONTHS[s.getMonth()]} To {e.getDate()}-{MONTHS[e.getMonth()]}
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${hot?'bg-orange-100 text-orange-600':'bg-green-100 text-green-700'}`}>
-                            {hot?'Filling Fast':'Available'}
+                        className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 transition-colors gap-2">
+                        <div>
+                          <span className="text-xs font-semibold text-gray-800 block">
+                            {s.getDate()}-{MONTHS[s.getMonth()]} To {e.getDate()}-{MONTHS[e.getMonth()]}
+                          </span>
+                          <span className="text-[10px] text-gray-500 inline-flex items-center gap-1.5 tnum">
+                            <span>{joined}/{total} Joined</span>
+                            <span>·</span>
+                            <span className="inline-flex items-center gap-0.5 text-rose-600"><Heart size={9}/> {interest}</span>
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${hot?'bg-orange-100 text-orange-600':confirmed?'bg-green-100 text-green-700':'bg-blue-50 text-blue-700'}`}>
+                            {confirmed && <CheckCircle2 size={10} />}
+                            {hot?'Filling Fast':confirmed?'Confirmed':'Forming'}
                           </span>
                           <svg className={`w-3.5 h-3.5 text-gray-400 transition-transform ${openBatch===i?'rotate-180':''}`} fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd"/>
@@ -826,11 +881,17 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                       </button>
                       {openBatch===i && (
                         <div className="px-4 pb-3 bg-gray-50 border-t border-gray-100">
+                          <div className="h-1.5 rounded-full bg-gray-200 mt-2 overflow-hidden">
+                            <div style={{width:`${pct}%`,height:'100%',background:hot?'#E8A33D':confirmed?'#16a34a':'#1469FF'}}/>
+                          </div>
                           <div className="flex items-center justify-between mt-2">
-                            <span className="text-sm font-bold text-gray-900">{Rs(d.price)} <span className="text-xs text-gray-400 font-normal">+GST</span></span>
-                            <button className="text-xs font-bold text-white px-3 py-1.5 rounded-lg" style={{background:BLUE}}>
-                              Book ₹{Math.round(pkg.bookingAmount/1000)}k
-                            </button>
+                            <div>
+                              <p className="text-[10px] text-gray-500 tnum">{left} spots left · Min {minGrp}</p>
+                              <span className="text-sm font-bold text-gray-900 tnum">{Rs(d.price || pkg.discountedPrice)} <span className="text-xs text-gray-400 font-normal">+GST</span></span>
+                            </div>
+                            <Link href={`/packages/${pkg.slug}/book?departureId=${d.id}`} className="text-xs font-bold text-white px-3 py-1.5 rounded-lg" style={{background:BLUE}}>
+                              Book ₹{(pkg.bookingAmount/1000).toFixed(1).replace('.0','')}k
+                            </Link>
                           </div>
                         </div>
                       )}
@@ -838,6 +899,9 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                   )
                 })}
               </div>
+              <Link href={`/departures?slug=${pkg.slug}`} className="block text-center text-[11px] font-semibold text-blue-600 mt-2.5 hover:underline">
+                View Live Batch Meter &amp; Interest Tracker →
+              </Link>
             </div>
           </div>
         </aside>

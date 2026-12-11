@@ -213,7 +213,7 @@ export default function AdminDashboard() {
         <div className="rounded-2xl overflow-hidden" style={PANEL}>
           <div className="px-4 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
             <p className="text-sm font-semibold text-white flex items-center gap-2"><CalendarDays size={15} color="#38bdf8" /> Upcoming departures</p>
-            <Link href="/admin/packages" className="text-[11px] text-slate-400 hover:text-white">Manage</Link>
+            <Link href="/admin/departures" className="text-[11px] text-slate-400 hover:text-white">Manage</Link>
           </div>
           {departureBoard.length === 0 ? (
             <div className="px-4 py-12 text-center text-slate-500 text-sm">No upcoming departures scheduled.</div>
@@ -231,7 +231,9 @@ export default function AdminDashboard() {
                     LOW FILL
                   </span>
                 )}
-                <span className="text-[11px] text-slate-300 flex-shrink-0">{dep.booked}/{dep.seats}</span>
+                <span className="text-[11px] text-slate-300 flex-shrink-0 tnum">
+                  {dep.joined ?? dep.booked}/{dep.seats} joined · {dep.shownInterest ?? 0} int
+                </span>
               </div>
               <div className="h-1.5 rounded-full mt-2 overflow-hidden" style={{ background: 'rgba(255,255,255,0.07)' }}>
                 <div style={{ width: `${dep.fill}%`, height: '100%', background: dep.fill >= 70 ? '#22c55e' : dep.fill >= 40 ? '#E8A33D' : '#ef4444' }} />

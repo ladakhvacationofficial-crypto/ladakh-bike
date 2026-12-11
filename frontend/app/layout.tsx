@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { display, body } from './fonts'
 import ClientWrapper from '@/components/layout/ClientWrapper'
+import AppProviders from '@/components/providers/AppProviders'
 import { SITE, organizationLd, JsonLd } from '@/lib/siteData'
 
 const FALLBACK = {
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`scroll-smooth ${display.variable} ${body.variable}`}>
       <body className="antialiased">
         <JsonLd data={organizationLd()} />
-        <ClientWrapper>{children}</ClientWrapper>
+        <AppProviders>
+          <ClientWrapper>{children}</ClientWrapper>
+        </AppProviders>
       </body>
     </html>
   )

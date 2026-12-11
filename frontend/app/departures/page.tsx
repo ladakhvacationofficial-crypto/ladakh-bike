@@ -4,16 +4,16 @@ import SeatReservation from '@/components/booking/SeatReservation'
 import { SITE, breadcrumbLd, JsonLd } from '@/lib/siteData'
 
 export const metadata = {
-  title: 'Upcoming Ladakh Bike Trip Departures — Live Seat Availability',
+  title: 'Upcoming Ladakh Bike Trip Departures — Live Joined & Seat Meter',
   description:
-    'Every scheduled Ladakh motorcycle departure with live seat availability, per-rider cost and how full each batch is. Hold a seat online in under a minute, no payment required.',
+    'Every scheduled Ladakh motorcycle fixed departure with live joined rider count, minimum group confirmation meter, shown interest tracker and instant 45-minute seat hold.',
   alternates: { canonical: `${SITE.url}/departures` },
 }
 
 const HOW = [
-  { Icon: CalendarDays, t: 'Pick a date', d: 'Every batch shows exactly how many seats are left and how full it already is.' },
-  { Icon: Timer, t: 'Hold your seat', d: 'We hold it for 45 minutes while we call you. Nothing is charged online.' },
-  { Icon: ShieldCheck, t: 'Confirm with a deposit', d: 'Pay 25% to lock the seat. The balance is due before departure.' },
+  { Icon: CalendarDays, t: 'Pick a fixed departure', d: 'Check live riders joined vs the 15-rider minimum confirmation threshold and current interest.' },
+  { Icon: Timer, t: 'Hold your slot (45 min)', d: 'Lock dual, solo, BYOB or backup SUV spots instantly online. Zero card charge up front.' },
+  { Icon: ShieldCheck, t: 'Reserve at ₹2,500', d: 'Confirm your fixed group seat with the booking deposit; balance is due 15 days prior.' },
 ]
 
 export default function DeparturesPage() {

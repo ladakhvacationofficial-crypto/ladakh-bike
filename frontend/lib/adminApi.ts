@@ -72,6 +72,16 @@ export const updateBooking = (id: any, status: string, notes?: string) =>
   call(`/bookings/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, notes }) })
 export const deleteBooking = (id: any)  => call(`/bookings/${id}`, { method: 'DELETE' })
 
+// ── Fixed departures & seat holds ──
+export const getDeparturesAdmin   = (slug?: string) => call(`/departures${slug ? `?slug=${encodeURIComponent(slug)}` : ''}`)
+export const createDepartureAdmin = (d: any)        => call('/admin/departures', { method: 'POST', body: JSON.stringify(d) })
+export const updateDepartureAdmin = (id: any, d: any) => call(`/admin/departures/${id}`, { method: 'PATCH', body: JSON.stringify(d) })
+export const deleteDepartureAdmin = (id: any)       => call(`/admin/departures/${id}`, { method: 'DELETE' })
+export const getReservationsAdmin = ()              => call('/reservations')
+export const updateReservationStatusAdmin = (id: any, status: string) =>
+  call(`/reservations/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) })
+export const deleteReservationAdmin = (id: any)     => call(`/reservations/${id}`, { method: 'DELETE' })
+
 export const uploadImage = async (file: File) => {
   const token = localStorage.getItem('admin_token') || ''
   const form  = new FormData()

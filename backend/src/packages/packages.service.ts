@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { computeDepartureMetrics } from '../reservations/departure-metrics';
 
 @Injectable()
 export class PackagesService {
@@ -10,6 +11,7 @@ export class PackagesService {
     isGroupTour?: boolean;
     isBestSeller?: boolean;
   }) {
+    const now = new Date();
     return this.prisma.package.findMany({
       where: {
         isActive: true,
@@ -24,9 +26,16 @@ export class PackagesService {
       include: {
         category: true,
         departures: {
-          where: { startDate: { gte: new Date() } },
+          where: { startDate: { gte: now } },
           orderBy: { startDate: 'asc' },
-          take: 3,
+          take: 12,
+          include: {
+            reservations: {
+              where: { status: 'held', holdExpiresAt: { gt: now } },
+              select: { seats: true },
+            },
+            _count: { select: { interests: true } },
+          },
         },
       },
       orderBy: [{ isBestSeller: 'desc' }, { createdAt: 'desc' }],
@@ -34,18 +43,32 @@ export class PackagesService {
   }
 
   async findOne(slug: string) {
+    const now = new Date();
     const pkg = await this.prisma.package.findUnique({
       where: { slug },
       include: {
         category: true,
         departures: {
-          where: { startDate: { gte: new Date() } },
+          where: { startDate: { gte: now } },
           orderBy: { startDate: 'asc' },
+          include: {
+            reservations: {
+              where: { status: 'held', holdExpiresAt: { gt: now } },
+              select: { seats: true },
+            },
+            _count: { select: { interests: true } },
+          },
         },
       },
     });
     if (!pkg) throw new NotFoundException('Package not found');
-    return pkg;
+    return {
+      ...pkg,
+      departures: pkg.departures.map((d: any) => ({
+        ...d,
+        metrics: computeDepartureMetrics({ ...d, package: pkg }, { now }),
+      })),
+    };
   }
 
   create(data: any) {
@@ -71,25 +94,31 @@ export class PackagesService {
     });
   }
 
-  getUpcomingDepartures() {
-    return this.prisma.departure.findMany({
+  async getUpcomingDepartures() {
+    const now = new Date();
+    const deps = await this.prisma.departure.findMany({
       where: {
-        startDate: { gte: new Date() },
+        startDate: { gte: now },
         package: { isActive: true },
       },
       include: {
         package: { include: { category: true } },
+        reservations: {
+          where: { status: 'held', holdExpiresAt: { gt: now } },
+          select: { seats: true },
+        },
+        _count: { select: { interests: true } },
       },
       orderBy: { startDate: 'asc' },
-      take: 12,
+      take: 24,
     });
+    return deps.map((d: any) => ({
+      ...d,
+      metrics: computeDepartureMetrics(d, { now }),
+    }));
   }
+
   async findBySlug(slug: string) {
-    const pkg = await this.prisma.package.findUnique({
-      where: { slug },
-      include: { category: true, departures: true },
-    });
-    if (!pkg) throw new Error("Package not found");
-    return pkg;
+    return this.findOne(slug);
   }
 }

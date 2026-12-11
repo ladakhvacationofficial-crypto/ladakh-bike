@@ -63,22 +63,43 @@ model Package {
 }
 
 model Departure {
-  id            Int      @id @default(autoincrement())
-  packageId     Int
-  package       Package  @relation(fields: [packageId], references: [id])
-  startDate     DateTime
-  endDate       DateTime
-  seats         Int      @default(15)
-  bookedSeats   Int      @default(0)
-  price         Int?
-  status        String   @default("available")
-  startLocation String?
-  endLocation   String?
+  id              Int                 @id @default(autoincrement())
+  packageId       Int
+  package         Package             @relation(fields: [packageId], references: [id])
+  startDate       DateTime
+  endDate         DateTime
+  seats           Int                 @default(15)
+  minSeats        Int                 @default(15)
+  bookedSeats     Int                 @default(0)
+  interestedCount Int                 @default(0)
+  price           Int?
+  status          String              @default("available")
+  startLocation   String?
+  endLocation     String?
   /// Optional batch label, e.g. "women-only", "fixed-departure".
   /// Lets a single itinerary carry specialised batches without duplicating it.
-  tag           String?
-  reservations  Reservation[]
-  createdAt     DateTime @default(now())
+  tag             String?
+  reservations    Reservation[]
+  interests       DepartureInterest[]
+  createdAt       DateTime            @default(now())
+}
+
+/// Visitors or leads tracking a fixed departure batch ("Show Interest" / waitlist).
+/// Supports one-click deduplicated interest toggles (via visitorKey) and lead captures.
+model DepartureInterest {
+  id          Int       @id @default(autoincrement())
+  departureId Int
+  departure   Departure @relation(fields: [departureId], references: [id], onDelete: Cascade)
+  visitorKey  String?
+  name        String?
+  phone       String?
+  email       String?
+  riderMode   String?
+  source      String    @default("meter") // meter | waitlist | enquiry
+  createdAt   DateTime  @default(now())
+
+  @@unique([departureId, visitorKey])
+  @@index([departureId])
 }
 
 /// A seat hold placed from the public site. Seats are NOT decremented from

@@ -3,18 +3,21 @@ import { notFound } from 'next/navigation'
 import { SITE, tripLd, breadcrumbLd, JsonLd } from '@/lib/siteData'
 
 async function getPackage(slug: string) {
+  const api = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'}/packages`, { cache: 'no-store' })
-    if (!res.ok) return null
-    const packages = await res.json()
-    return packages.find((p: any) => p.slug === slug) ?? null
+    const res = await fetch(`${api}/packages/${encodeURIComponent(slug)}`, { cache: 'no-store' })
+    if (res.ok) return await res.json()
+    const listRes = await fetch(`${api}/packages`, { cache: 'no-store' })
+    if (!listRes.ok) return null
+    const packages = await listRes.json()
+    return Array.isArray(packages) ? (packages.find((p: { slug: string }) => p.slug === slug) ?? null) : null
   } catch (e) {
     console.error('getPackage error:', e)
     return null
   }
 }
 
-export async function generateMetadata({ params }: any) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const pkg = await getPackage(slug)
   if (!pkg) return { title: 'Trip not found' }
@@ -33,7 +36,7 @@ export async function generateMetadata({ params }: any) {
   }
 }
 
-export default async function PackageDetailPage({ params }: any) {
+export default async function PackageDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const pkg = await getPackage(slug)
   if (!pkg) notFound()

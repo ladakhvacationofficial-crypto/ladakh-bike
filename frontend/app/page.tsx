@@ -32,7 +32,7 @@ export default function HomePage() {
       <HomeBanners />
       <UpcomingDepartures />
       <BestSellers />
-      <PromoBanner title="Ride the World's Highest Motorable Road" subtitle="Umling La at 19,024 ft — the ultimate bucket-list ride." price="₹31,500" ctaText="View Nubra–Hanle Circuit" ctaHref="/packages/nubra-turtuk-hanle-circuit" bgGradient="linear-gradient(135deg, #0A1628 0%, #1B3A8C 100%)" tag="EXCLUSIVE EXPEDITION" />
+      <PromoBanner title="Ride the World's Highest Motorable Road" subtitle="Umling La at 19,024 ft — 7N/8D fixed departures from Leh." price="₹21,000" ctaText="View Umling La 7N/8D" ctaHref="/packages/umling-la-bike-expedition" bgGradient="linear-gradient(135deg, #0A1628 0%, #1B3A8C 100%)" tag="EXCLUSIVE EXPEDITION" />
       <WhyUs />
       <Testimonials />
       <PromoBanner title="Can't Find Your Dates? Build a Custom Trip" subtitle="Solo, couple, or corporate group — fully customised itineraries." ctaText="Plan Custom Trip" ctaHref="/custom-trip" bgGradient="linear-gradient(135deg, #c2410c 0%, #FF6B35 100%)" align="center" tag="CUSTOMIZED TOURS" />

@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { ServeStaticModule } from '@nestjs/serve-static';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { ScheduleModule } from '@nestjs/schedule';
 import { join } from 'path';
 import { PrismaModule } from './prisma/prisma.module';
 import { PackagesModule } from './packages/packages.module';
@@ -19,10 +21,13 @@ import { SeoAnalyzerService } from './seo/seo-analyzer.service';
 import { DashboardController } from './dashboard/dashboard.controller';
 import { SalesController } from './sales/sales.controller';
 import { ReservationsController } from './reservations/reservations.controller';
+import { ReservationCleanupService } from './reservations/reservation-cleanup.service';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: 240 }]),
+    ScheduleModule.forRoot(),
     ServeStaticModule.forRoot({
       rootPath: join(process.cwd(), 'uploads'),
       serveRoot: '/uploads',
@@ -52,6 +57,6 @@ import { ReservationsController } from './reservations/reservations.controller';
     SalesController,
     ReservationsController,
   ],
-  providers: [SeoAnalyzerService],
+  providers: [SeoAnalyzerService, ReservationCleanupService],
 })
 export class AppModule {}

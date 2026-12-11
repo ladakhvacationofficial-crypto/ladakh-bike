@@ -1,12 +1,35 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Calendar, MapPin, Users, ChevronLeft, ChevronRight, CalendarDays, Star } from 'lucide-react'
+import { Calendar, MapPin, Users, ChevronLeft, ChevronRight, CalendarDays, Star, Heart, CheckCircle2 } from 'lucide-react'
 import { fetchUpcomingDepartures } from '@/lib/api'
 import { formatDate, formatPrice } from '@/lib/utils'
+import type { DepartureMetrics } from '@/types'
 import Link from 'next/link'
 
-const MONTHS = ['All', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']
+interface UpcomingDepItem {
+  id: number
+  startDate: string
+  endDate: string
+  seats: number
+  minSeats?: number
+  bookedSeats: number
+  interestedCount?: number
+  price?: number
+  metrics?: DepartureMetrics
+  package: {
+    id: number
+    title: string
+    slug: string
+    route: string
+    duration: string
+    discountedPrice: number
+    coverImage?: string
+    isBestSeller?: boolean
+  }
+}
+
+const MONTHS = ['All', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']
 const DEP_GRADS = [
   'linear-gradient(135deg,#0d4f3c,#0d6b8c)',
   'linear-gradient(135deg,#1B4FE4,#0A1628)',
@@ -15,7 +38,7 @@ const DEP_GRADS = [
 ]
 
 export default function UpcomingDepartures() {
-  const [departures, setDepartures] = useState<any[]>([])
+  const [departures, setDepartures] = useState<UpcomingDepItem[]>([])
   const [month, setMonth] = useState('All')
   const [loading, setLoading] = useState(true)
 
@@ -97,8 +120,13 @@ export default function UpcomingDepartures() {
         ) : (
           <div className="dep-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '16px' }}>
             {filtered.map((dep, i) => {
-              const seatsLeft = dep.seats - dep.bookedSeats
-              const pct = (dep.bookedSeats / dep.seats) * 100
+              const m = dep.metrics
+              const total = m?.totalSeats ?? dep.seats ?? 15
+              const joined = m?.joinedTotal ?? dep.bookedSeats ?? 0
+              const seatsLeft = m?.available ?? Math.max(0, total - joined)
+              const pct = m?.fill ?? Math.min(100, Math.round((joined / Math.max(1, total)) * 100))
+              const interest = m?.shownInterest ?? dep.interestedCount ?? 0
+              const confirmed = m?.isConfirmedDeparture ?? joined >= (dep.minSeats ?? 15)
               return (
                 <motion.div key={dep.id}
                   className="ltx-dep-card"
@@ -139,12 +167,23 @@ export default function UpcomingDepartures() {
                     {formatDate(dep.startDate)} → {formatDate(dep.endDate)}
                   </div>
                   <div style={{ marginBottom: '10px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#9ca3af', marginBottom: '4px' }}>
-                      <span><Users size={10} style={{ display: 'inline' }} /> {seatsLeft} seats left</span>
-                      <span>{dep.package.duration}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: '#6b7280', marginBottom: '5px', fontVariantNumeric: 'tabular-nums' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: '#0A1628' }}>
+                        <Users size={11} color="#1B4FE4" /> {joined}/{total} Joined
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#e11d48', fontWeight: 600 }}>
+                        <Heart size={10} /> {interest} interested
+                      </span>
                     </div>
-                    <div style={{ height: '4px', backgroundColor: '#f1f5f9', borderRadius: '9999px', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', borderRadius: '9999px', width: `${pct}%`, backgroundColor: pct > 70 ? '#ef4444' : '#22c55e' }} />
+                    <div style={{ height: '5px', backgroundColor: '#f1f5f9', borderRadius: '9999px', overflow: 'hidden' }}>
+                      <div style={{ height: '100%', borderRadius: '9999px', width: `${pct}%`, backgroundColor: pct >= 80 ? '#dc2626' : confirmed ? '#16a34a' : '#E8A33D' }} />
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#9ca3af', marginTop: '4px' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: confirmed ? '#15803d' : '#64748b', fontWeight: confirmed ? 700 : 500 }}>
+                        {confirmed && <CheckCircle2 size={10} />}
+                        {confirmed ? 'Confirmed group' : `${seatsLeft} spots left`}
+                      </span>
+                      <span>{dep.package.duration}</span>
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
