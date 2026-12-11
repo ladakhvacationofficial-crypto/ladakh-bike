@@ -22,7 +22,8 @@
     "seed": "ts-node prisma/seed.ts",
     "seed:packages": "ts-node src/seed-packages.ts",
     "seed:deluxe": "ts-node prisma/seed-deluxe-expedition.ts",
-    "seed:umling": "ts-node prisma/seed-umling-expedition.ts"
+    "seed:umling": "ts-node prisma/seed-umling-expedition.ts",
+    "seed:turtuk-siachen": "ts-node prisma/seed-turtuk-siachen.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

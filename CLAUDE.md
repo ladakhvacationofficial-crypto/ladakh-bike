@@ -189,6 +189,31 @@ are recorded inline above.
    reservation. Left alone deliberately — relaxing it needs the same package-aware
    check the reservation path now has.
 
+## Seeds
+
+Packages are seeded by standalone scripts in `backend/prisma/`, each idempotent
+(upsert by slug, departures matched on `(packageId, startDate)`):
+
+- `npm run seed:deluxe` — Deluxe 10N/11D, both directions, 24 fixed departures
+- `npm run seed:umling` — Umling La expedition
+- `npm run seed:turtuk-siachen` — **added 2026-12-12, not yet run against any DB.**
+  Leh–Nubra–Turtuk–Pangong 6N/7D and the Siachen Glacier 8N/9D.
+  **Its prices are placeholders** derived pro-rata from the Deluxe tiers; they need
+  the Leh desk's real costing before this is run.
+
+### Third-party brochures
+
+The owner supplies competitor PDFs as source material. Three so far are **Endeavour
+Ladakh** documents — a different company, with its own trademark, bank account and
+email printed inside. `EL.pdf` is already seeded: it became `seed-deluxe-expedition.ts`.
+
+The rule, applied to `seed-turtuk-siachen.ts` and to be applied to any future one:
+**take the facts, write the words.** Route, distances, altitudes, passes, day
+structure and difficulty are geography and logistics — not anyone's property. Titles,
+taglines, descriptions, highlights, day narration, inclusions and exclusions are
+written fresh for Welcome to Ladakh. Never copy their marketing prose or photography,
+and never put their bank details, email or brand anywhere in this repo — **it is public**.
+
 ## Conventions
 
 - Windows machine, Git Bash. `$USERPROFILE` = `C:\Users\User` (capital U).
