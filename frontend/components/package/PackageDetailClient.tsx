@@ -5,6 +5,7 @@ import {
   Utensils, Tent, Bus, UserCheck, FileCheck, Bike,
   ShieldCheck, Repeat, CreditCard, Award, Mountain, Users, MapPin, Hotel, Heart, CheckCircle2,
 } from 'lucide-react'
+import { SITE } from '@/lib/siteData'
 
 const BLUE   = '#1469FF'
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
@@ -104,7 +105,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
   const highlights : string[] = Array.isArray(pkg.highlights)         ? pkg.highlights         : []
   const bikeOptions: any[]    = Array.isArray(pkg.bikeOptions)        ? pkg.bikeOptions        : []
   const cancelPol  : any[]    = Array.isArray(pkg.cancellationPolicy) ? pkg.cancellationPolicy : []
-  const waLink = `https://wa.me/919419999876?text=Hi%2C%20I%27m%20interested%20in%20${encodeURIComponent(pkg.title || '')}`
+  const waLink = `https://wa.me/${SITE.whatsapp}?text=Hi%2C%20I%27m%20interested%20in%20${encodeURIComponent(pkg.title ||'')}`
 
   // ── Shared sub-components ───────────────────────────────────────────────
   const ItineraryDays = () => (

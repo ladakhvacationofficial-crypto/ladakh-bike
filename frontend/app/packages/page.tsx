@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { MapPin, Zap, Users, Star, Search, SlidersHorizontal, Mountain, ArrowRight } from 'lucide-react'
+import { SITE } from '@/lib/siteData'
 
 const BLUE = '#1469FF'
 const API  = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
@@ -253,8 +254,8 @@ export default function PackagesPage() {
           <div className="mt-12 text-center py-10 px-6 rounded-2xl text-white" style={{ background: 'linear-gradient(135deg,#1469FF,#0d1b2a)' }}>
             <h2 className="text-xl font-bold mb-2">Can't find what you're looking for?</h2>
             <p className="text-white/70 text-sm mb-5">Tell us your dates and preferences — we'll build a custom trip just for you.</p>
-            <a href="https://wa.me/919419999876?text=Hi%2C+I+want+a+custom+Ladakh+trip"
-              target="_blank"
+            <a href={`https://wa.me/${SITE.whatsapp}?text=Hi%2C+I+want+a+custom+Ladakh+trip`}
+              target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white font-bold text-sm px-6 py-3 rounded-xl transition-opacity hover:opacity-90"
               style={{ color: BLUE }}>
               <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 24 24">

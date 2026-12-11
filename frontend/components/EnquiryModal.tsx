@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { SITE } from '@/lib/siteData'
 
 const BLUE = '#1469FF'
 const API  = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
@@ -53,7 +54,7 @@ export default function EnquiryModal({ open, onClose, packageTitle, packageId }:
       `Travel: ${form.travelMonth || 'Flexible'}\nGroup size: ${form.groupSize}\n` +
       (form.message ? `Note: ${form.message}` : '')
     )
-    window.open(`https://wa.me/919419999876?text=${waText}`, '_blank')
+    window.open(`https://wa.me/${SITE.whatsapp}?text=${waText}`, '_blank')
     setStep('success')
     setLoading(false)
   }

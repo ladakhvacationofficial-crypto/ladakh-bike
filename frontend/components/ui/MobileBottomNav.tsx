@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Compass, Calendar, MessageCircle } from 'lucide-react'
+import { SITE } from '@/lib/siteData'
 
 export default function MobileBottomNav() {
   const pathname = usePathname()
@@ -11,7 +12,7 @@ export default function MobileBottomNav() {
     { label: 'Departures', href: '/#departures', icon: Calendar },
     {
       label: 'WhatsApp',
-      href: `https://wa.me/919419999876?text=Hi! I want to plan a Ladakh bike trip`,
+      href: `https://wa.me/${SITE.whatsapp}?text=Hi! I want to plan a Ladakh bike trip`,
       icon: MessageCircle,
       external: true,
       highlight: true,

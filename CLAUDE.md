@@ -36,6 +36,17 @@ Contact details are centralised in `frontend/lib/siteData.tsx` (`SITE.*`).
 Do NOT make the phone/WhatsApp env-overridable: a stale `NEXT_PUBLIC_WHATSAPP`
 in Vercel silently shadowed the correct value once already.
 
+**It happened again, and it was live until 2026-12-12.** `components/ui/WhatsAppFAB.tsx`
+read `process.env.NEXT_PUBLIC_WHATSAPP` in spite of this rule, and Vercel held
+`" 919622955386"` — wrong number, leading space — so the floating WhatsApp button on
+**every page** of production pointed at `https://wa.me/ 919622955386`. That number
+appears nowhere in the repo. Fixed to read `SITE.whatsapp`; four other files that
+hardcoded the number as a literal (`packages/page.tsx`, `EnquiryModal.tsx`,
+`PackageDetailClient.tsx`, `MobileBottomNav.tsx`) now use `SITE.whatsapp` too.
+**Every** site-contact link must come from `SITE` — never env, never a literal.
+The admin pages' `wa.me/${b.phone}` links are different: those are *customer* numbers
+and are correct as they are.
+
 ## Design system
 
 Colours — ink `#0A0E1A` · cobalt `#0F3DDE` · saffron `#E8A33D` · turquoise `#1BA8B5` · bone `#F5F2ED`
@@ -72,18 +83,34 @@ thing on the page. Keep everything around it quiet.
 
 ## Assets
 
-- `frontend/public/images/hero.jpg` — hero photo. Probed on load; if absent the
-  original gradient shows and nothing breaks.
-- `frontend/public/audio/enfield-idle.mp3` — engine clip for the opt-in "Hear the 350"
-  chip. **Not yet supplied.** Must be licensed.
-- Package cards still render gradient placeholders. Real photography is the single
-  highest-value improvement left.
+All three verified 2026-12-12 against both the repo and the live site.
+
+- `frontend/public/images/hero.jpg` — **present** (227 KB) and live. Probed on load; if
+  absent the original gradient shows and nothing breaks. **But it is 1584 × 672**,
+  against the 2400 × 1400 minimum its own `images/README.txt` asks for — it will go
+  soft on large screens. `hero.png` (2.1 MB) and `hero1.jpg` (3.4 MB) also sit in that
+  folder unused.
+- `frontend/public/audio/enfield-idle.mp3` — **supplied after all** (394 KB) and live at
+  `/audio/enfield-idle.mp3`. The old "not yet supplied" note was stale. Two caveats:
+  it is **over** the 300 KB budget `audio/README.txt` sets, and it carries **no ID3
+  tags whatsoever** (LAME 3.100, no artist/title/licence), so its provenance cannot be
+  verified from the file. That README says "MUST BE LICENSED. Do not rip from YouTube."
+  The site is public and commercial — **confirm the licence or pull the clip.**
+- Package cards still render gradient placeholders; the live site serves no photography
+  at all. Real photography is the single highest-value improvement left.
 
 ## Known state
 
 Working: homepage, package detail page (desktop scroll-spy + mobile tabs, JustWravel
 architecture), package listing, admin panel (dashboard / packages / bookings / photos),
 itinerary editor, WhatsApp lead capture, enriched day-by-day itinerary copy for three packages.
+
+**Also working, and previously mislabelled as broken or missing — all verified 2026-12-12:**
+image upload (issue 1), the full booking + seat-reservation flow (issue 2), and
+production deployment (issue 3). Three of the five original open issues were already
+done. **Before trusting an entry on the Open issues list, verify it** — this file has
+drifted badly behind the code. Where a claim has been checked, the check and its date
+are recorded inline above.
 
 ## Open issues
 
@@ -124,12 +151,25 @@ itinerary editor, WhatsApp lead capture, enriched day-by-day itinerary copy for 
    Leh desk will send UPI / SBI transfer instructions for the deposit, and `Payment`
    rows are recorded manually by admin (`method: cash|upi|bank|card|razorpay`).
    Online card/UPI capture would be net-new work, not a gap in this flow.
-3. **Deployment never executed.** Config is written in `DEPLOY.md`, untested.
-   (That file now documents Vercel + Render + Supabase; the old "nginx + PM2" note
-   was superseded by `b5dc6b3`.)
-4. Next.js "1 Issue" dev-indicator — currently *suppressed*, not diagnosed:
-   `next.config.ts` sets `devIndicators: false`. The underlying cause is unknown.
-5. Package cards need real photography.
+3. ~~**Deployment never executed.**~~ **Live and working; verified 2026-12-12.**
+   `welcometoladakh.com` → 308 → `www.welcometoladakh.com` → 200, served through
+   Cloudflare in front of Vercel. `/packages` and `/departures` both render real data
+   from the Render API against the production Supabase DB (live seat counts, ₹2,500
+   deposit). `DEPLOY.md` documents Vercel + Render + Supabase; the old "nginx + PM2"
+   note was superseded by `b5dc6b3`.
+4. Next.js "1 Issue" dev-indicator — **local only, not a production bug.**
+   `next.config.ts` sets `devIndicators: false`, which hides the badge but not the
+   console. In `next dev` the page throws one uncaught
+   `TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not
+   of type 'Element'` from an eval'd one-liner (`at eff (<anonymous>:1:56)`).
+   It is **not** MotionFX — both of its `getComputedStyle` calls are guarded. The live
+   site logs **zero** console errors, so this is dev-tooling noise, not app code.
+   Lowest-priority item on this list.
+5. **Package cards need real photography. — CONFIRMED, and the only open issue on
+   this list that was accurate.** Verified 2026-12-12: the live site serves **zero**
+   photographs. `/`, `/packages` and `/departures` contain no `supabase.co/storage`
+   URL at all and no `<img>` beyond `/logo.png`. Nothing has ever been uploaded in
+   production. Still the highest-value work left.
 6. **Rider-tier logic is duplicated front and back, with different coverage.**
    `backend/src/reservations/departure-metrics.ts → resolveRiderOptions()` handles three
    `bikeOptions` shapes: `{ riderModes: [...] }`, an array carrying `key`/`riderType`,
@@ -138,7 +178,12 @@ itinerary editor, WhatsApp lead capture, enriched day-by-day itinerary copy for 
    nothing is broken today — but a `{ riderModes: [...] }` package would show riders a
    single fabricated "Dual Rider" tier at `discountedPrice` while the API prices from
    the real tiers. Fix by serving tiers from the API instead of re-deriving them.
-7. `ToggleInterestDto.riderMode` still uses a hardcoded
+7. **Delete `NEXT_PUBLIC_WHATSAPP` from the Vercel project env.** The code no longer
+   reads it, so it is inert and the live link is fixed on the next deploy — but while
+   the variable exists it is a loaded trap for whoever re-adds an env lookup. Its
+   current value is the wrong number with a leading space. Not done here: changing
+   production env vars is the owner's call.
+8. `ToggleInterestDto.riderMode` still uses a hardcoded
    `@IsIn(['dual','solo','byob','suv','standard'])`. Harmless now (no pricing), but a
    package with a custom tier key would 400 on "show interest" while succeeding on
    reservation. Left alone deliberately — relaxing it needs the same package-aware

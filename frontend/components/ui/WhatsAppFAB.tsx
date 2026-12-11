@@ -1,8 +1,13 @@
 'use client'
 import { motion } from 'framer-motion'
+import { SITE } from '@/lib/siteData'
 
 export default function WhatsAppFAB() {
-  const wa = process.env.NEXT_PUBLIC_WHATSAPP || '919419999876'
+  // Deliberately NOT process.env.NEXT_PUBLIC_WHATSAPP. A stale value in Vercel
+  // (" 919622955386" — wrong number, leading space) shadowed the correct one and
+  // shipped a broken WhatsApp link on every page of production. SITE is the single
+  // source of truth for contact details; see the note in lib/siteData.tsx.
+  const wa = SITE.whatsapp
   return (
     <motion.a
       href={`https://wa.me/${wa}?text=Hi! I want to know more about Ladakh bike trips.`}
