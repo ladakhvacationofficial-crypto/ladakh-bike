@@ -58,7 +58,7 @@ const BASE_EXCLUSIONS = [
 ];
 
 const CANCELLATION = [
-  { days: 'Booking Deposit', charge: 'Rs 2,500 Non-Refundable', refund: 'Locks the slot; balance due 15 days prior' },
+  { days: 'Booking Deposit', charge: '₹2,500 Non-Refundable', refund: 'Locks the slot; balance due 15 days prior' },
   { days: '15+ Days Before', charge: '25% (or 1x free reschedule)', refund: '75% refund or a complimentary batch shift' },
   { days: '10-14 Days Before', charge: '50% Cancellation Fee', refund: '50% refund; actual reschedule charges apply' },
   { days: 'Within 9 Days', charge: '100% Cancellation Fee', refund: 'No refund; no reschedule once the trip has started' },
@@ -72,28 +72,28 @@ function riderTiers(dual: number, solo: number, byob: number, suv: number) {
       name: 'RE Himalayan 411cc - Dual Rider', bike: 'Royal Enfield Himalayan 411cc (Shared)',
       riderType: 'Dual Rider', price: 0, totalPrice: dual, originalPrice: Math.round(dual * 1.2 / 1000) * 1000 - 1,
       gstPct: 5, included: true,
-      note: `Rs ${dual.toLocaleString('en-IN')} per person + 5% GST - one motorcycle shared by rider and pillion`,
+      note: `₹${dual.toLocaleString('en-IN')} per person + 5% GST - one motorcycle shared by rider and pillion`,
     },
     {
       key: 'solo', label: 'Solo Rider (RE Himalayan 411cc - Dedicated)',
       name: 'RE Himalayan 411cc - Solo Rider', bike: 'Royal Enfield Himalayan 411cc (Solo)',
       riderType: 'Solo Rider', price: solo - dual, totalPrice: solo, originalPrice: Math.round(solo * 1.2 / 1000) * 1000 - 1,
       gstPct: 5, included: false,
-      note: `Rs ${solo.toLocaleString('en-IN')} per person + 5% GST - one motorcycle exclusively for you`,
+      note: `₹${solo.toLocaleString('en-IN')} per person + 5% GST - one motorcycle exclusively for you`,
     },
     {
       key: 'suv', label: 'Backup SUV / Tempo Seat (Non-Rider)',
       name: 'SUV / Tempo Traveller Seat', bike: 'Support SUV / Tempo Traveller Seat',
       riderType: 'SUV Seat', price: suv - dual, totalPrice: suv, originalPrice: Math.round(suv * 1.2 / 1000) * 1000 - 1,
       gstPct: 5, included: false,
-      note: `Rs ${suv.toLocaleString('en-IN')} per person + 5% GST - ride along in the comfort vehicle`,
+      note: `₹${suv.toLocaleString('en-IN')} per person + 5% GST - ride along in the comfort vehicle`,
     },
     {
       key: 'byob', label: 'Bring Your Own Bike (BYOB)',
       name: 'Bring Your Own Motorcycle (BYOB)', bike: 'Own Motorcycle (Convoy Support)',
       riderType: 'Own Bike', price: byob - dual, totalPrice: byob, originalPrice: Math.round(byob * 1.2 / 1000) * 1000 - 1,
       gstPct: 5, included: false,
-      note: `Rs ${byob.toLocaleString('en-IN')} per person + 5% GST - your own machine, our convoy and support`,
+      note: `₹${byob.toLocaleString('en-IN')} per person + 5% GST - your own machine, our convoy and support`,
     },
   ];
 }
