@@ -226,12 +226,18 @@ are recorded inline above.
 9. **Two seed files define the slug `zanskar-valley-bike-expedition` differently, and
    package prices across the repo do not form a ladder.** Found 2026-12-12 while adding
    the new seeds; **nothing here was changed, because pricing is the Leh desk's call.**
-   **Premise update 2026-12-12 (later the same day): the slug is no longer live.** The
-   production database has been reseeded; `zanskar-valley-bike-expedition` is gone from
-   `/packages`. The collision was fixed anyway (`seed-new-routes.ts` now says
-   `zanskar-leh-circuit-8n9d`) because two files defining one slug as two different
-   trips is a bug whatever the database happens to hold — but the original reasoning,
-   that running it would clobber a live row, no longer applies.
+   **THE COLLISION ALREADY FIRED IN PRODUCTION. Confirmed 2026-12-12 by fetching the
+   slug directly.** `/packages/zanskar-valley-bike-expedition` returns 200 and serves
+   an **8N/9D trip at ₹44,999** — that is `seed-new-routes.ts`'s definition, not
+   `seed.ts`'s 6N/7D ₹34,000 one. So `seed-new-routes.ts` **has** been run against the
+   production database, despite not being wired into package.json, and it overwrote the
+   original row in place. The note below claiming that is "probably why this has gone
+   unnoticed" is wrong about the cause: it went unnoticed because nobody compared the
+   live row to either file.
+   Two earlier claims in this file about that slug were also wrong and are withdrawn:
+   that running the seed *would* clobber a live row (it already had), and that the slug
+   was *no longer live* (it is — it is simply absent from the `/packages` listing).
+   The rename to `zanskar-leh-circuit-8n9d` still stands and is still correct.
    - `seed.ts` (wired to `npm run seed`) defines it as **6N/7D, Kargil→Padum via the
      Suru valley, ₹34,000**. `seed-new-routes.ts` defines the *same slug* as **8N/9D,
      Leh→Zanskar→Leh, ₹44,999**. Both upsert by slug, so whichever runs last silently
@@ -254,19 +260,31 @@ are recorded inline above.
    package with a custom tier key would 400 on "show interest" while succeeding on
    reservation. Left alone deliberately — relaxing it needs the same package-aware
    check the reservation path now has.
-11. **`seed-banners.ts:7` links a homepage banner to a package that no longer exists.**
-   Found 2026-12-12 against the live site. The banner's `ctaHref` is
-   `/packages/zanskar-valley-bike-expedition` with the price hardcoded as `₹34,000`;
-   that slug is not among the live packages, so the CTA is a 404. Either repoint it at
-   a live slug or drop the banner. Note the price is hardcoded in the banner row and
-   will not follow the package — it was already a trap before the slug went away.
+11. ~~**`seed-banners.ts:7` is a live 404 on the homepage.**~~ **FIXED, and the original
+   claim was wrong on both counts.** Checked properly 2026-12-12:
+   - **It was never live.** `seed-banners.ts` only writes when the Banner table is
+     empty, is not wired into package.json, and has never been run against production.
+     Neither banner's title, price or href appears in the live homepage HTML.
+   - **The Zanskar slug is not a 404** — it returns 200. The genuinely dead target was
+     the *other* banner's, `leh-ladakh-bike-trip-srinagar`, which 404s. The live
+     equivalent is `srinagar-leh-manali-expedition` (9N/10D, ₹41,999 — the banner said
+     ₹42,000, so the trip survived and only the slug moved).
+   - The real defect was that **both** values were hardcoded and **both** had drifted:
+     the Zanskar banner advertised ₹34,000 for a package that now costs ₹44,999.
+   `seed-banners.ts` is rewritten: each banner names only a slug, and the href and price
+   are derived from the package at run time. A missing slug now **fails the whole run**
+   instead of publishing a dead link. Owner's copy is untouched.
 12. **The live slugs bear no resemblance to what this file used to record.** As of
    2026-12-12 `/packages` serves seven packages:
    `leh-to-leh-bike-trip-7d`, `srinagar-leh-manali-expedition`, `turtuk-pangong-circuit`,
    `spiti-ladakh-expedition`, `umling-la-bike-expedition`,
    `delhi-manali-leh-srinagar-deluxe-bike-expedition`,
    `srinagar-leh-manali-delhi-deluxe-bike-expedition`. None of the four slugs recorded
-   earlier in the day survive. **The database is reseeded often — never reason about
+   earlier in the day appear in that listing — but **the listing is not the set of live
+   packages.** `zanskar-valley-bike-expedition` is absent from `/packages` and still
+   returns 200 at its own URL. Do not infer that a package is gone from its absence in
+   the listing; fetch the slug. (I got this wrong twice in one session by inferring.)
+   **The database is reseeded often — never reason about
    which package owns a slug from this file. Query the live site.**
 
 ## Seeds
