@@ -125,8 +125,9 @@ All three verified 2026-12-12 against both the repo and the live site.
   tags whatsoever** (LAME 3.100, no artist/title/licence), so its provenance cannot be
   verified from the file. That README says "MUST BE LICENSED. Do not rip from YouTube."
   The site is public and commercial — **confirm the licence or pull the clip.**
-- Package cards still render gradient placeholders; the live site serves no photography
-  at all. Real photography is the single highest-value improvement left.
+- **Corrected 2026-12-12:** "the live site serves no photography at all" was wrong.
+  The homepage serves 18 real Supabase-hosted photographs. Package cards are the gap:
+  6 of 7 are gradient placeholders, 1 has a photo. See open issue 5.
 
 ## Known state
 
@@ -194,11 +195,21 @@ are recorded inline above.
    It is **not** MotionFX — both of its `getComputedStyle` calls are guarded. The live
    site logs **zero** console errors, so this is dev-tooling noise, not app code.
    Lowest-priority item on this list.
-5. **Package cards need real photography. — CONFIRMED, and the only open issue on
-   this list that was accurate.** Verified 2026-12-12: the live site serves **zero**
-   photographs. `/`, `/packages` and `/departures` contain no `supabase.co/storage`
-   URL at all and no `<img>` beyond `/logo.png`. Nothing has ever been uploaded in
-   production. Still the highest-value work left.
+5. **Package cards need real photography. — HALF TRUE. The "zero photographs" claim
+   was WRONG and is corrected here (re-checked against the live site 2026-12-12,
+   later the same day).**
+   - The homepage serves **18 real photographs** from Supabase Storage — gallery,
+     banners, testimonials — and all of them load. Photography *has* been uploaded in
+     production. The earlier note in this file said the opposite and was believed
+     twice in one session. **Check the live site, not this line.**
+   - What is still true is narrower: of the 7 package cards on `/packages`, **6 render
+     gradient placeholders and 1 has a real photo**. That is the actual remaining work.
+   - Lazy loading will fool you. Two gallery images read `naturalWidth === 0` and look
+     broken until they scroll into view; their bytes are valid (correct JPEG/WebP magic,
+     ICC profiles). Scroll them into view and wait before calling an image broken.
+   - **Oversized originals are being served.** One homepage image is a 3872×2592,
+     2.1 MB JPEG with an embedded ICC profile, displayed in a 320×192 slot. Nothing
+     resizes on upload. Worth fixing before buying more photography.
 6. **Rider-tier logic is duplicated front and back, with different coverage.**
    `backend/src/reservations/departure-metrics.ts → resolveRiderOptions()` handles three
    `bikeOptions` shapes: `{ riderModes: [...] }`, an array carrying `key`/`riderType`,
@@ -215,6 +226,12 @@ are recorded inline above.
 9. **Two seed files define the slug `zanskar-valley-bike-expedition` differently, and
    package prices across the repo do not form a ladder.** Found 2026-12-12 while adding
    the new seeds; **nothing here was changed, because pricing is the Leh desk's call.**
+   **Premise update 2026-12-12 (later the same day): the slug is no longer live.** The
+   production database has been reseeded; `zanskar-valley-bike-expedition` is gone from
+   `/packages`. The collision was fixed anyway (`seed-new-routes.ts` now says
+   `zanskar-leh-circuit-8n9d`) because two files defining one slug as two different
+   trips is a bug whatever the database happens to hold — but the original reasoning,
+   that running it would clobber a live row, no longer applies.
    - `seed.ts` (wired to `npm run seed`) defines it as **6N/7D, Kargil→Padum via the
      Suru valley, ₹34,000**. `seed-new-routes.ts` defines the *same slug* as **8N/9D,
      Leh→Zanskar→Leh, ₹44,999**. Both upsert by slug, so whichever runs last silently
@@ -237,6 +254,20 @@ are recorded inline above.
    package with a custom tier key would 400 on "show interest" while succeeding on
    reservation. Left alone deliberately — relaxing it needs the same package-aware
    check the reservation path now has.
+11. **`seed-banners.ts:7` links a homepage banner to a package that no longer exists.**
+   Found 2026-12-12 against the live site. The banner's `ctaHref` is
+   `/packages/zanskar-valley-bike-expedition` with the price hardcoded as `₹34,000`;
+   that slug is not among the live packages, so the CTA is a 404. Either repoint it at
+   a live slug or drop the banner. Note the price is hardcoded in the banner row and
+   will not follow the package — it was already a trap before the slug went away.
+12. **The live slugs bear no resemblance to what this file used to record.** As of
+   2026-12-12 `/packages` serves seven packages:
+   `leh-to-leh-bike-trip-7d`, `srinagar-leh-manali-expedition`, `turtuk-pangong-circuit`,
+   `spiti-ladakh-expedition`, `umling-la-bike-expedition`,
+   `delhi-manali-leh-srinagar-deluxe-bike-expedition`,
+   `srinagar-leh-manali-delhi-deluxe-bike-expedition`. None of the four slugs recorded
+   earlier in the day survive. **The database is reseeded often — never reason about
+   which package owns a slug from this file. Query the live site.**
 
 ## Seeds
 
