@@ -25,7 +25,7 @@ export default function ClientWrapper({ children }: { children: React.ReactNode 
       <ClimateEngine />
       <MotionFX />
       <Header />
-      <main>{children}</main>
+      <main className={pathname === '/' ? 'public-content' : 'public-content public-content--inner'}>{children}</main>
       <Footer />
       <WhatsAppFAB />
       <MobileBottomNav />

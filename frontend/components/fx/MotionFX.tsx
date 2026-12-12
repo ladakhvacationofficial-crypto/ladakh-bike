@@ -226,46 +226,6 @@ export default function MotionFX() {
       }
     }
 
-    /* ── Hero photo layer (home only) ── */
-    if (isHome) {
-      const h1 = document.querySelector('main h1')
-      const host = h1?.closest('section, header, div[class*="relative"]') as HTMLElement | null
-      if (host) {
-        host.classList.add('ltx-hero-host')
-
-        const img = document.createElement('div')
-        img.className = 'ltx-hero-img'
-        img.setAttribute('aria-hidden', 'true')
-
-        const scrim = document.createElement('div')
-        scrim.className = 'ltx-hero-scrim'
-        scrim.setAttribute('aria-hidden', 'true')
-
-        // Probe first: only paint if the file actually exists
-        const reveal = () => {
-          img.style.backgroundImage = 'url(/images/hero.jpg)'
-          if (!img.isConnected) host.prepend(img)
-          if (!scrim.isConnected) host.prepend(scrim)
-          host.prepend(img) // keep photo behind scrim
-          // Add the reveal class on the next frame, with a timeout backup so a
-          // dropped rAF (StrictMode remount, tab throttling) can't leave the
-          // photo stuck invisible.
-          requestAnimationFrame(() => img.classList.add('ltx-ready'))
-          setTimeout(() => img.classList.add('ltx-ready'), 60)
-        }
-        const probe = new Image()
-        probe.onload = reveal
-        probe.onerror = () => { /* no file yet — native gradient stays */ }
-        probe.src = '/images/hero.jpg'
-        if (probe.complete) reveal() // cached: onload may not fire
-
-        cleanups.push(() => {
-          img.remove(); scrim.remove()
-          host.classList.remove('ltx-hero-host')
-        })
-      }
-    }
-
     return () => cleanups.forEach(fn => fn())
   }, [pathname])
 

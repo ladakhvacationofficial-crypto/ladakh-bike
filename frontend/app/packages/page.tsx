@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { MapPin, Zap, Users, Star, Search, SlidersHorizontal, Mountain, ArrowRight } from 'lucide-react'
 import { SITE } from '@/lib/siteData'
 
-const BLUE = '#1469FF'
+const BLUE = 'var(--cobalt-700)'
 const API  = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
 
 // DB category slugs — these drive the tab row below the hero.
@@ -45,12 +45,12 @@ function PackageCard({ pkg }: { pkg: any }) {
   const pct   = Math.round(saved / pkg.originalPrice * 100)
   return (
     <Link href={`/packages/${pkg.slug}`}
-      className="block bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
+      className="expedition-card block bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group">
       {/* Image */}
       <div className="relative h-44 overflow-hidden"
-        style={{ background: 'linear-gradient(160deg,#0d1b2a,#1e3a5f)' }}>
+        style={{ background: 'var(--expedition-dusk)' }}>
         {pkg.coverImage && (
-          <img src={pkg.coverImage} alt={pkg.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+          <img src={pkg.coverImage} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"/>
         <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
@@ -64,18 +64,18 @@ function PackageCard({ pkg }: { pkg: any }) {
           )}
         </div>
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-          <span className="text-white text-xs font-medium bg-black/40 px-2 py-1 rounded-lg">{pkg.duration}</span>
+          <span className="text-white text-xs font-medium bg-black/75 px-2 py-1 rounded-lg">{pkg.duration}</span>
           <div className="flex items-center gap-1 text-white text-xs">
             <Star size={12} className="fill-amber-400 text-amber-400"/>
             <span className="font-semibold">{pkg.rating}</span>
-            <span className="text-white/70">({(pkg.reviewCount||0).toLocaleString()})</span>
+            <span className="text-white/90">({(pkg.reviewCount||0).toLocaleString()})</span>
           </div>
         </div>
       </div>
       {/* Content */}
       <div className="p-4">
-        <h3 className="font-bold text-gray-900 text-sm leading-tight mb-1">{pkg.title}</h3>
-        <p className="text-xs text-gray-500 mb-3 line-clamp-2">{pkg.tagline || pkg.description}</p>
+        <h3 className="font-bold text-gray-900 text-lg leading-snug mb-1">{pkg.title}</h3>
+        <p className="text-sm text-gray-700 mb-3 line-clamp-2">{pkg.tagline || pkg.description}</p>
         <div className="flex gap-2 flex-wrap mb-3">
           {[
             pkg.route && { Icon: MapPin, val: pkg.route },
@@ -83,15 +83,15 @@ function PackageCard({ pkg }: { pkg: any }) {
             pkg.maxGroupSize && { Icon: Users, val: `Max ${pkg.maxGroupSize}` },
           ].filter(Boolean).map((b: any, i) => (
             <span key={i} className="inline-flex items-center gap-1 text-[11px] bg-gray-50 text-gray-600 px-2 py-0.5 rounded-lg border border-gray-100">
-              <b.Icon size={11} className="text-gray-400"/> {b.val}
+              <b.Icon size={14} aria-hidden="true" className="shrink-0 text-gray-600"/> {b.val}
             </span>
           ))}
         </div>
         <div className="flex items-center justify-between pt-3 border-t border-gray-100">
           <div>
-            <div className="text-[11px] text-gray-400 line-through">{Rs(pkg.originalPrice)}</div>
+            <div className="text-xs text-gray-600 line-through">{Rs(pkg.originalPrice)}</div>
             <div className="text-base font-bold text-gray-900">{Rs(pkg.discountedPrice)}</div>
-            <div className="text-[11px] text-gray-400">per person +GST</div>
+            <div className="text-xs text-gray-600">per person +GST</div>
           </div>
           <span className="inline-flex items-center gap-1 text-sm font-bold text-white px-4 py-2 rounded-xl"
             style={{ background: BLUE }}>
@@ -156,16 +156,16 @@ export default function PackagesPage() {
     <div className="min-h-screen bg-gray-50">
 
       {/* Hero */}
-      <div className="text-white py-10 px-4 lg:py-16 lg:px-8" style={{ background: 'linear-gradient(135deg,#0d1b2a,#1e3a5f)' }}>
+      <div className="expedition-hero expedition-hero--catalog text-white py-10 px-4 lg:py-16 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-blue-300 text-sm font-medium mb-2">Leh-based since 2015 · 2,500+ riders</p>
+          <p className="expedition-hero__eyebrow text-sm font-medium mb-2">Leh-based since 2015 · 2,500+ riders</p>
           <h1 className="text-2xl lg:text-4xl font-bold mb-3">Ladakh Bike Trips & Expeditions</h1>
-          <p className="text-white/70 text-sm lg:text-base mb-6">Hand-crafted routes through the world's highest motorable roads</p>
+          <p className="text-white/90 text-sm lg:text-base mb-6">Hand-crafted routes through the world's highest motorable roads</p>
           {/* Search */}
           <div className="relative max-w-lg mx-auto">
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"/>
             <input value={search} onChange={e => setSearch(e.target.value)}
-              placeholder="Search trips, routes, destinations..."
+              aria-label="Search trips, routes, destinations" placeholder="Search trips, routes, destinations..."
               className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-gray-800 text-sm placeholder-gray-400 focus:outline-none shadow-lg"/>
           </div>
         </div>
@@ -186,16 +186,16 @@ export default function PackagesPage() {
         </div>
 
         {/* Sort + filter bar */}
-        <div className="flex items-center justify-between gap-3 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <p className="text-sm text-gray-500">
             {loading ? 'Loading...' : <><strong className="text-gray-800">{filtered.length}</strong> trips found</>}
           </p>
           <div className="flex items-center gap-2">
-            <select value={sort} onChange={e => setSort(e.target.value)}
+            <select aria-label="Sort trips" value={sort} onChange={e => setSort(e.target.value)}
               className="text-sm border border-gray-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-blue-400 text-gray-700">
               {SORTS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
-            <button onClick={() => setShowFilter(f => !f)}
+            <button aria-expanded={showFilter} onClick={() => setShowFilter(f => !f)}
               className="flex items-center gap-1.5 text-sm border border-gray-200 rounded-xl px-3 py-2 bg-white text-gray-700 hover:border-blue-400 transition-colors">
               <SlidersHorizontal size={16}/>
               Filters
@@ -207,7 +207,7 @@ export default function PackagesPage() {
         {showFilter && (
           <div className="bg-white border border-gray-200 rounded-2xl p-4 mb-6 shadow-sm">
             <h3 className="text-sm font-bold text-gray-800 mb-3">Max Budget</h3>
-            <input type="range" min={20000} max={100000} step={5000} value={maxPrice}
+            <input aria-label="Maximum budget" type="range" min={20000} max={100000} step={5000} value={maxPrice}
               onChange={e => setMaxPrice(Number(e.target.value))}
               className="w-full accent-blue-600 mb-1"/>
             <div className="flex justify-between text-xs text-gray-500">
@@ -253,7 +253,7 @@ export default function PackagesPage() {
         {!loading && (
           <div className="mt-12 text-center py-10 px-6 rounded-2xl text-white" style={{ background: 'linear-gradient(135deg,#1469FF,#0d1b2a)' }}>
             <h2 className="text-xl font-bold mb-2">Can't find what you're looking for?</h2>
-            <p className="text-white/70 text-sm mb-5">Tell us your dates and preferences — we'll build a custom trip just for you.</p>
+            <p className="text-white/90 text-sm mb-5">Tell us your dates and preferences — we'll build a custom trip just for you.</p>
             <a href={`https://wa.me/${SITE.whatsapp}?text=Hi%2C+I+want+a+custom+Ladakh+trip`}
               target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white font-bold text-sm px-6 py-3 rounded-xl transition-opacity hover:opacity-90"

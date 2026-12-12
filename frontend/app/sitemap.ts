@@ -55,5 +55,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  return [...staticRoutes, ...packageRoutes, ...bikeRoutes, ...blogRoutes]
+  return [...new Map([...staticRoutes, ...packageRoutes, ...bikeRoutes, ...blogRoutes].map(route => [route.url, route])).values()]
 }

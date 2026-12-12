@@ -9,12 +9,6 @@ import { SITE } from '@/lib/siteData'
 
 const BLUE   = '#1469FF'
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
-const THUMBS = [
-  'linear-gradient(160deg,#0d1b2a,#1e3a5f)',
-  'linear-gradient(160deg,#1a3a2a,#2d5a3d)',
-  'linear-gradient(160deg,#2a1a0d,#5a3a1a)',
-  'linear-gradient(160deg,#1a0d2a,#3a1a5a)',
-]
 
 function Rs(n: number) { return '₹' + (n || 0).toLocaleString('en-IN') }
 
@@ -54,16 +48,10 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
   const [bMonth,    setBMonth]    = useState<number|null>(null)
   const [openBatch, setOpenBatch] = useState<number|null>(null)
   const [showMore,  setShowMore]  = useState(false)
-  const [compact,   setCompact]   = useState(false)
+  const photos: string[] = Array.isArray(pkg.images) ? pkg.images.filter(Boolean) : []
 
   // ── Desktop scroll-spy state ────────────────────────────────────────────
   const [activeSection, setActiveSection] = useState('overview')
-
-  useEffect(() => {
-    const fn = () => setCompact(window.scrollY > 260)
-    window.addEventListener('scroll', fn, { passive: true })
-    return () => window.removeEventListener('scroll', fn)
-  }, [])
 
   // IntersectionObserver for desktop scroll-spy
   useEffect(() => {
@@ -84,7 +72,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
 
   const scrollTo = (id: string) => {
     setActiveSection(id); const el = document.getElementById(`section-${id}`)
-    if (!el) return; const top = el.getBoundingClientRect().top + window.scrollY - 124; window.scrollTo({ top, behavior: "smooth" })
+    if (!el) return; const top = el.getBoundingClientRect().top + window.scrollY - 124; window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   }
 
   // ── Data ────────────────────────────────────────────────────────────────
@@ -116,15 +104,15 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
             className="w-full flex items-center gap-4 px-4 py-4 text-left hover:bg-gray-50 transition-colors">
             <div className="flex-shrink-0 text-center border border-gray-200 rounded-xl p-2 min-w-14 bg-white">
               <div className="text-xl font-bold text-gray-800 leading-none">{day.day}</div>
-              <div className="text-[11px] text-gray-400 mt-0.5">Day</div>
+              <div className="text-[11px] text-gray-600 mt-0.5">Day</div>
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-gray-800 leading-snug">{day.title}</p>
               {(day.altitude || day.distance) && (
-                <p className="text-xs text-gray-400 mt-1">{[day.altitude, day.distance].filter(Boolean).join(' · ')}</p>
+                <p className="text-xs text-gray-600 mt-1">{[day.altitude, day.distance].filter(Boolean).join(' · ')}</p>
               )}
             </div>
-            <svg className={`w-5 h-5 text-gray-400 flex-shrink-0 transition-transform ${openDay === i ? 'rotate-180' : ''}`}
+            <svg className={`w-5 h-5 text-gray-600 flex-shrink-0 transition-transform ${openDay === i ? 'rotate-180' : ''}`}
                  fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
@@ -213,66 +201,30 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
   return (
     <div className="bg-white min-h-screen">
 
-      {/* ── MOBILE COMPACT STICKY HEADER ─────────────────────────────────── */}
-      <div className={`fixed inset-x-0 top-0 z-50 lg:hidden bg-white shadow transition-transform duration-300 ${compact ? 'translate-y-0' : '-translate-y-full'}`}>
-        <div className="flex items-center px-4 py-3 gap-3">
-          <Link href="/packages">
-            <div className="w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style={{ background: BLUE }}>
-              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/>
-              </svg>
-            </div>
-          </Link>
-          <span className="flex-1 text-sm font-semibold text-gray-800 truncate text-center">{pkg.title}</span>
-          <div className="flex gap-2">
-            {[
-              <svg key="s" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35"/></svg>,
-              <svg key="p" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>,
-            ].map((icon, i) => (
-              <button key={i} className="w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style={{ background: BLUE }}>
-                <span className="text-white">{icon}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <div className="relative h-60 lg:h-[420px] overflow-hidden"
-           style={{ background: 'linear-gradient(160deg,#0d1b2a,#1e3a5f 55%,#2d5f8f)' }}>
+           style={{ background: 'var(--expedition-dusk)' }}>
         {(pkg.bannerImage || pkg.coverImage) && <img src={pkg.bannerImage || pkg.coverImage} alt={pkg.title} className="absolute inset-0 w-full h-full object-cover"/>}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"/>
-        <svg className="absolute bottom-0 inset-x-0 w-full opacity-20" viewBox="0 0 1440 80" fill="white" preserveAspectRatio="none">
-          <path d="M0 80L180 30L360 60L540 10L720 45L900 15L1080 40L1260 20L1440 35V80H0Z"/>
-        </svg>
         <div className="absolute bottom-4 left-4 right-12">
           <p className="text-white font-bold text-xl lg:text-3xl leading-tight drop-shadow-lg">{pkg.title}</p>
           <p className="text-white/70 text-xs mt-1">{pkg.route}</p>
         </div>
-        <Link href="/packages" className="absolute top-20 left-4 lg:hidden w-9 h-9 rounded-full bg-white flex items-center justify-center shadow">
+        <Link href="/packages" aria-label="Back to packages" className="absolute top-4 left-4 lg:hidden w-9 h-9 rounded-full bg-white flex items-center justify-center shadow">
           <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/>
           </svg>
         </Link>
-        <button className="absolute top-20 right-4 lg:top-5 lg:right-6 w-9 h-9 rounded-full bg-white flex items-center justify-center shadow lg:hidden">
-          <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-          </svg>
-        </button>
       </div>
 
-      {/* ── PHOTO STRIP ──────────────────────────────────────────────────── */}
-      <div className="flex gap-2 px-3 py-2.5 bg-white border-b border-gray-100 lg:px-8">
-        {THUMBS.map((g, i) => (
-          <div key={i} className="w-[22%] lg:w-28 aspect-[4/3] rounded-xl overflow-hidden flex-shrink-0" style={{ background: g }}>
-            {pkg.images?.[i] && <img src={pkg.images[i]} alt="" className="w-full h-full object-cover"/>}
-          </div>
-        ))}
-        <button className="w-[22%] lg:w-28 aspect-[4/3] rounded-xl flex-shrink-0 bg-gray-900 flex flex-col items-center justify-center text-white">
-          <span className="text-sm font-bold">9+</span>
-          <span className="text-[10px] text-gray-300">Photos More</span>
-        </button>
-      </div>
+      {photos.length > 0 && (
+        <div className="flex gap-2 overflow-x-auto px-3 py-2.5 bg-white border-b border-gray-100 lg:px-8">
+          {photos.slice(0, 5).map((src, index) => (
+            <img key={index} src={src} alt="" loading="lazy"
+              className="w-[22%] lg:w-28 aspect-[4/3] rounded-xl object-cover flex-shrink-0" />
+          ))}
+        </div>
+      )}
 
       {/* ── MAIN 2-COLUMN LAYOUT ─────────────────────────────────────────── */}
       <div className="lg:flex lg:gap-8 lg:max-w-7xl lg:mx-auto lg:px-8 lg:pt-6">
@@ -388,22 +340,17 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
               )}
             </section>
 
-            {/* GALLERY */}
-            <section>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Gallery</h2>
-              <div className="grid grid-cols-3 gap-3">
-                <div className="col-span-2 rounded-2xl overflow-hidden" style={{ background: THUMBS[0], height: '220px' }}>
-                  {pkg.images?.[0] && <img src={pkg.images[0]} alt="" className="w-full h-full object-cover"/>}
-                </div>
-                <div className="flex flex-col gap-3">
-                  {THUMBS.slice(1, 3).map((g, i) => (
-                    <div key={i} className="rounded-2xl overflow-hidden flex-1" style={{ background: g }}>
-                      {pkg.images?.[i+1] && <img src={pkg.images[i+1]} alt="" className="w-full h-full object-cover"/>}
-                    </div>
+            {photos.length > 0 && (
+              <section>
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Gallery</h2>
+                <div className="grid grid-cols-3 gap-3">
+                  {photos.slice(0, 3).map((src, index) => (
+                    <img key={index} src={src} alt="" loading="lazy"
+                      className="rounded-2xl aspect-[4/3] w-full object-cover" />
                   ))}
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             {/* ITINERARY */}
             <section id="section-itinerary">
@@ -473,7 +420,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                     <button onClick={() => setOpenDay(openDay === 200+i ? null : 200+i)}
                       className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-50 transition-colors">
                       <span className="text-sm font-semibold text-gray-800 pr-4">{faq.q}</span>
-                      <svg className={`w-5 h-5 text-gray-400 flex-shrink-0 transition-transform ${openDay === 200+i ? 'rotate-180' : ''}`}
+                      <svg className={`w-5 h-5 text-gray-600 flex-shrink-0 transition-transform ${openDay === 200+i ? 'rotate-180' : ''}`}
                            fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/>
                       </svg>
@@ -557,7 +504,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                   {[[Mountain,'Difficulty',pkg.difficulty||'—'],[Users,'Group Size',`Max ${pkg.maxGroupSize||16}`],[MapPin,'Max Alt.',pkg.maxAltitude||'—']].map(([Icon,lbl,val]: any,i)=>(
                     <div key={i} className="bg-gray-50 border border-gray-200 rounded-xl p-3 text-center">
                       <Icon size={20} strokeWidth={1.7} color={BLUE} className="mx-auto mb-1" />
-                      <div className="text-[11px] text-gray-400">{lbl}</div>
+                      <div className="text-[11px] text-gray-600">{lbl}</div>
                       <div className="text-xs font-bold text-gray-800 mt-0.5">{val}</div>
                     </div>
                   ))}
@@ -618,10 +565,10 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                           <div className="flex items-center justify-between px-4 py-3">
                             <div>
                               <span className="text-sm text-gray-700 font-medium">{b.riderType || 'Dual Rider'}</span>
-                              {b.note && <p className="text-[11px] text-gray-400">{b.note}</p>}
+                              {b.note && <p className="text-[11px] text-gray-600">{b.note}</p>}
                             </div>
                             <div className="text-right tnum">
-                              <div className="text-xs text-gray-400 line-through">{Rs(tierOrig)}</div>
+                              <div className="text-xs text-gray-600 line-through">{Rs(tierOrig)}</div>
                               <div className="text-sm font-bold text-gray-900">{Rs(tierPrice)}</div>
                             </div>
                           </div>
@@ -678,7 +625,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                                 <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${hot?'bg-orange-100 text-orange-600':confirmed?'bg-green-100 text-green-700':'bg-blue-50 text-blue-700'}`}>
                                   {hot?'Filling Fast':confirmed?'Confirmed':'Forming'}
                                 </span>
-                                <svg className={`w-4 h-4 text-gray-400 transition-transform ${openBatch===i?'rotate-180':''}`} fill="currentColor" viewBox="0 0 20 20">
+                                <svg className={`w-4 h-4 text-gray-600 transition-transform ${openBatch===i?'rotate-180':''}`} fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd"/>
                                 </svg>
                               </div>
@@ -691,7 +638,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                                 <div className="flex items-center justify-between mt-3">
                                   <div>
                                     <p className="text-xs text-gray-500 tnum">{joined} joined · {left} spots left (Min {minGrp})</p>
-                                    <p className="text-lg font-bold text-gray-900 mt-0.5 tnum">{Rs(d.price || pkg.discountedPrice)} <span className="text-xs text-gray-400 font-normal">+5% GST</span></p>
+                                    <p className="text-lg font-bold text-gray-900 mt-0.5 tnum">{Rs(d.price || pkg.discountedPrice)} <span className="text-xs text-gray-600 font-normal">+5% GST</span></p>
                                   </div>
                                   <Link href={`/packages/${pkg.slug}/book?departureId=${d.id}`} className="text-sm font-bold text-white px-5 py-2.5 rounded-xl" style={{background:BLUE}}>
                                     Book ₹{(pkg.bookingAmount/1000).toFixed(1).replace('.0','')}k
@@ -743,7 +690,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                             <button onClick={()=>setOpenDay(openDay===200+i?null:200+i)}
                               className="w-full flex items-center justify-between px-4 py-4 text-left hover:bg-gray-50">
                               <span className="text-sm font-semibold text-gray-800 pr-4">{faq.q}</span>
-                              <svg className={`w-5 h-5 text-gray-400 flex-shrink-0 transition-transform ${openDay===200+i?'rotate-180':''}`}
+                              <svg className={`w-5 h-5 text-gray-600 flex-shrink-0 transition-transform ${openDay===200+i?'rotate-180':''}`}
                                    fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/>
                               </svg>
@@ -770,10 +717,10 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
             {/* Price + Book Now */}
             <div className="px-5 py-5 border-b border-gray-100">
               <div className="flex items-baseline gap-2 mb-1">
-                <span className="text-xs text-gray-400 line-through">{Rs(baseOrig)}</span>
+                <span className="text-xs text-gray-600 line-through">{Rs(baseOrig)}</span>
                 <span className="text-2xl font-bold text-gray-900">{Rs(basePrice)}</span>
               </div>
-              <p className="text-xs text-gray-400">per person · +5% GST</p>
+              <p className="text-xs text-gray-600">per person · +5% GST</p>
               <Link href={`/packages/${pkg.slug}/book`} className="block text-center w-full mt-4 py-3.5 rounded-xl text-white font-bold text-sm hover:opacity-90 transition-opacity" style={{ background: BLUE }}>
                 Book Now
               </Link>
@@ -789,11 +736,11 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
               <div className="flex items-center justify-between mb-3">
                 <span className="text-sm font-bold text-gray-800">Pricing</span>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-gray-400">Occupancy</span>
+                  <span className="text-gray-600">Occupancy</span>
                   <span className="text-gray-300">·</span>
                   {([['triple','Triple'],['double','Double']] as const).map(([val,lbl])=>(
                     <button key={val} onClick={()=>setOcc(val)}
-                      className={`font-semibold transition-colors ${occ===val?'underline':'text-gray-400 hover:text-gray-700'}`}
+                      className={`font-semibold transition-colors ${occ===val?'underline':'text-gray-600 hover:text-gray-700'}`}
                       style={occ===val?{color:BLUE}:{}}>
                       {lbl}
                     </button>
@@ -817,7 +764,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                     <div className="flex items-center justify-between px-4 py-2.5">
                       <span className="text-xs text-gray-600">{b.riderType || 'Dual Rider'}</span>
                       <div className="text-right tnum">
-                        <span className="text-xs text-gray-400 line-through mr-1">{Rs(tierOrig)}</span>
+                        <span className="text-xs text-gray-600 line-through mr-1">{Rs(tierOrig)}</span>
                         <span className="text-sm font-bold text-gray-900">{Rs(tierPrice)}</span>
                       </div>
                     </div>
@@ -875,7 +822,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                             {confirmed && <CheckCircle2 size={10} />}
                             {hot?'Filling Fast':confirmed?'Confirmed':'Forming'}
                           </span>
-                          <svg className={`w-3.5 h-3.5 text-gray-400 transition-transform ${openBatch===i?'rotate-180':''}`} fill="currentColor" viewBox="0 0 20 20">
+                          <svg className={`w-3.5 h-3.5 text-gray-600 transition-transform ${openBatch===i?'rotate-180':''}`} fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd"/>
                           </svg>
                         </div>
@@ -888,7 +835,7 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
                           <div className="flex items-center justify-between mt-2">
                             <div>
                               <p className="text-[10px] text-gray-500 tnum">{left} spots left · Min {minGrp}</p>
-                              <span className="text-sm font-bold text-gray-900 tnum">{Rs(d.price || pkg.discountedPrice)} <span className="text-xs text-gray-400 font-normal">+GST</span></span>
+                              <span className="text-sm font-bold text-gray-900 tnum">{Rs(d.price || pkg.discountedPrice)} <span className="text-xs text-gray-600 font-normal">+GST</span></span>
                             </div>
                             <Link href={`/packages/${pkg.slug}/book?departureId=${d.id}`} className="text-xs font-bold text-white px-3 py-1.5 rounded-lg" style={{background:BLUE}}>
                               Book ₹{(pkg.bookingAmount/1000).toFixed(1).replace('.0','')}k
@@ -912,11 +859,11 @@ export default function PackageDetailClient({ pkg, departures }: { pkg: any; dep
       {/* ── MOBILE STICKY BOTTOM BAR ─────────────────────────────────────── */}
       <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-gray-200 px-4 py-3 flex items-center gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <div className="flex-1 min-w-0">
-          <p className="text-[11px] text-gray-400">Starts From</p>
+          <p className="text-[11px] text-gray-600">Starts From</p>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-xs text-gray-400 line-through">{Rs(baseOrig)}</span>
+            <span className="text-xs text-gray-600 line-through">{Rs(baseOrig)}</span>
             <span className="text-lg font-bold text-gray-900">{Rs(basePrice)}</span>
-            <span className="text-[11px] text-gray-400">+5% GST</span>
+            <span className="text-[11px] text-gray-600">+5% GST</span>
           </div>
         </div>
         <Link href={`/packages/${pkg.slug}/book`} className="flex-shrink-0 text-white font-bold text-sm px-4 py-3 rounded-2xl whitespace-nowrap" style={{ background: BLUE }}>

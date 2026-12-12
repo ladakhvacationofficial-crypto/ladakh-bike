@@ -17,10 +17,10 @@
 }
 
 /* ── TYPOGRAPHY ─────────────────────────────────────────────── */
-body{ font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif !important; }
+body{ font-family:var(--font-body); }
 
 h1,h2{
-  font-family:'Fraunces',Georgia,serif !important;
+  font-family:var(--font-display) !important;
   font-weight:500 !important;
   letter-spacing:-.03em !important;
 }
@@ -708,7 +708,7 @@ main > section{ position:relative; isolation:isolate }
 main > section:nth-of-type(odd)::before{
   content:'';
   position:absolute;
-  inset:-10% -5% auto -5%;
+  inset:-10% 0 auto;
   height:60%;
   z-index:-1;
   pointer-events:none;
@@ -726,13 +726,13 @@ main > section:nth-of-type(odd)::before{
    tighter spacing); small text wants a low one. */
 
 main h1{
-  font-variation-settings:'opsz' 144;
+  font-optical-sizing:auto;
   letter-spacing:-.035em;
   line-height:.96;
   text-wrap:balance;
 }
 main h2{
-  font-variation-settings:'opsz' 96;
+  font-optical-sizing:auto;
   letter-spacing:-.028em;
   line-height:1.04;
   text-wrap:balance;
@@ -740,22 +740,6 @@ main h2{
 main h3{
   font-variation-settings:'opsz' 36;
   letter-spacing:-.015em;
-}
-/* Depth in the headline without tinting it: near-black to the logo charcoal,
-   top to bottom. Falls back to a solid colour where background-clip is not
-   supported, so the text is never invisible. */
-@supports (-webkit-background-clip: text) or (background-clip: text){
-  main h1, main h2{
-    background:linear-gradient(176deg, var(--stone-900) 0%, var(--stone-700) 100%);
-    -webkit-background-clip:text; background-clip:text;
-    -webkit-text-fill-color:transparent; color:transparent;
-  }
-  /* Headings that sit on photography or dark blocks must stay solid white. */
-  .ltx-hero-host h1, .ltx-hero-host h2,
-  main [class*="bg-\[\#0A"] h2, main [class*="bg-slate-9"] h2,
-  main [class*="text-white"] h1, main [class*="text-white"] h2{
-    background:none; -webkit-text-fill-color:currentColor; color:inherit;
-  }
 }
 /* Body copy: slightly open tracking at small sizes reads better on the
    bleached backgrounds this palette produces. */
@@ -899,3 +883,202 @@ a[href*="wa.me"], a[class*="25D366"], .ltx-wa{ background-image:none }
 
 /* Grain weight follows the sky (thin air at noon, heavier at dusk). */
 .ltx-grain{ opacity:var(--grain-a) !important; transition:opacity var(--t-climate) linear }
+
+/* Expedition surfaces and controls */
+:root {
+  --expedition-paper: #faf7f0;
+  --expedition-dusk: linear-gradient(145deg, #101d26, #203e4e 66%, #255b60);
+  --expedition-sunlight: #ffd28c;
+  --expedition-ember: #9b371d;
+  --expedition-on-dark-muted: #d0d9dc;
+}
+
+.expedition-header {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgb(27 49 62 / 14%);
+}
+
+.expedition-header nav a:hover {
+  background: rgb(218 77 25 / 12%);
+}
+
+.public-content--inner {
+  padding-top: 65px;
+}
+
+.expedition-hero {
+  background-color: #10222d;
+  background-image: linear-gradient(90deg, rgb(8 20 29 / 92%), rgb(8 20 29 / 73%) 52%, rgb(8 20 29 / 35%)),
+    url('/images/hero.jpg');
+  background-position: center, center 48%;
+  background-size: cover;
+  color: #fff;
+}
+
+main > .expedition-hero--desktop {
+  display: grid;
+  align-items: center;
+  min-height: min(760px, 88svh);
+  padding: clamp(110px, 13vh, 160px) 0 clamp(65px, 10vh, 110px);
+}
+
+main > .expedition-hero--desktop::before {
+  content: none;
+}
+
+.expedition-hero__content {
+  width: min(100% - 96px, 1160px);
+  margin-inline: auto;
+}
+
+.expedition-hero__eyebrow {
+  color: var(--expedition-sunlight);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.expedition-hero--desktop h1 {
+  max-width: 11ch;
+  margin-block: .18em .28em;
+  font-size: clamp(3.75rem, 7.5vw, 7.25rem);
+  line-height: .97;
+  text-wrap: initial;
+}
+
+.expedition-hero__description {
+  max-width: 43ch;
+  color: #edf3f4;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.expedition-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.6rem;
+}
+
+.expedition-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 46px;
+  padding: .75rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, #ffdfaa, #f4b25e);
+  color: #261b13;
+  font-weight: 700;
+  box-shadow: var(--el-2);
+}
+
+.expedition-action--secondary {
+  border-color: rgb(255 255 255 / 55%);
+  background: rgb(12 25 32 / 72%);
+  color: #fff;
+}
+
+.expedition-hero--catalog {
+  background-image: linear-gradient(rgb(8 20 29 / 83%), rgb(8 20 29 / 84%)), url('/images/hero.jpg');
+}
+
+.expedition-hero--mobile {
+  display: none;
+  padding-bottom: 14px;
+  background-image: linear-gradient(rgb(8 20 29 / 76%), #10222d 74%), url('/images/hero.jpg');
+}
+
+main .expedition-hero--mobile h2 {
+  font-size: clamp(1.35rem, 4.8vw, 2rem) !important;
+  line-height: 1.15 !important;
+}
+
+.expedition-hero__mobile-title {
+  max-width: 15ch;
+  margin: 0 16px 18px;
+  padding-top: 10px;
+  font-size: clamp(2.15rem, 8vw, 4rem);
+}
+
+.expedition-footer {
+  background: var(--expedition-dusk);
+}
+
+.expedition-footer a:hover {
+  text-decoration: underline !important;
+  text-underline-offset: .25em;
+}
+
+.expedition-logo {
+  display: inline-flex;
+  padding: .4rem .65rem;
+  margin-bottom: 1rem;
+  border-radius: var(--r-sm);
+  background: var(--expedition-paper);
+}
+
+.expedition-logo img {
+  width: auto;
+  height: 42px;
+}
+
+.public-content :is(a, button, input, select, textarea):focus-visible,
+.expedition-header :is(a, button, input):focus-visible,
+.expedition-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--expedition-ember);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .expedition-hero a.expedition-action:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--el-4);
+  }
+}
+
+@media (width < 1024px) {
+  main > .expedition-hero--desktop { display: none; }
+  .expedition-hero--mobile { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  main a[class*="rounded"]:hover,
+  main a:hover img {
+    transform: none;
+  }
+}
+
+main > .expedition-stats {
+  padding-block: 16px;
+  background: var(--expedition-dusk);
+  color: #fff;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.expedition-stats dt {
+  color: var(--expedition-on-dark-muted);
+}
+
+.expedition-stats svg {
+  flex-shrink: 0;
+  color: var(--expedition-sunlight);
+}
+
+.expedition-card:focus-visible {
+  border-color: var(--expedition-ember);
+}
+
+.expedition-hero input::placeholder {
+  color: var(--n-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .ltx-promo:hover,
+  main .pkg-carousel > *:hover {
+    transform: none !important;
+  }
+}

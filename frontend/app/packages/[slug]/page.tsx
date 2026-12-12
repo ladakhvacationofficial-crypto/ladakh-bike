@@ -20,7 +20,7 @@ async function getPackage(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const pkg = await getPackage(slug)
-  if (!pkg) return { title: 'Trip not found' }
+  if (!pkg) return { title: 'Trip not found', alternates: { canonical: null }, robots: { index: false } }
   const title = `${pkg.title} | Welcome to Ladakh`
   const description = pkg.tagline || pkg.description ||
     `${pkg.duration} motorcycle trip — ${pkg.route}. Guided departures with backup vehicle, permits and mechanic support.`
