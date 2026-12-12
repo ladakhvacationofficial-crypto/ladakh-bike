@@ -196,16 +196,25 @@ Packages are seeded by standalone scripts in `backend/prisma/`, each idempotent
 
 - `npm run seed:deluxe` — Deluxe 10N/11D, both directions, 24 fixed departures
 - `npm run seed:umling` — Umling La expedition
-- `npm run seed:turtuk-siachen` — **added 2026-12-12, not yet run against any DB.**
-  Leh–Nubra–Turtuk–Pangong 6N/7D and the Siachen Glacier 8N/9D.
+- `npm run seed:leh-circuits` — **added 2026-12-12, not yet run against any DB.**
+  Three Leh-start circuits: Nubra–Pangong 5N/6D, Leh–Nubra–Turtuk–Pangong 6N/7D,
+  and the Siachen Glacier 8N/9D.
   **Its prices are placeholders** derived pro-rata from the Deluxe tiers; they need
-  the Leh desk's real costing before this is run.
+  the Leh desk's real costing before this is run. The ladder is deliberately
+  monotonic: 5N/6D ₹19,999 · 6N/7D ₹22,999 · 8N/9D ₹28,999 · 10N/11D ₹34,999 (dual).
 
 ### Third-party brochures
 
-The owner supplies competitor PDFs as source material. Three so far are **Endeavour
-Ladakh** documents — a different company, with its own trademark, bank account and
-email printed inside. `EL.pdf` is already seeded: it became `seed-deluxe-expedition.ts`.
+The owner supplies competitor PDFs as source material. All four so far are **Endeavour
+Ladakh** documents — a different company, with its own trademark, bank account, GST
+number and email printed inside. `EL.pdf` is already seeded: it became
+`seed-deluxe-expedition.ts`. Check the existing seeds before building a new one —
+a supplied PDF may already be in the database.
+
+Their brochures also contain errors. `leh.pdf` is titled "LEH TO TURTUK" on the cover
+but its itinerary has no Turtuk day, and prints an 18,380 ft altitude for a day spent
+in the Leh valley. Read the trip-plan page, not the cover, and fix what is wrong
+rather than inheriting it.
 
 The rule, applied to `seed-turtuk-siachen.ts` and to be applied to any future one:
 **take the facts, write the words.** Route, distances, altitudes, passes, day

@@ -1,12 +1,20 @@
 /**
- * Seeds two new Welcome to Ladakh packages:
+ * Seeds three new Welcome to Ladakh packages:
  *   1. Leh - Nubra - Turtuk - Pangong  6N/7D   (slug: leh-turtuk-pangong-6n7d)
  *   2. Siachen Glacier Expedition      8N/9D   (slug: siachen-glacier-expedition-8n9d)
+ *   3. Leh - Nubra - Pangong           5N/6D   (slug: leh-nubra-pangong-5n6d)
  *
  * PROVENANCE - read before editing.
  * The ROUTE SKELETON (which places on which day, distances, passes, altitudes,
- * difficulty grading) was taken from two third-party brochures supplied by the
- * owner: "Leh to turtuk 6N7D.pdf" and "Siachen Glacier Adventure 8N9D.pdf".
+ * difficulty grading) was taken from three third-party brochures supplied by the
+ * owner: "Leh to turtuk 6N7D.pdf", "Siachen Glacier Adventure 8N9D.pdf" and "leh.pdf".
+ *
+ * NOTE on leh.pdf (package 3). Its cover reads "LEH TO TURTUK BIKE EXPITITION", but
+ * its own TRIP PLAN page has no Turtuk day at all: Day 4 runs Nubra straight to
+ * Pangong. The cover is simply wrong. Package 3 is therefore named for the route it
+ * actually rides. (Its Day 2 panel likewise prints "Altitude: 10000 ft - 18,380 ft"
+ * for a day that never leaves the Leh valley.) Do not copy either error. This is the
+ * entry-level Ladakh circuit and the highest-volume itinerary in the region.
  * Those brochures belong to ENDEAVOUR LADAKH, a different company. Geography and
  * logistics are facts and are not theirs to own, so the skeleton is used here.
  *
@@ -26,7 +34,7 @@
  * consistent. Confirm every figure against the Leh desk's real costing first.
  *
  * Idempotent: upserts by slug, matches departures by (packageId, startDate).
- * Run: npm run seed:turtuk-siachen
+ * Run: npm run seed:leh-circuits
  */
 import { PrismaClient } from '@prisma/client';
 
@@ -365,6 +373,110 @@ const SIACHEN_DEPARTURES = [
   { start: '2027-09-04', end: '2027-09-12', bookedSeats: 6,  interestedCount: 15, tag: 'fixed-departure' },
 ];
 
+
+/* ------------------------------------ 3. Nubra + Pangong 5N/6D (from Leh) */
+
+const NUBRA_PANGONG_ITINERARY = [
+  {
+    day: 1,
+    title: "Arrive in Leh | Rest Day",
+    altitude: "3,524m",
+    distance: "—",
+    meals: "Dinner",
+    accommodation: "Hotel, Leh",
+    activities: [
+      "Pickup from Kushok Bakula Rimpochee Airport and transfer to your hotel.",
+      "Nothing is scheduled today, and that is the point. Leh sits at 3,524m and the altitude needs a day of your time whether you give it willingly or not.",
+      "Drink water steadily, skip the alcohol, and keep the walking gentle.",
+      "Evening briefing with your road captain, then an early night.",
+    ],
+  },
+  {
+    day: 2,
+    title: "Leh and the Lower Indus | Shakedown Ride",
+    altitude: "3,524m",
+    distance: "130 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Hotel, Leh",
+    activities: [
+      "Bike handover, gear check and riding-formation briefing.",
+      "An easy run west on good tarmac to Gurudwara Pathar Sahib and the roadside illusion at Magnetic Hill.",
+      "Back into Leh for Shanti Stupa, Leh Palace above the old town, and the main bazaar.",
+      "A short second day at moderate altitude, by design: it beds the bikes in and gives your body one more night before Khardung La.",
+    ],
+  },
+  {
+    day: 3,
+    title: "Leh to Nubra Valley over Khardung La",
+    altitude: "5,359m at the pass",
+    distance: "150 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Camp / Hotel, Hunder",
+    activities: [
+      "Early flag-off for Khardung La at 17,982 ft, the pass that put Ladakh on every rider's list.",
+      "Keep the stop at the top brief. Twenty minutes is plenty that high up.",
+      "Down through North Pullu and Khalsar into the wide, pale sweep of the Nubra valley.",
+      "Afternoon at the Hunder dunes, where double-humped Bactrian camels graze at 10,000 ft.",
+      "Diskit Monastery and its 32m Maitreya Buddha if the light holds. Overnight in camp.",
+    ],
+  },
+  {
+    day: 4,
+    title: "Nubra to Pangong Tso through the Shyok Valley",
+    altitude: "4,225m",
+    distance: "160 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Camp / Homestay, Pangong",
+    activities: [
+      "The hardest riding of the week. The Shyok route is broken in long stretches with live water crossings.",
+      "Ride it in the morning while the melt is still low, and follow the road captain's line through the crossings.",
+      "Through Durbuk and Tangtse to the first view of Pangong from the road above.",
+      "The lake runs 134 km east into Tibet and changes colour through the day. Late afternoon is the best of it.",
+      "Overnight on the shore. It freezes hard after dark, so keep the warm layer accessible.",
+    ],
+  },
+  {
+    day: 5,
+    title: "Pangong Tso to Leh over Chang La",
+    altitude: "5,360m at the pass",
+    distance: "220 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Hotel, Leh",
+    activities: [
+      "Breakfast by the water and a last walk along the shoreline.",
+      "Climb Chang La at 17,590 ft, often colder than Khardung La and just as high.",
+      "Down through Sakti and Karu to rejoin the Indus highway into Leh.",
+      "Afternoon free for a shower, laundry and the shopping you did not get to on Day 2.",
+      "Farewell dinner with the group.",
+    ],
+  },
+  {
+    day: 6,
+    title: "Departure from Leh",
+    altitude: "3,524m",
+    distance: "—",
+    meals: "Breakfast",
+    accommodation: "—",
+    activities: [
+      "Transfer to Kushok Bakula Rimpochee Airport for your onward flight.",
+      "Leh departures are early and weather-dependent, so keep the morning clear.",
+      "Five nights, two passes above 17,000 ft and the Shyok crossing behind you.",
+    ],
+  },
+];
+
+const NUBRA_PANGONG_DEPARTURES = [
+  { start: '2027-05-16', end: '2027-05-21', bookedSeats: 11, interestedCount: 26, tag: 'fixed-departure' },
+  { start: '2027-05-30', end: '2027-06-04', bookedSeats: 15, interestedCount: 34, tag: 'fixed-departure' },
+  { start: '2027-06-13', end: '2027-06-18', bookedSeats: 17, interestedCount: 41, tag: 'fixed-departure' },
+  { start: '2027-06-27', end: '2027-07-02', bookedSeats: 14, interestedCount: 37, tag: 'fixed-departure' },
+  { start: '2027-07-11', end: '2027-07-16', bookedSeats: 18, interestedCount: 45, tag: 'fixed-departure' },
+  { start: '2027-07-25', end: '2027-07-30', bookedSeats: 16, interestedCount: 39, tag: 'fixed-departure' },
+  { start: '2027-08-08', end: '2027-08-13', bookedSeats: 13, interestedCount: 32, tag: 'fixed-departure' },
+  { start: '2027-08-22', end: '2027-08-27', bookedSeats: 10, interestedCount: 25, tag: 'fixed-departure' },
+  { start: '2027-09-12', end: '2027-09-17', bookedSeats: 8,  interestedCount: 20, tag: 'fixed-departure' },
+];
+
 /* -------------------------------------------------------------------- upsert */
 
 async function resolveCategory() {
@@ -524,6 +636,50 @@ async function main() {
       bikeOptions: riderTiers(28999, 37999, 20999, 26999),
     },
     SIACHEN_DEPARTURES,
+  );
+
+  await upsertPackageAndBatches(
+    cat.id,
+    {
+      slug: 'leh-nubra-pangong-5n6d',
+      title: 'Leh - Nubra - Pangong Motorcycle Trip',
+      tagline: 'The classic Ladakh circuit, both big passes, in under a week',
+      description:
+        'The short way to ride the two things everyone comes to Ladakh for. A full rest day in Leh, an easy shakedown ride to Magnetic Hill, then Khardung La into Nubra for the Hunder dunes, the rough Shyok crossing through to Pangong Tso, and home over Chang La. Six days, both passes above 17,000 ft, and no filler. If you have a week of leave and want Ladakh rather than a tour of it, this is the one.',
+      route: 'Leh - Magnetic Hill - Khardung La - Nubra - Shyok - Pangong Tso - Chang La - Leh',
+      duration: '5N/6D',
+      nights: 5,
+      startPoint: 'Leh',
+      endPoint: 'Leh',
+      maxAltitude: '17,982 ft',
+      originalPrice: 23999,
+      discountedPrice: 19999,
+      bookingAmount: 2500,
+      isBestSeller: true,
+      isFeatured: true,
+      isGroupTour: true,
+      isActive: true,
+      difficulty: 'Moderate',
+      minAge: 18,
+      maxGroupSize: 20,
+      rating: 4.8,
+      reviewCount: 0,
+      highlights: [
+        'Khardung La at 17,982 ft and Chang La at 17,590 ft in one short trip',
+        'The Hunder sand dunes and their double-humped Bactrian camels',
+        'Pangong Tso at 14,000 ft, 134 km long and running into Tibet',
+        'The Shyok valley crossing - the real riding of the week',
+        'Diskit Monastery and its 32m Maitreya above the Nubra valley',
+        'A genuine Day 1 rest stop, not a token one',
+        'Six days door to door, so one week of leave covers it',
+      ],
+      inclusions: BASE_INCLUSIONS,
+      exclusions: BASE_EXCLUSIONS,
+      itinerary: NUBRA_PANGONG_ITINERARY,
+      cancellationPolicy: CANCELLATION,
+      bikeOptions: riderTiers(19999, 25999, 14999, 17999),
+    },
+    NUBRA_PANGONG_DEPARTURES,
   );
 
   console.log('Done.');
