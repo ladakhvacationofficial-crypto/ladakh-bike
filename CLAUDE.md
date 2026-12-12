@@ -50,6 +50,12 @@ and are correct as they are.
 ## Design system
 
 Colours — ink `#0A0E1A` · cobalt `#0F3DDE` · saffron `#E8A33D` · turquoise `#1BA8B5` · bone `#F5F2ED`
+**Flame `#DA4D19` — the logo's own colour, added 2026-12-12.** Sampling `public/logo.png`
+(576×300) gives ink `#121D22` 26.5%, **`#DA4D19` 13.5%**, `#0E171A` 9.5%, `#F8F7F0` 7.1%.
+The brand vermilion was absent from the design system, which instead ran saffron `#E8A33D`
+and a third orange `#FF6B35`. `climate.css` declares a `--flame-*` ramp and points
+`--accent` at it. Cobalt stays the primary action colour: `#1B4FE4` is inline-styled
+across 20+ non-admin files, so recolouring it is a refactor, not a design change.
 Type — Fraunces (display, h1/h2) + Inter (body). Prices use tabular numerals.
 Motion — one easing curve everywhere: `cubic-bezier(.16,1,.3,1)`, durations 150/300/600ms.
 
@@ -63,18 +69,41 @@ Motion — one easing curve everywhere: `cubic-bezier(.16,1,.3,1)`, durations 15
 
 ## How the skin works
 
-Two files carry all styling added on top of the original components:
+Styling added on top of the original components lives in these files:
 
 - `frontend/app/design-skin.css` — palette remap (overrides Tailwind utilities in place),
-  type, motion, and every `.ltx-*` class. Appended in versioned blocks marked
-  `SKINV2` … `SKINV6`. Check for the marker before appending more.
+  type, motion, and every `.ltx-*` class. Appended in versioned blocks. **The markers
+  present are `SKINV2`–`SKINV9`, `SKINV11`, `SKINV12`** (there is no V10). Check for the
+  marker before appending more. The doc said "`SKINV2` … `SKINV6`" until 2026-12-12 and
+  was six versions stale — re-grep rather than trusting this line.
+- `frontend/app/climate.css` — **added 2026-12-12.** The climate theme engine's tokens:
+  the `--flame-*` ramp sampled from `public/logo.png`, a `--stone-*` ramp, and the
+  ambient tokens (`--sky-*`, `--alpenglow`, `--sh-hue/sat/lum`, `--glow`, `--haze`,
+  `--grain-a`) that the `html[data-sky]` and `html[data-season]` blocks retune. Two
+  fixed wash layers paint on `body::before` / `body::after` behind everything.
+  **This is not dark mode** — the page stays light in every state; only the ambient
+  light, shadow hue and haze move. Imported from `globals.css`.
+- `frontend/components/fx/ClimateEngine.tsx` — **added 2026-12-12.** Sets `data-sky`
+  (dawn/day/dusk/night) and `data-season` (peak/shoulder/winter) on `<html>` from the
+  real solar elevation over Leh (34.1526°N, 77.5771°E, NOAA low-precision algorithm),
+  re-applying every 5 min and on `visibilitychange`. Also runs the pointer-tracked 3D
+  card tilt. QA: pin a state with `localStorage.setItem('ltx-sky','dusk')` /
+  `'ltx-season'`; remove the key to go back to live.
 - `frontend/components/fx/MotionFX.tsx` — client component injecting scroll reveal,
   the altitude gauge, live weather chip, sound chip, festival marquee, hero photo layer,
   and the rotating headline destination. Cleans up on unmount. Skips `/admin`.
 - `frontend/components/fx/BikeLoader.tsx` — first-visit-per-session loading curtain.
 - Both mounted from `frontend/components/layout/ClientWrapper.tsx`.
 
-`.bak-v2` … `.bak-v6` backups sit beside each file. Restore those to roll back.
+`.bak-v2` … `.bak-v11` backups sit beside each file. Restore those to roll back.
+They are **not** tracked in git (`git ls-files | grep .bak` → 0) — they are local only.
+
+**Do not write card rules against `article`.** There is not a single `<article>` in this
+markup; every card is an `<a class="block … rounded-2xl">`. Verified in the browser
+2026-12-12: `main article[class*="rounded"]` matches **0** elements, `main a[class*=
+"rounded-2xl"]` matches 6 on `/packages`. SKINV6's "cards: real depth instead of flat
+outlines" rule has therefore been dead CSS since it was written, and the first draft of
+V12 repeated the mistake. Use the anchor selector.
 
 **Signature element:** an altitude gauge pinned to the left edge — a BRO-style yellow
 milestone board showing metres, and a saffron bike that climbs a vertical rail from

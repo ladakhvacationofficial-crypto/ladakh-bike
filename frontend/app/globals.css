@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./climate.css";
 @import "./effects.css";
 
 @theme {

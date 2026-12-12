@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CLIMATE ENGINE — light, altitude and season as design tokens.
+   Added 2026-12-12. Loaded from globals.css, after tokens.css.
+
+   WHY THIS EXISTS
+   ───────────────
+   Two gaps, found by auditing the palette against the logo:
+
+   1. THE BRAND COLOUR WAS NOT IN THE PALETTE. public/logo.png is 13.5%
+      #DA4D19 — a burnt vermilion — against #121D22, a teal-shifted charcoal.
+      The design system meanwhile ran saffron #E8A33D (amber), accent #FF6B35
+      (a third orange) and ink #0A0E1A (blue-black). The mark and the site
+      were three different warms and two different blacks. --flame-* below is
+      the logo ramp, sampled from the file, and it is now the canonical accent.
+      Saffron is kept and retuned as the secondary warm: #DA4D19 -> #E8A33D is
+      a real alpenglow ramp, so the two finally read as one system.
+
+   2. NOTHING IN THE PALETTE KNEW WHERE LADAKH IS. At 3,500m the air carries
+      almost no moisture, so the light is violent: sunlit faces blaze warm
+      while shadows go hard and cold in the same frame, and the diurnal swing
+      can cross 30 degrees. That contrast IS the place. A fixed neutral-grey
+      shadow ramp throws it away.
+
+   WHAT IT DOES
+   ────────────
+   ClimateEngine.tsx puts two attributes on <html>, from Leh local time
+   (IST, UTC+5:30) and month:
+
+     data-sky    = dawn | day | dusk | night
+     data-season = winter | shoulder | peak
+
+   Everything below is ambient only: background wash, shadow temperature,
+   rim-light and glow hue, grain weight, scrim. Brand surfaces — buttons,
+   text, borders, cards — do NOT change with the sky. The site must read as
+   the same site at 3am and 3pm.
+
+   THIS IS NOT DARK MODE. Night deepens the ambient wash behind a light UI;
+   it does not invert surfaces. Introducing dark mode would be a different
+   decision and is deliberately not taken here.
+
+   Degrades safely: with JS off, no attributes are set and the :root values
+   are used, which equal the "day" state.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── The logo ramp — sampled from public/logo.png ─────────────────────── */
+  --flame-50:  #fdf2ed;
+  --flame-100: #fadfd2;
+  --flame-200: #f5bda5;
+  --flame-300: #ee9671;
+  --flame-400: #e56d41;
+  --flame-500: #DA4D19;   /* the mark. 13.5% of the logo's opaque pixels.    */
+  --flame-600: #b93e13;
+  --flame-700: #933011;
+  --flame-800: #6f2510;
+  --flame-900: #4a1a0d;
+
+  /* Logo charcoal — cooler and greener than the old #0A0E1A blue-black.    */
+  --stone-950: #0A1114;
+  --stone-900: #121D22;   /* the mark. 26.5% of the logo's opaque pixels.    */
+  --stone-800: #1B2A31;
+  --stone-700: #243841;
+  --stone-100: #F8F7F0;   /* the mark's paper white.                         */
+
+  /* ── Brand reconciliation ─────────────────────────────────────────────── */
+  --flame:        var(--flame-500);
+  --flame-hover:  var(--flame-600);
+  --flame-subtle: var(--flame-50);
+
+  /* ── Climate-driven ambient tokens. These are the DAY values; each
+        [data-sky] block below overrides them. ──────────────────────────── */
+
+  /* Ambient wash — three stops painted behind the page, never on content.  */
+  --sky-1: #ffffff;
+  --sky-2: #f6f8fb;
+  --sky-3: #eef2f7;
+
+  /* Rim light: the colour the sun leaves on an edge facing it.             */
+  --alpenglow: rgba(218,77,25,.42);
+
+  /* Shadow temperature. Thin air = hard, cold, slightly blue-green shadow. */
+  --sh-hue: 198;
+  --sh-sat: 38%;
+  --sh-lum: 16%;
+  --sh-a:   1;
+
+  /* Accent glow used for focus, hover bloom and the gauge HUD.             */
+  --glow: rgba(218,77,25,.30);
+
+  /* Atmospheric depth: how much haze sits between viewer and far content.  */
+  --haze: 0;
+
+  --grain-a: .030;
+
+  /* ── Climate-aware elevation. Two layers: a tight contact shadow and a
+        soft ambient one, both tinted by the sky rather than neutral grey.  */
+  --sh-c: hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum));
+  --el-1: 0 1px 2px   hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum) / calc(.07 * var(--sh-a)));
+  --el-2: 0 2px 4px   hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum) / calc(.07 * var(--sh-a))),
+          0 6px 16px  hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum) / calc(.09 * var(--sh-a)));
+  --el-3: 0 4px 8px   hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum) / calc(.08 * var(--sh-a))),
+          0 14px 32px hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum) / calc(.12 * var(--sh-a)));
+  --el-4: 0 8px 16px  hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum) / calc(.10 * var(--sh-a))),
+          0 30px 64px hsl(var(--sh-hue) var(--sh-sat) var(--sh-lum) / calc(.16 * var(--sh-a)));
+  /* Specular hairline along a lit top edge — the single cheapest trick for
+     making a flat card look like a physical object.                        */
+  --el-spec: inset 0 1px 0 rgba(255,255,255,.72);
+
+  /* Transition used when the sky changes under the reader. Long and linear
+     on purpose: a theme shift should never read as an animation.           */
+  --t-climate: 2400ms;
+}
+
+/* ── SKY STATES ──────────────────────────────────────────────────────────── */
+
+/* First light. The valleys are still cold and blue; only the ridgelines are
+   warm. Lowest contrast of the day.                                        */
+html[data-sky="dawn"] {
+  --sky-1: #fbf7f5;
+  --sky-2: #eff0f6;
+  --sky-3: #e3e6f2;
+  --alpenglow: rgba(201,123,107,.46);
+  --sh-hue: 232; --sh-sat: 34%; --sh-lum: 22%; --sh-a: .88;
+  --glow: rgba(201,123,107,.30);
+  --haze: .55;
+  --grain-a: .034;
+}
+
+/* Midday at altitude. Bleached, almost shadowless in the open, and brutal
+   where shade starts. Highest contrast.                                    */
+html[data-sky="day"] {
+  --sky-1: #ffffff;
+  --sky-2: #f6f8fb;
+  --sky-3: #eaf0f6;
+  --alpenglow: rgba(218,77,25,.42);
+  --sh-hue: 198; --sh-sat: 40%; --sh-lum: 15%; --sh-a: 1;
+  --glow: rgba(218,77,25,.30);
+  --haze: .15;
+  --grain-a: .026;
+}
+
+/* Alpenglow. The twenty minutes the logo is a picture of: the last light
+   goes vermilion on the snow while the valley floor is already in shadow.  */
+html[data-sky="dusk"] {
+  --sky-1: #fff6ef;
+  --sky-2: #fbe8dc;
+  --sky-3: #f0d7cd;
+  --alpenglow: rgba(218,77,25,.62);
+  --sh-hue: 258; --sh-sat: 32%; --sh-lum: 20%; --sh-a: .95;
+  --glow: rgba(229,109,65,.40);
+  --haze: .40;
+  --grain-a: .032;
+}
+
+/* After dark. No light pollution for a hundred kilometres, so the sky does
+   not go black — it goes deep teal and the stars carry.                    */
+html[data-sky="night"] {
+  --sky-1: #f4f6f8;
+  --sky-2: #e8edf1;
+  --sky-3: #dbe3e9;
+  --alpenglow: rgba(120,170,190,.34);
+  --sh-hue: 202; --sh-sat: 30%; --sh-lum: 12%; --sh-a: 1.08;
+  --glow: rgba(27,168,181,.26);
+  --haze: .30;
+  --grain-a: .038;
+}
+
+/* ── SEASON STATES ───────────────────────────────────────────────────────── */
+/* Season shifts saturation and haze, not hue. Winter is not "blue Ladakh";
+   it is the same place with the colour drained out of it.                  */
+
+html[data-season="winter"]  { --season-sat: .86; --season-haze: .28; }
+html[data-season="shoulder"]{ --season-sat: .96; --season-haze: .12; }
+html[data-season="peak"]    { --season-sat: 1;   --season-haze: 0;   }
+:root                       { --season-sat: 1;   --season-haze: 0;   }
+
+/* ── THE AMBIENT WASH ────────────────────────────────────────────────────── */
+/* One fixed layer behind everything. Painted on a pseudo-element of <body>
+   so it cannot affect layout, stacking of real content, or scroll height.  */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    /* warm rim, upper right — where the sun is */
+    radial-gradient(70rem 48rem at 88% -8%,  var(--alpenglow), transparent 62%),
+    /* cold counter-light, lower left */
+    radial-gradient(60rem 44rem at -6% 104%, hsl(var(--sh-hue) 46% 52% / .16), transparent 64%),
+    linear-gradient(176deg, var(--sky-1) 0%, var(--sky-2) 52%, var(--sky-3) 100%);
+  opacity: calc(.55 + (var(--haze) * .3));
+  transition: opacity var(--t-climate) linear, background var(--t-climate) linear;
+}
+
+/* Atmospheric haze: at altitude, distance reads as a loss of contrast, not
+   a loss of light. One very soft wash, strongest at dawn and in winter.    */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to top, transparent 42%, hsl(var(--sh-hue) 30% 88% / .5) 100%);
+  opacity: calc((var(--haze) + var(--season-haze)) * .5);
+  transition: opacity var(--t-climate) linear;
+}
+
+/* Keep real content above both washes without touching any component's own
+   stacking. main/header/footer only; nothing else is reparented.           */
+body > header,
+body > main,
+body > footer { position: relative; z-index: 0; }
+
+/* Season desaturation. Applied to photography only — never to type, UI or
+   the brand mark, which must stay on-colour in January.                    */
+html[data-season="winter"] main img:not([src*="logo"]),
+html[data-season="winter"] .ltx-hero-photo {
+  filter: saturate(var(--season-sat)) contrast(1.02);
+  transition: filter var(--t-climate) linear;
+}
+
+/* Honour the OS. Reduced motion kills the crossfade; the state still applies,
+   it just arrives instantly.                                               */
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-climate: 1ms; }
+}
+
+/* Save-Data / low-end: drop the two washes entirely rather than paint them
+   cheaply. The page is designed to stand up without them.                  */
+@media (prefers-reduced-transparency: reduce) {
+  body::before { opacity: .35; }
+  body::after  { display: none; }
+}

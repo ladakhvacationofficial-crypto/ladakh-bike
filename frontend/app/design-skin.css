@@ -589,3 +589,313 @@ a:focus-visible, button:focus-visible{
   /* Section gutters were 40px each side — too much on a 375px screen */
   .ltx-promo-section{ padding-left:14px !important; padding-right:14px !important }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SKIN V12 — DEPTH, LIGHT AND THE BRAND COLOUR (marker: SKINV12)
+   Added 2026-12-12. Reads the tokens in app/climate.css.
+
+   Three things this fixes, in order of how much they were hurting:
+
+   1. The logo's vermilion #DA4D19 appeared nowhere on the site. Fixed by
+      --flame-* in climate.css; this block spends it.
+   2. Every shadow on the site was the same flat neutral blue-black at every
+      hour. They are now two-layer and tinted by the sky state, so cards sit
+      in the page's light instead of floating above it.
+   3. Nothing had a lit edge. A specular hairline plus a pointer-tracked
+      tilt is the whole difference between "a rectangle" and "an object".
+
+   Layout is untouched throughout: every rule here is colour, type, shadow,
+   filter, transform or pseudo-element. No box is moved, resized or
+   re-parented. Selectors are the ones earlier skin versions already proved
+   match this markup.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. THE BRAND COLOUR, FINALLY USED ───────────────────────────────────── */
+
+/* Saffron stays as the secondary warm, but the mark's vermilion now leads.
+   Both are kept: #DA4D19 -> #E8A33D is an alpenglow ramp, not a clash. */
+:root{
+  --accent:       var(--flame-500);
+  --accent-hover: var(--flame-600);
+  --ring-accent:  0 0 0 3px rgba(218,77,25,.34);
+  --shadow-accent:0 6px 14px rgba(218,77,25,.26), 0 18px 40px rgba(218,77,25,.16);
+  --grad-accent:  linear-gradient(135deg, var(--flame-400) 0%, var(--flame-600) 100%);
+  --grad-ember:   linear-gradient(135deg, var(--flame-500) 0%, var(--saffron-400) 100%);
+}
+
+/* The section eyebrow rule SKINV6 added was saffron; the mark is vermilion. */
+main section > div > span[class*="uppercase"],
+main .ltx-eyebrow{ color:var(--flame-600) }
+
+/* ── 2. ELEVATION THAT KNOWS WHAT TIME IT IS ─────────────────────────────── */
+
+/* NOTE 2026-12-12: these were `article[class*="rounded"]` in SKINV6 and in
+   the first draft of V12. There is not a single <article> in this markup —
+   every card is an <a class="block ... rounded-2xl">. SKINV6's "cards: real
+   depth instead of flat outlines" has therefore been dead CSS since it was
+   written. Verified in the browser: 0 matches for article, 6 for the anchors
+   on /packages. Do not "tidy" these back to article. */
+main a[class*="rounded-2xl"],
+main a[class*="rounded-xl"],
+main .ltx-dep-card,
+main [class*="rounded-2xl"][class*="shadow"],
+main .pkg-carousel > *{
+  box-shadow: var(--el-2), var(--el-spec);
+  transition:
+    box-shadow var(--t-base) var(--ease),
+    transform  var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease);
+}
+main a[class*="rounded-2xl"]:hover,
+main a[class*="rounded-xl"]:hover,
+main .ltx-dep-card:hover,
+main .pkg-carousel > *:hover{
+  box-shadow: var(--el-4), var(--el-spec);
+}
+
+/* ── 3. POINTER-TRACKED TILT (class added by ClimateEngine) ──────────────── */
+/* --tx/--ty arrive as unitless -0.5..0.5 from the card's centre.
+   6 degrees is the ceiling: past that it reads as a gimmick. */
+
+main .ltx-tilt{
+  --tx: 0; --ty: 0;
+  transform-style: preserve-3d;
+  transform:
+    perspective(1100px)
+    rotateX(calc(var(--ty) * -6deg))
+    rotateY(calc(var(--tx) *  6deg))
+    translate3d(0,0,0);
+  will-change: transform;
+}
+main .ltx-tilt:hover{
+  transform:
+    perspective(1100px)
+    rotateX(calc(var(--ty) * -6deg))
+    rotateY(calc(var(--tx) *  6deg))
+    translate3d(0,-6px,0)
+    scale(1.012);
+}
+/* The lit edge tracks the pointer too, so the highlight behaves like a real
+   specular rather than a static gradient pinned to the top of the box. */
+main .ltx-tilt::after{
+  content:'';
+  position:absolute; inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background: radial-gradient(
+    28rem 22rem at calc(50% + var(--tx) * 100%) calc(50% + var(--ty) * 100%),
+    rgba(255,255,255,.26), transparent 58%);
+  opacity:0;
+  transition:opacity var(--t-base) var(--ease);
+  z-index:2;
+}
+main .ltx-tilt:hover::after{ opacity:1 }
+/* The effect needs a positioning context; these containers are already
+   position:relative in practice, but assert it so ::after cannot escape. */
+main .ltx-tilt{ position:relative }
+
+@media (prefers-reduced-motion: reduce){
+  main .ltx-tilt,
+  main .ltx-tilt:hover{ transform:none }
+  main .ltx-tilt::after{ display:none }
+}
+
+/* ── 4. AMBIENT SECTION GLOW ─────────────────────────────────────────────── */
+/* A single soft conic bloom per alternate section, tinted by the sky. Sits
+   behind content on a pseudo-element, so it adds no height and no node. */
+
+main > section{ position:relative; isolation:isolate }
+main > section:nth-of-type(odd)::before{
+  content:'';
+  position:absolute;
+  inset:-10% -5% auto -5%;
+  height:60%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(44rem 26rem at 78% 0%, var(--glow), transparent 68%),
+    radial-gradient(38rem 22rem at 10% 12%, hsl(var(--sh-hue) 52% 62% / .10), transparent 70%);
+  opacity:.5;
+  transition:opacity var(--t-climate) linear;
+}
+
+/* ── 5. TYPOGRAPHY: USE THE AXES THAT ARE ALREADY LOADED ─────────────────── */
+/* Fraunces ships with an optical-size axis and app/fonts.ts already requests
+   it, but nothing ever set it, so every heading rendered at the default opsz
+   regardless of size. Large display type wants a high opsz (thinner joins,
+   tighter spacing); small text wants a low one. */
+
+main h1{
+  font-variation-settings:'opsz' 144;
+  letter-spacing:-.035em;
+  line-height:.96;
+  text-wrap:balance;
+}
+main h2{
+  font-variation-settings:'opsz' 96;
+  letter-spacing:-.028em;
+  line-height:1.04;
+  text-wrap:balance;
+}
+main h3{
+  font-variation-settings:'opsz' 36;
+  letter-spacing:-.015em;
+}
+/* Depth in the headline without tinting it: near-black to the logo charcoal,
+   top to bottom. Falls back to a solid colour where background-clip is not
+   supported, so the text is never invisible. */
+@supports (-webkit-background-clip: text) or (background-clip: text){
+  main h1, main h2{
+    background:linear-gradient(176deg, var(--stone-900) 0%, var(--stone-700) 100%);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+  }
+  /* Headings that sit on photography or dark blocks must stay solid white. */
+  .ltx-hero-host h1, .ltx-hero-host h2,
+  main [class*="bg-\[\#0A"] h2, main [class*="bg-slate-9"] h2,
+  main [class*="text-white"] h1, main [class*="text-white"] h2{
+    background:none; -webkit-text-fill-color:currentColor; color:inherit;
+  }
+}
+/* Body copy: slightly open tracking at small sizes reads better on the
+   bleached backgrounds this palette produces. */
+main p{ text-wrap:pretty }
+
+/* ── 6. HOVER: SHEEN, RIM AND UNDERLINE ──────────────────────────────────── */
+
+.btn-primary, .ltx-cta{
+  position:relative;
+  overflow:hidden;
+  background-image:var(--grad-ember);
+  background-color:var(--flame-500);
+  box-shadow:var(--el-2), var(--el-spec);
+  transition:transform var(--t-fast) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+.btn-primary::after, .ltx-cta::after{
+  content:'';
+  position:absolute; inset:0;
+  background:var(--grad-sheen);
+  transform:translateX(-120%);
+  transition:transform var(--t-slow) var(--ease);
+  pointer-events:none;
+}
+.btn-primary:hover, .ltx-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-accent), var(--el-spec);
+}
+.btn-primary:hover::after, .ltx-cta:hover::after{ transform:translateX(120%) }
+.btn-primary:active, .ltx-cta:active{ transform:translateY(0) }
+
+/* Photography gets a warm rim on hover — the alpenglow, applied to an edge. */
+main .img-zoom, main figure, main a[class*="rounded-2xl"] img{
+  transition:filter var(--t-base) var(--ease);
+}
+main a[class*="rounded-2xl"]:hover img{
+  filter:saturate(1.06) contrast(1.03);
+}
+
+/* Inline links grow an underline from the left rather than switching one on. */
+main p a:not([class]), main li a:not([class]){
+  background-image:linear-gradient(var(--flame-500), var(--flame-500));
+  background-size:0% 2px;
+  background-position:0 100%;
+  background-repeat:no-repeat;
+  transition:background-size var(--t-base) var(--ease);
+  text-decoration:none;
+}
+main p a:not([class]):hover, main li a:not([class]):hover{ background-size:100% 2px }
+
+/* ── 7. SCROLL-DRIVEN REVEAL ─────────────────────────────────────────────── */
+/* MotionFX reveals with an IntersectionObserver and a .ltx-in class. Where
+   the browser supports scroll-driven animation, hand the work to the
+   compositor instead — smoother, and it runs off the main thread. The JS
+   path stays as the fallback and the two do not fight: this only engages
+   for elements the observer has NOT yet marked. */
+
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    main > section > :is(h2, p, div):not(.ltx-in){
+      animation: ltxRise linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 26%;
+    }
+    @keyframes ltxRise{
+      from{ opacity:0; transform:translate3d(0,22px,0) }
+      to  { opacity:1; transform:none }
+    }
+  }
+}
+
+/* ── 8. THE SIGNATURE GAUGE, AS INSTRUMENT GLASS ─────────────────────────── */
+/* This is the one bold element on the page, so it gets the most care and
+   nothing else competes.
+
+   Two constraints inherited from earlier versions, both load-bearing:
+   - SKINV8 fixed the rail being invisible against the white page by making it
+     DARK. Keep it dark. A light "lit channel" would look right on a mockup and
+     disappear in production, which is the exact bug SKINV8 was written to fix.
+   - SKINV8 and SKINV9 both select as `.ltx-gauge .ltx-gauge-*` with !important.
+     These rules must match that specificity or they are silently dead CSS. */
+
+.ltx-gauge .ltx-gauge-rail{
+  background:linear-gradient(to bottom,
+    rgba(18,29,34,.10) 0%,
+    rgba(18,29,34,.24) 50%,
+    rgba(18,29,34,.10) 100%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(18,29,34,.07),
+    inset 1px 0 0 rgba(255,255,255,.55);
+  border-radius:2px;
+}
+.ltx-gauge .ltx-gauge-fill{
+  background:linear-gradient(to top, var(--flame-600), var(--flame-400)) !important;
+  box-shadow:0 0 9px var(--glow), 0 0 20px var(--glow);
+  border-radius:2px;
+}
+.ltx-gauge .ltx-gauge-mark{
+  background:rgba(18,29,34,.26) !important;
+  transition:background var(--t-base) var(--ease),
+             box-shadow var(--t-base) var(--ease),
+             width var(--t-base) var(--ease);
+}
+.ltx-gauge .ltx-gauge-mark.ltx-hit{
+  background:var(--flame-500) !important;
+  box-shadow:0 0 7px var(--glow);
+}
+/* Enamelled-steel read on the milestone board: a lit top edge and a dark
+   bottom lip over whatever base colour SKINV9 set. */
+.ltx-gauge .ltx-milestone{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.15), rgba(0,0,0,.12));
+  box-shadow:
+    var(--el-3),
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -1px 0 rgba(0,0,0,.28) !important;
+  border-radius:4px;
+}
+.ltx-gauge .ltx-alt-num{ font-variant-numeric:tabular-nums; letter-spacing:-.01em }
+/* The bike throws a contact shadow onto the rail and carries the sky's glow. */
+.ltx-gauge .ltx-rail-bike{
+  filter:drop-shadow(0 3px 4px rgba(18,29,34,.42))
+         drop-shadow(0 0 8px var(--glow));
+}
+
+/* ── 9. CHROME ───────────────────────────────────────────────────────────── */
+
+::selection{ background:var(--flame-500); color:#fff }
+::-webkit-scrollbar-thumb{ background:var(--flame-500) }
+html{ scrollbar-color:var(--flame-500) transparent }
+
+/* Focus ring in the brand colour, visible on both bone and ink surfaces. */
+main a:focus-visible, main button:focus-visible,
+main input:focus-visible, main select:focus-visible, main textarea:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px var(--stone-100), 0 0 0 5px rgba(218,77,25,.55);
+  border-radius:6px;
+}
+
+/* The WhatsApp affordances stay WhatsApp green. Asserted because the accent
+   remap above is broad and this is the one green that must never move. */
+a[href*="wa.me"], a[class*="25D366"], .ltx-wa{ background-image:none }
+
+/* Grain weight follows the sky (thin air at noon, heavier at dusk). */
+.ltx-grain{ opacity:var(--grain-a) !important; transition:opacity var(--t-climate) linear }

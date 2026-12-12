@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import WhatsAppFAB from '@/components/ui/WhatsAppFAB'
 import MobileBottomNav from '@/components/ui/MobileBottomNav'
 import MotionFX from '@/components/fx/MotionFX'
+import ClimateEngine from '@/components/fx/ClimateEngine'
 import BikeLoader from '@/components/fx/BikeLoader'
 import PromoPopup from '@/components/fx/PromoPopup'
 
@@ -18,6 +19,10 @@ export default function ClientWrapper({ children }: { children: React.ReactNode 
   return (
     <>
       <BikeLoader />
+      {/* Sets data-sky / data-season on <html>; app/climate.css reads them.
+          Mounted before MotionFX so the ambient tokens are in place by the
+          time the gauge and grain read --glow and --grain-a. */}
+      <ClimateEngine />
       <MotionFX />
       <Header />
       <main>{children}</main>

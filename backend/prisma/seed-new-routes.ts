@@ -145,7 +145,21 @@ const packages = [
   // 3. ZANSKAR — the circle the homepage already advertises.
   // ─────────────────────────────────────────────────────────────────────────
   {
-    slug: 'zanskar-valley-bike-expedition',
+    // SLUG CHANGED 2026-12-12 -- do not change it back.
+    // This entry used to carry slug 'zanskar-valley-bike-expedition', which is the
+    // slug of the LIVE package created by seed.ts (6N/7D, Kargil -> Padum via the
+    // Suru valley, Rs 34,000). This file upserts by slug (line ~203), so running it
+    // would have overwritten that live row IN PLACE -- same package id, so its
+    // departures and any bookings would have stayed attached while the trip they
+    // describe silently became a different, longer, more expensive one. Nobody hit
+    // it only because this file is not wired into package.json and is run by hand.
+    //
+    // The two are really the same route at two lengths (both run Suru / Pensi La /
+    // Padum), so this is a draft variant, not a second product. It now has its own
+    // slug and will create its own row. Decide which of the two you actually want
+    // to sell before running this, and retire the other one in the admin panel
+    // rather than by overwriting it from a seed.
+    slug: 'zanskar-leh-circuit-8n9d',
     categoryId: 19,   // Zanskar — fills the homepage circle that led nowhere
     title: 'Zanskar Valley Bike Expedition',
     tagline: 'The Valley Most Riders Skip',
