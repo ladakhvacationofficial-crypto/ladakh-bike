@@ -9,7 +9,7 @@ export default function MobileBottomNav() {
 
   const tabs = [
     { label: 'Packages', href: '/packages', icon: Compass },
-    { label: 'Departures', href: '/#departures', icon: Calendar },
+    { label: 'Departures', href: '/departures', icon: Calendar },
     {
       label: 'WhatsApp',
       href: `https://wa.me/${SITE.whatsapp}?text=Hi! I want to plan a Ladakh bike trip`,
@@ -20,7 +20,7 @@ export default function MobileBottomNav() {
   ]
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <nav aria-label="Trip shortcuts" className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
       <div className="flex items-center justify-around py-2">
         {tabs.map((tab) => {
           const Icon = tab.icon
@@ -35,27 +35,28 @@ export default function MobileBottomNav() {
             >
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: '#22c55e' }}
+                style={{ backgroundColor: '#177943' }}
               >
                 <Icon size={20} color="white" />
               </div>
-              <span className="text-xs font-medium text-green-500">{tab.label}</span>
+              <span className="text-xs font-medium text-green-800">{tab.label}</span>
             </a>
           ) : (
             <Link
               key={tab.label}
               href={tab.href}
+              aria-current={isActive ? 'page' : undefined}
               className="flex flex-col items-center gap-1 px-4 py-1 min-w-0 flex-1"
             >
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center"
                 style={{ backgroundColor: isActive ? '#EBF0FD' : 'transparent' }}
               >
-                <Icon size={20} color={isActive ? '#1B4FE4' : '#9ca3af'} />
+                <Icon size={20} color={isActive ? '#1B4FE4' : '#4d566a'} />
               </div>
               <span
                 className="text-xs font-medium"
-                style={{ color: isActive ? '#1B4FE4' : '#9ca3af' }}
+                style={{ color: isActive ? '#1B4FE4' : '#4d566a' }}
               >
                 {tab.label}
               </span>

@@ -145,20 +145,7 @@ const packages = [
   // 3. ZANSKAR — the circle the homepage already advertises.
   // ─────────────────────────────────────────────────────────────────────────
   {
-    // SLUG CHANGED 2026-12-12 -- do not change it back.
-    // This entry used to carry slug 'zanskar-valley-bike-expedition', which is the
-    // slug of the LIVE package created by seed.ts (6N/7D, Kargil -> Padum via the
-    // Suru valley, Rs 34,000). This file upserts by slug (line ~203), so running it
-    // would have overwritten that live row IN PLACE -- same package id, so its
-    // departures and any bookings would have stayed attached while the trip they
-    // describe silently became a different, longer, more expensive one. Nobody hit
-    // it only because this file is not wired into package.json and is run by hand.
-    //
-    // The two are really the same route at two lengths (both run Suru / Pensi La /
-    // Padum), so this is a draft variant, not a second product. It now has its own
-    // slug and will create its own row. Decide which of the two you actually want
-    // to sell before running this, and retire the other one in the admin panel
-    // rather than by overwriting it from a seed.
+    // The legacy public URL is reserved. This draft has its own package identity.
     slug: 'zanskar-leh-circuit-8n9d',
     categoryId: 19,   // Zanskar — fills the homepage circle that led nowhere
     title: 'Zanskar Valley Bike Expedition',
@@ -211,13 +198,27 @@ const packages = [
 ];
 
 async function main() {
+  const canonicalSlug = 'zanskar-valley-bike-expedition';
+  if (packages.some(pkg => pkg.slug === canonicalSlug)) {
+    throw new Error('The canonical Zanskar expedition slug is reserved for the existing package');
+  }
+  const legacy = await prisma.package.findUnique({
+    where: { slug: canonicalSlug },
+    select: { route: true, nights: true },
+  });
+  let staged = 0;
   for (const p of packages) {
+    if (p.slug === 'zanskar-leh-circuit-8n9d' && legacy?.route === p.route && legacy.nights === p.nights) {
+      console.log('  skipped: the Leh–Zanskar circuit already owns the canonical Zanskar URL');
+      continue;
+    }
     const { slug, categoryId, ...rest } = p as any;
     const data: any = { ...COMMON, ...rest, slug, category: { connect: { id: categoryId } } };
     await prisma.package.upsert({ where: { slug }, update: data, create: data });
+    staged++;
     console.log(`  upserted (draft): ${p.title}`);
   }
-  console.log(`\n${packages.length} itineraries staged as DRAFTS (isActive:false).`);
+  console.log(`\n${staged} itineraries staged as DRAFTS (isActive:false).`);
   console.log('Review prices, hotels and day detail in Admin -> Packages, then publish.');
 }
 

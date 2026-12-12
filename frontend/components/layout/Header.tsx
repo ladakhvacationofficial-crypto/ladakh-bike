@@ -1,8 +1,8 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Phone, Menu, X, Search } from 'lucide-react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 
 const navLinks = [
   { label: 'Packages',    href: '/packages' },
@@ -28,6 +28,8 @@ export default function Header() {
   const [query,      setQuery]      = useState('')
   const [showSearch, setShowSearch] = useState(false)
   const router = useRouter()
+  const isHome = usePathname() === '/'
+  const onPhoto = isHome && !scrolled
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 1024)
@@ -55,10 +57,8 @@ export default function Header() {
   }
 
   // Desktop styles
-  const deskBg   = scrolled ? '#ffffff' : 'transparent'
-  const deskText = scrolled ? '#0A1628' : '#ffffff'
-  const deskLogo = scrolled ? '#1B4FE4' : '#FF6B35'
-  const deskSub  = scrolled ? '#9ca3af' : 'rgba(255,255,255,0.7)'
+  const deskBg   = onPhoto ? 'rgba(12, 24, 33, .82)' : 'var(--expedition-paper)'
+  const deskText = onPhoto ? '#ffffff' : 'var(--text)'
 
   return (
     <>
@@ -66,11 +66,11 @@ export default function Header() {
           DESKTOP HEADER
       ════════════════════ */}
       {!isMobile && (
-        <header style={{
+        <header className="expedition-header" style={{
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
           backgroundColor: deskBg,
           boxShadow: scrolled ? '0 2px 16px rgba(0,0,0,0.08)' : 'none',
-          transition: 'all 0.3s', padding: '14px 0',
+          transition: 'background-color var(--t-base) var(--ease)', padding: '8px 0',
         }}>
           <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
             {/* The logo artwork is ~half dark, so on the transparent dark header it is
@@ -79,7 +79,7 @@ export default function Header() {
             <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
               <span style={{
                 display: 'inline-flex', alignItems: 'center',
-                padding: scrolled ? '0' : '7px 14px',
+                padding: onPhoto ? '4px 9px' : '0',
                 borderRadius: '14px',
                 background: scrolled ? 'transparent' : 'rgba(255,255,255,0.94)',
                 boxShadow: scrolled ? 'none' : '0 4px 18px rgba(10,14,26,0.25)',
@@ -87,18 +87,18 @@ export default function Header() {
                 transition: 'all 0.3s',
               }}>
                 <img src="/logo.png" alt="Welcome to Ladakh — Ladakh motorcycle tours"
-                  style={{ height: scrolled ? '48px' : '40px', objectFit: 'contain', display: 'block', transition: 'height 0.3s' }} />
+                  style={{ height: onPhoto ? '40px' : '48px', objectFit: 'contain', display: 'block', transition: 'height 0.3s' }} />
               </span>
             </Link>
             <nav style={{ display: 'flex', alignItems: 'center', gap: '4px', flex: 1, justifyContent: 'center' }}>
               {navLinks.map(link => (
-                <Link key={link.href} href={link.href} style={{ padding: '8px 14px', borderRadius: '9999px', fontSize: '14px', fontWeight: 500, textDecoration: 'none', color: deskText }}>
+                <Link key={link.href} href={link.href} style={{ padding: '8px clamp(6px, 0.8vw, 12px)', borderRadius: '9999px', fontSize: '14px', fontWeight: 500, textDecoration: 'none', color: deskText }}>
                   {link.label}
                 </Link>
               ))}
             </nav>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
-              <a href="tel:+919419999876" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 500, textDecoration: 'none', color: deskText, whiteSpace: 'nowrap' }}>
+              <a aria-label="Call Welcome to Ladakh" href="tel:+919419999876" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 500, textDecoration: 'none', color: deskText, whiteSpace: 'nowrap' }}>
                 <Phone size={14} /> +91 94199 99876
               </a>
               <Link href="/packages" style={{ backgroundColor: '#1B4FE4', color: 'white', fontWeight: 700, fontSize: '13px', padding: '10px 22px', borderRadius: '9999px', textDecoration: 'none' }}>
@@ -114,8 +114,8 @@ export default function Header() {
           Only appears after scrolling past big blue section
           Small logo + 3 blue circle buttons (like JustWravel scrolled state)
       ════════════════════════════════════════════════ */}
-      {isMobile && scrolled && (
-        <header style={{
+      {isMobile && (!isHome || scrolled) && (
+        <header className="expedition-header" style={{
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
           backgroundColor: '#ffffff',
           boxShadow: '0 2px 12px rgba(0,0,0,0.08)',
@@ -129,15 +129,15 @@ export default function Header() {
 
           {/* 3 blue circle buttons */}
           <div style={{ display: 'flex', gap: '10px' }}>
-            <button onClick={() => setShowSearch(s => !s)}
+            <button aria-label="Search trips" aria-expanded={showSearch} onClick={() => setShowSearch(s => !s)}
               style={{ width: '46px', height: '46px', borderRadius: '50%', backgroundColor: '#1B4FE4', color: 'white', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Search size={20} />
             </button>
-            <a href="tel:+919419999876"
+            <a aria-label="Call Welcome to Ladakh" href="tel:+919419999876"
               style={{ width: '46px', height: '46px', borderRadius: '50%', backgroundColor: '#1B4FE4', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
               <Phone size={20} />
             </a>
-            <button onClick={() => setMenuOpen(s => !s)}
+            <button aria-label="Site menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(s => !s)}
               style={{ width: '46px', height: '46px', borderRadius: '50%', backgroundColor: '#1B4FE4', color: 'white', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -148,11 +148,11 @@ export default function Header() {
             <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, backgroundColor: 'white', padding: '12px 16px', boxShadow: '0 4px 16px rgba(0,0,0,0.1)', borderTop: '1px solid #f1f5f9' }}>
               <form onSubmit={handleSearch}>
                 <div style={{ display: 'flex', alignItems: 'center', backgroundColor: '#f8fafc', borderRadius: '10px', padding: '10px 14px', border: '1px solid #e2e8f0' }}>
-                  <input value={query} onChange={e => setQuery(e.target.value)}
+                  <input aria-label="Search trips" value={query} onChange={e => setQuery(e.target.value)}
                     placeholder={`Search: ${searchPlaceholders[phIdx]}...`}
                     autoFocus
                     style={{ flex: 1, border: 'none', outline: 'none', fontSize: '14px', backgroundColor: 'transparent', color: '#374151' }} />
-                  <button type="submit" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af' }}><Search size={18} /></button>
+                  <button type="submit" aria-label="Submit trip search" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af' }}><Search size={18} /></button>
                 </div>
               </form>
             </div>
