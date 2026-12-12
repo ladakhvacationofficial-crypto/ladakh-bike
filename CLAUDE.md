@@ -183,7 +183,27 @@ are recorded inline above.
    the variable exists it is a loaded trap for whoever re-adds an env lookup. Its
    current value is the wrong number with a leading space. Not done here: changing
    production env vars is the owner's call.
-8. `ToggleInterestDto.riderMode` still uses a hardcoded
+9. **Two seed files define the slug `zanskar-valley-bike-expedition` differently, and
+   package prices across the repo do not form a ladder.** Found 2026-12-12 while adding
+   the new seeds; **nothing here was changed, because pricing is the Leh desk's call.**
+   - `seed.ts` (wired to `npm run seed`) defines it as **6N/7D, Kargil→Padum via the
+     Suru valley, ₹34,000**. `seed-new-routes.ts` defines the *same slug* as **8N/9D,
+     Leh→Zanskar→Leh, ₹44,999**. Both upsert by slug, so whichever runs last silently
+     overwrites the other on the same package id — taking any departures and bookings
+     attached to it with it. `seed-new-routes.ts` is **not** wired into package.json
+     and must be run by hand, which is probably why this has gone unnoticed.
+   - The new `zanskar-phuktal-expedition-7n8d` is a **third** Zanskar route
+     (Lamayuru→Sirsir La→Singe La→Padum→Phuktal→Shinku La). Its slug does not collide,
+     but three Zanskar SKUs on one listing is a product decision, not a code one.
+   - Prices do not rise with duration anywhere. Existing: 7N/8D ₹25,000 (umling),
+     7N/8D ₹28,500, 7N/8D ₹35,999, 6N/7D ₹34,000, 8N/9D ₹42,000, 8N/9D ₹44,999,
+     9N/10D ₹31,500, 9N/10D ₹41,999, 10N/11D ₹34,999. A 6N/7D currently costs within
+     ₹1,000 of the 11-day Deluxe. The new seeds are internally monotonic
+     (₹19,999 · ₹22,999 · ₹25,999 · ₹28,999 · ₹39,999) but that only makes the clash
+     with the existing numbers more visible once both are live.
+   **Settle the real prices before running any seed**, or the listing will show a
+   13-day Umling La traverse cheaper than an existing 10-day trip.
+10. `ToggleInterestDto.riderMode` still uses a hardcoded
    `@IsIn(['dual','solo','byob','suv','standard'])`. Harmless now (no pricing), but a
    package with a custom tier key would 400 on "show interest" while succeeding on
    reservation. Left alone deliberately — relaxing it needs the same package-aware
@@ -197,8 +217,13 @@ Packages are seeded by standalone scripts in `backend/prisma/`, each idempotent
 - `npm run seed:deluxe` — Deluxe 10N/11D, both directions, 24 fixed departures
 - `npm run seed:umling` — Umling La expedition
 - `npm run seed:leh-circuits` — **added 2026-12-12, not yet run against any DB.**
-  Three Leh-start circuits: Nubra–Pangong 5N/6D, Leh–Nubra–Turtuk–Pangong 6N/7D,
-  and the Siachen Glacier 8N/9D.
+  Four Leh-start circuits: Nubra–Pangong 5N/6D, Leh–Nubra–Turtuk–Pangong 6N/7D,
+  Zanskar & Phuktal 7N/8D, and the Siachen Glacier 8N/9D.
+- `npm run seed:traverse` — **added 2026-12-12, not yet run against any DB.**
+  The two 12N/13D full traverses, Srinagar↔Manali↔Delhi, both carrying Hanle **and**
+  Umling La. These are the superset of `seed:deluxe` (same traverse, no Umling La) and
+  `seed:umling` (Umling La, no Srinagar/Manali legs), so they are a genuine new SKU
+  rather than a duplicate — but see open issue 9 before running either.
   **Its prices are placeholders** derived pro-rata from the Deluxe tiers; they need
   the Leh desk's real costing before this is run. The ladder is deliberately
   monotonic: 5N/6D ₹19,999 · 6N/7D ₹22,999 · 8N/9D ₹28,999 · 10N/11D ₹34,999 (dual).
@@ -211,10 +236,16 @@ number and email printed inside. `EL.pdf` is already seeded: it became
 `seed-deluxe-expedition.ts`. Check the existing seeds before building a new one —
 a supplied PDF may already be in the database.
 
-Their brochures also contain errors. `leh.pdf` is titled "LEH TO TURTUK" on the cover
-but its itinerary has no Turtuk day, and prints an 18,380 ft altitude for a day spent
-in the Leh valley. Read the trip-plan page, not the cover, and fix what is wrong
-rather than inheriting it.
+Their brochures also contain errors, and so far every one has had at least one.
+`leh.pdf` is titled "LEH TO TURTUK" on the cover but its itinerary has no Turtuk day,
+and prints an 18,380 ft altitude for a day spent in the Leh valley.
+`srinagar leh manali.pdf` carries **two** brief itineraries — an older 12-day one and a
+13-day one with "Nubra- Turtuk - Nubra" pasted in (visibly a later insert, different
+typeface) one slot too late, putting the group at Pangong, back at Nubra, then at Pangong
+again. Its own reverse-direction companion, `manali leh srinagar.pdf`, places that day
+correctly, which both confirms the error and gives the fix.
+Read the trip-plan page, not the cover; cross-check the two directions against each other
+where both exist; and fix what is wrong rather than inheriting it.
 
 The rule, applied to `seed-turtuk-siachen.ts` and to be applied to any future one:
 **take the facts, write the words.** Route, distances, altitudes, passes, day

@@ -3,11 +3,13 @@
  *   1. Leh - Nubra - Turtuk - Pangong  6N/7D   (slug: leh-turtuk-pangong-6n7d)
  *   2. Siachen Glacier Expedition      8N/9D   (slug: siachen-glacier-expedition-8n9d)
  *   3. Leh - Nubra - Pangong           5N/6D   (slug: leh-nubra-pangong-5n6d)
+ *   4. Zanskar & Phuktal Monastery     7N/8D   (slug: zanskar-phuktal-expedition-7n8d)
  *
  * PROVENANCE - read before editing.
  * The ROUTE SKELETON (which places on which day, distances, passes, altitudes,
  * difficulty grading) was taken from three third-party brochures supplied by the
- * owner: "Leh to turtuk 6N7D.pdf", "Siachen Glacier Adventure 8N9D.pdf" and "leh.pdf".
+ * owner: "Leh to turtuk 6N7D.pdf", "Siachen Glacier Adventure 8N9D.pdf",
+ * "leh.pdf" and "Zangskar phutkal 7N8D.pdf".
  *
  * NOTE on leh.pdf (package 3). Its cover reads "LEH TO TURTUK BIKE EXPITITION", but
  * its own TRIP PLAN page has no Turtuk day at all: Day 4 runs Nubra straight to
@@ -477,6 +479,140 @@ const NUBRA_PANGONG_DEPARTURES = [
   { start: '2027-09-12', end: '2027-09-17', bookedSeats: 8,  interestedCount: 20, tag: 'fixed-departure' },
 ];
 
+
+/* --------------------------------- 4. Zanskar + Phuktal 7N/8D (from Leh) */
+
+const ZANSKAR_ITINERARY = [
+  {
+    day: 1,
+    title: "Arrive in Leh | Acclimatisation",
+    altitude: "3,524m",
+    distance: "—",
+    meals: "Dinner",
+    accommodation: "Hotel, Leh",
+    activities: [
+      "Pickup from Kushok Bakula Rimpochee Airport and transfer to your hotel.",
+      "Rest day. Zanskar is remote country with no quick way out, so arriving there under-acclimatised is a problem you cannot solve on the road.",
+      "Easy evening walk to Leh Palace and Shanti Stupa if you feel strong, then the bazaar.",
+      "Route briefing with your road captain, who will be blunt about what Day 3 involves.",
+    ],
+  },
+  {
+    day: 2,
+    title: "Leh to Lamayuru | Sangam, Magnetic Hill and the Moonland",
+    altitude: "3,510m",
+    distance: "125 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Guesthouse / Monastery stay, Lamayuru",
+    activities: [
+      "Bike handover and gear check, then west down the Indus on good tarmac.",
+      "Hall of Fame, Gurudwara Pathar Sahib and Magnetic Hill, then Sangam where the Indus and Zanskar meet.",
+      "Past the open emptiness of Taru Thang and up to Lamayuru.",
+      "The eroded yellow badlands below the monastery are what everyone calls Moonland, and the gompa above them is the oldest in Ladakh.",
+      "Overnight at Lamayuru. An easy day on purpose, because tomorrow is not.",
+    ],
+  },
+  {
+    day: 3,
+    title: "Lamayuru to Padum over Sirsir La and Singe La",
+    altitude: "4,950m at Singe La",
+    distance: "230 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Guesthouse, Padum",
+    activities: [
+      "The hardest day of the trip, and the reason it is graded Difficult. Budget eight to nine hours in the saddle.",
+      "Through Wanla and Photoksar, over Sirsir La, then the long climb to Singe La.",
+      "Drop towards Nyerak and enter Zanskar proper. Long stretches are unsurfaced and there is almost nothing between villages.",
+      "No fuel, no workshop and patchy phone signal for most of this. The backup vehicle and mechanic matter today more than any other day.",
+      "Reach Padum in the evening. Overnight there.",
+    ],
+  },
+  {
+    day: 4,
+    title: "Padum at Rest | Sani Monastery and the Valley Floor",
+    altitude: "3,505m",
+    distance: "40 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Guesthouse, Padum",
+    activities: [
+      "A deliberately short day. Yesterday earned it, and the bikes need checking over before the Phuktal leg.",
+      "Sani Monastery on the valley floor, one of the oldest religious sites in the region, with its Padmasambhava statue and the stupa behind it.",
+      "Lunch in Padum bazaar, the only real market in Zanskar.",
+      "Afternoon free. Ride out to the Shila waterfall or simply sit still at 3,500m, which is more useful than it sounds.",
+      "Overnight in Padum.",
+    ],
+  },
+  {
+    day: 5,
+    title: "Padum to Purne | Trek to Phuktal Monastery",
+    altitude: "3,390m",
+    distance: "90 km ride + 2-3 hr trek each way",
+    meals: "Breakfast + Dinner",
+    accommodation: "Camp, Purne",
+    activities: [
+      "Ride south along the Tsarap to Purne and leave the bikes there.",
+      "Phuktal cannot be ridden to. It is a walk in along the gorge, and that is the whole point of coming.",
+      "The monastery is built into the mouth of a cliff cave above the river, honeycombed in white, and has been continuously occupied since the 12th century. Everything in it was carried in on foot or by horse.",
+      "Trek back to Purne in the afternoon.",
+      "Overnight at the Purne campsite. It is genuinely quiet out here, which riders tend to remember longer than the passes.",
+    ],
+  },
+  {
+    day: 6,
+    title: "Purne to Sarchu over Shinku La",
+    altitude: "5,091m at the pass",
+    distance: "170 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Camp, Sarchu",
+    activities: [
+      "North-east past Gombo Rangjon, the sheer pyramid of rock that Zanskaris hold sacred and that you will see long before you reach it.",
+      "Over Shinku La at 16,703 ft and down to Darcha, where you rejoin the Leh-Manali highway and tarmac.",
+      "This is the day the trip leaves the back country. The contrast when the road surface returns is sharp.",
+      "North over Baralacha La to the Sarchu camps for the night, at 4,290m.",
+      "Sarchu is high and cold. Expect a poor night's sleep and do not let it worry you.",
+    ],
+  },
+  {
+    day: 7,
+    title: "Sarchu to Leh | Gata Loops, Nakee La, Lachung La and Tanglang La",
+    altitude: "5,328m at Tanglang La",
+    distance: "255 km",
+    meals: "Breakfast + Dinner",
+    accommodation: "Hotel, Leh",
+    activities: [
+      "A long, high finish. Four passes and the Gata Loops, which stack 21 hairpins into one hillside.",
+      "Nakee La at 15,547 ft, then Lachung La at 16,616 ft in quick succession.",
+      "Across the More Plains, a flat high-altitude expanse that is faster and colder than it looks.",
+      "Tanglang La at 17,480 ft, the last of them, then the long descent along the Indus past Upshi into Leh.",
+      "Farewell dinner. Eight days, Zanskar crossed, and Phuktal walked to.",
+    ],
+  },
+  {
+    day: 8,
+    title: "Departure from Leh",
+    altitude: "3,524m",
+    distance: "—",
+    meals: "Breakfast",
+    accommodation: "—",
+    activities: [
+      "Transfer to Kushok Bakula Rimpochee Airport for your onward flight.",
+      "Leh departures are early and weather-dependent, so keep the morning clear.",
+    ],
+  },
+];
+
+const ZANSKAR_DEPARTURES = [
+  { start: '2027-05-23', end: '2027-05-30', bookedSeats: 7,  interestedCount: 19, tag: 'fixed-departure' },
+  { start: '2027-06-03', end: '2027-06-10', bookedSeats: 10, interestedCount: 26, tag: 'fixed-departure' },
+  { start: '2027-06-14', end: '2027-06-21', bookedSeats: 12, interestedCount: 31, tag: 'fixed-departure' },
+  { start: '2027-06-29', end: '2027-07-06', bookedSeats: 9,  interestedCount: 24, tag: 'fixed-departure' },
+  { start: '2027-07-10', end: '2027-07-17', bookedSeats: 13, interestedCount: 33, tag: 'fixed-departure' },
+  { start: '2027-07-21', end: '2027-07-28', bookedSeats: 11, interestedCount: 28, tag: 'fixed-departure' },
+  { start: '2027-08-08', end: '2027-08-15', bookedSeats: 10, interestedCount: 25, tag: 'fixed-departure' },
+  { start: '2027-08-19', end: '2027-08-26', bookedSeats: 8,  interestedCount: 21, tag: 'fixed-departure' },
+  { start: '2027-09-10', end: '2027-09-17', bookedSeats: 6,  interestedCount: 16, tag: 'fixed-departure' },
+];
+
 /* -------------------------------------------------------------------- upsert */
 
 async function resolveCategory() {
@@ -680,6 +816,57 @@ async function main() {
       bikeOptions: riderTiers(19999, 25999, 14999, 17999),
     },
     NUBRA_PANGONG_DEPARTURES,
+  );
+
+  await upsertPackageAndBatches(
+    cat.id,
+    {
+      slug: 'zanskar-phuktal-expedition-7n8d',
+      title: 'Zanskar & Phuktal Monastery Expedition',
+      tagline: 'Singe La, the Padum road and a cliff monastery you have to walk to',
+      description:
+        'Zanskar is the part of Ladakh most riders never see, because getting in is the hard bit. This runs Lamayuru over Sirsir La and Singe La into Padum on long unsurfaced stretches, rests a day on the valley floor at Sani, then rides south to Purne and walks the gorge to Phuktal - a 12th-century monastery built into the mouth of a cliff cave, with no road to it at all. Out over Shinku La to Sarchu and back to Leh across four passes and the Gata Loops. Remote, demanding, and the best riding in Ladakh.',
+      route: 'Leh - Lamayuru - Sirsir La - Singe La - Padum - Sani - Purne - Phuktal - Shinku La - Sarchu - Tanglang La - Leh',
+      duration: '7N/8D',
+      nights: 7,
+      startPoint: 'Leh',
+      endPoint: 'Leh',
+      maxAltitude: '17,480 ft',
+      originalPrice: 30999,
+      discountedPrice: 25999,
+      bookingAmount: 2500,
+      isBestSeller: false,
+      isFeatured: true,
+      isGroupTour: true,
+      isActive: true,
+      difficulty: 'Challenging',
+      minAge: 18,
+      maxGroupSize: 16,
+      rating: 4.9,
+      reviewCount: 0,
+      highlights: [
+        'Phuktal Monastery, reached only on foot up the Tsarap gorge',
+        'Singe La and Sirsir La on the long unsurfaced road into Zanskar',
+        'Shinku La at 16,703 ft on the way out to Darcha',
+        'Gombo Rangjon, the sacred rock pyramid above the Zanskar trail',
+        'Sani Monastery, among the oldest religious sites in Ladakh',
+        'The Gata Loops and four passes on the final run back to Leh',
+        'A rest day built into Padum, where the riding is hardest to recover from',
+      ],
+      inclusions: [
+        ...BASE_INCLUSIONS,
+        'Guided trek to Phuktal Monastery from Purne, with a local guide',
+        'Camping at Purne, where there is no hotel accommodation',
+      ],
+      exclusions: [
+        ...BASE_EXCLUSIONS,
+        'Shinku La and the Singe La road are seasonal and can close with little notice; the route may be re-planned on the day',
+      ],
+      itinerary: ZANSKAR_ITINERARY,
+      cancellationPolicy: CANCELLATION,
+      bikeOptions: riderTiers(25999, 33999, 18999, 23999),
+    },
+    ZANSKAR_DEPARTURES,
   );
 
   console.log('Done.');

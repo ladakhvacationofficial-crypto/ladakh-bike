@@ -23,7 +23,8 @@
     "seed:packages": "ts-node src/seed-packages.ts",
     "seed:deluxe": "ts-node prisma/seed-deluxe-expedition.ts",
     "seed:umling": "ts-node prisma/seed-umling-expedition.ts",
-    "seed:leh-circuits": "ts-node prisma/seed-leh-circuits.ts"
+    "seed:leh-circuits": "ts-node prisma/seed-leh-circuits.ts",
+    "seed:traverse": "ts-node prisma/seed-himalayan-traverse.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
